@@ -1,0 +1,99 @@
+# ---- OS / System ----
+Thumbs.db
+Desktop.ini
+.DS_Store
+
+# ---- IDE / Editor ----
+.vscode/
+.idea/
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.code-workspace
+
+# ---- Sensitive / Local config ----
+service-account.json
+phpinfo.php
+application/config/local.config.php
+application/config/*.local.php
+application/config/*local*.php
+# Often contain secrets; keep sanitized samples instead
+application/config/facebook.php
+application/config/hybridauthlib.php
+
+# ---- Composer / PHP tooling ----
+composer.phar
+.phpunit.result.cache
+phpunit.result.cache
+
+# Vendor directories (install via Composer instead of committing)
+vendor/
+/**/vendor/
+
+# ---- Logs ----
+*.log
+error_log
+phplog/
+application/logs/*
+forum/cache/*
+phpBB3/cache/*
+
+# Keep directories but ignore contents
+!application/logs/.gitkeep
+!forum/cache/.gitkeep
+!phpBB3/cache/.gitkeep
+
+# ---- Cache / Temp ----
+application/cache/*
+tmp/
+temp/
+.cache/
+.tmp/
+
+!application/cache/.gitkeep
+
+# ---- phpBB / Forum runtime & secrets ----
+forum/config.php
+phpBB3/config.php
+forum/store/*
+phpBB3/store/*
+forum/files/*
+phpBB3/files/*
+
+!forum/store/.gitkeep
+!phpBB3/store/.gitkeep
+!forum/files/.gitkeep
+!phpBB3/files/.gitkeep
+
+# ---- Uploads & generated assets (do not version user data) ----
+assets/Jobs/**
+assets/UserProfiles/**
+assets/jobstemp/**
+assets/accountsCsv/**
+
+!assets/Jobs/.gitkeep
+!assets/UserProfiles/.gitkeep
+!assets/jobstemp/.gitkeep
+!assets/accountsCsv/.gitkeep
+
+# ---- Build / Coverage (if used) ----
+coverage/
+build/
+dist/
+
+# ---- Database dumps ----
+*.sql
+*.sqlite
+database/*.sqlite
+
+# ---- Backup / transient files ----
+*.bak
+*.old
+*.orig
+*.tmp
+*-before-changes
+*-bck*
+* Copy.*
+
+service-account.json

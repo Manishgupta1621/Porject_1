@@ -1,0 +1,199 @@
+<?php include 'cardJS.php';?>	
+<?php 
+$showSearchForm = 0;
+if(isset($_GET['submit']) && $_GET['submit']!=""){
+	$showSearchForm = true;
+}
+$showSearchFormBottom = 0;
+if(isset($_GET['submitBottom']) && $_GET['submitBottom']!=""){
+	$showSearchFormBottom = true;
+}
+?>	
+	<script type="text/javascript">
+	$(function(){
+		var showSearch = '<?php echo $showSearchForm;?>';
+		if(showSearch==1){
+			$( "#SearchFormArea" ).show();
+			$( ".advance-search" ).hide();
+		}else{
+			$( "#SearchFormArea" ).hide(); 
+		}
+		$( "#SearchFormShow, .shprc" ).click(function() {
+			$( "#SearchFormArea" ).slideToggle( "slow" );
+				$( ".advance-search" ).slideToggle("slow" );
+		});
+		$( "#SearchFormHide, .shprc,.SearchCancel" ).click(function() {
+			$( "#SearchFormArea" ).slideToggle( "slow" );
+			if(showSearch==0){
+				$( ".advance-search" ).slideToggle("slow" );
+			}else{
+				$( ".advance-search" ).slideDown();
+			}		
+		});
+		
+		//Bottom Search Form 
+		
+		var showSearchBottom = '<?php echo $showSearchFormBottom;?>';
+		if(showSearchBottom==1){
+			$( "#SearchFormAreaBottom" ).show();
+			$( ".advance-search-bottom" ).hide();
+		}else{
+			$( "#SearchFormAreaBottom" ).hide(); 
+		}
+		
+		$( "#SearchFormShowBottom" ).click(function() {
+			$( "#SearchFormAreaBottom" ).slideToggle( "slow" );
+				$( ".advance-search-bottom" ).slideToggle("slow" );
+				  $('html,body').animate({
+						scrollTop: $("#SearchFormBottom").offset().top},
+						'slow');
+		});
+		
+		$( "#SearchFormHideBottom, .shprc,.SearchCancelBottom" ).click(function() {
+			$( "#SearchFormAreaBottom" ).slideToggle( "slow" );	
+			if(showSearchBottom==0){
+				$( ".advance-search-bottom" ).slideToggle("slow" );				
+			}else{
+				$( ".advance-search-bottom" ).slideDown();
+			}
+		});
+		//End Search Bottom Form
+		
+		
+	});
+		 
+		
+
+		</script>
+<div id="vendorpage">
+<div class="custom-change-width">
+		<h2 class="thin" align="center">Add Business Card</h2>
+		<div class="add_deletepaging row col-md-100 postnRelatve">
+		<div class=" col-md-18 "> </div>
+		  
+			<div class="col-md-100 advance-search postnAbsolte">
+					<input type="button" name="SearchFormShow" id="SearchFormShow" value="Search" class="btn btn-action">
+			</div>	
+			<?php include 'searchform.php' ; ?>
+        </div>
+		</div>
+        <div class="container text-center">
+		<div class="table-responsive">
+		<div><?php echo '<p class="succeess">' .$this->session->flashdata('message').'</p>'; ?></div>
+		 <div class="topaddbusinesscard">
+	<form name="BusinesForm" method="post" action="<?php echo site_url('cards/update_business_card');?>" id="BusinesForm">
+	<?php 
+	$i = 1;
+	//pr($cardRecords); 
+	$user_id = $this->session->userdata('user_id');
+	foreach($cardRecords as $record){
+		if($i%2==1  ){
+		 echo '<div class="row addbusinesscard">';
+		}
+		?>
+	<script>
+	 $(function(){
+			//$('#businessBoxId_<?php echo $i;?>').css("background-image", "url(<?php echo base_url().'assets/CardBackGrounds/'.$record['Background'];?>)"); 
+
+	 });
+	</script>
+         <span class="col-md-15 col-sm-40 padingbtm">
+				<span class="col-md-100 padingbtmbtm">
+				<input type="hidden" name="CardID[<?php echo $record['BusinessCardID'];?>]"  value="<?php echo $record['BusinessCardID'];?>">
+				<input type="checkbox"  class="" name="businessCard[<?php echo $record['BusinessCardID'];?>]"  <?php if($record['BusinessCardNetworkID']!='' && $record['BusinessCardNetworkID']!=NUll  ) {echo 'checked="checked"';}?>   /> Card <?php echo $record['FirstName'] . ' ' . $record['LastName'];?></span><span class="col-md-100">
+				<input type="checkbox"  class="" name="Favorite[<?php echo $record['BusinessCardID'];?>]"  <?php if($record['BusinessCardFavoriteID']!='' && $record['BusinessCardFavoriteID']!=NUll ) {echo 'checked="checked"';}?>  /> Favorite</span>
+        
+		<span class="col-md-100"> <?php //echo $record['BusinessCardNetworkType'];?>
+		<select class="form-control" name="CardType[<?php echo $record['BusinessCardID'];?>]" id="CardType-<?php echo $record['BusinessCardID'];?>"><option value="0" <?php if($record['BusinessCardNetworkType']==0) { echo "selected"; } ?>> Company Networking</option>
+			<option value="1" <?php if($record['BusinessCardNetworkType']==1) { echo "selected"; } ?>> External Networking</option>
+		</select> 
+		</span>
+		</span>
+         <div class="col-md-34 col-sm-60 padingbtmtop">
+        <div class="col-md-100">
+			   <div class="box <?php if($i%2==0){echo '2';}else {echo '1';}?>" id="<?php echo 'businessBoxId_'.$i?>">
+					<div class="row">
+						<div class="col-md-100 left">
+							<div class="custm-crd">
+								<label class="pround">
+								<?php include('circle.php');?>
+								<img class="holderimg pull-left cutm-mrng" src="<?php echo SITE_THEME;?>default/assets/images/Author-icon1.png" alt="img" />
+									<?php echo $record['CompanyName'];?> <br>
+									<?php echo $record['AddressLine1'];?> <?php echo $record['AddressLine2'];?><br>
+									<?php echo $record['City'];?>, <?php echo $record['State'];?> <?php echo $record['Zip'];?> <br>
+									<?php echo $record['FirstName'];?> <?php echo $record['LastName'];?> <?php echo $record['Number'];?> <br>
+									<?php if($record['UserType']!="3" && $record['UserType']!="6" ) { 
+
+												if($record['UserType']=="1" || $record['UserType']=="2" || $record['UserType']=="4" ) {
+
+													echo "General Manager - 25 Years Experience <br>";
+													echo "Roofing & General Construction <br>";
+													echo "General Manager - 25 Years Experience <br>";
+												}elseif( $record['UserType']=="5" ){
+													echo "General Manager - 25 Years Experience <br>";
+													echo "Roofing & General Construction <br>";
+												}
+
+									 }
+
+									 if($record['UserType']=="3" ||  $record['UserType']=="6" ) { 
+
+										echo "<br>Advertising,Advertising,Advertising <br>";
+
+										echo "Advertising,Advertising,Advertising <br>";
+
+									 } ?>
+								</label>
+							</div>
+						</div>
+					</div>
+				</div>
+        </div>
+		<?php if($this->session->userdata('user_id')!=$record['BusinessCardUserID']){ ?>
+		<div class="col-md-100">
+			<div class="col-md-100 pull-left">
+		<?php if($record['BusinessCardNetworkID']!='' && $record['BusinessCardNetworkID']!=NUll  ) { ?>
+				<a href="javascript:void(0)" class="btn btn-default btn-cstm btn-active" id="<?php echo $record['BusinessCardID'];?>-discard" onclick="DisCard('<?php echo $record['BusinessCardID'];?>');"  >Discard</a>
+				
+		<?php }else { ?>			
+			<a href="javascript:void(0)" class="btn btn-default btn-cstm btn-active" onclick="KeepCard('<?php echo $record['BusinessCardID'];?>');" id="<?php echo $record['BusinessCardID'];?>-keepcard" >Keep Card</a>
+		<?php }
+		$checkFriend = checkFriendList($record['BusinessCardUserID'],$this->session->userdata('user_id'));
+	
+		if($checkFriend['ID']!=""){
+		?>
+		<a href="javascript:void(0)" class="btn btn-default btn-cstm" id="<?php echo $record['BusinessCardUserID'];?>-breakHandshake" onclick="BreakHandshake('<?php echo $record['BusinessCardUserID'];?>');" >Break</a>
+		<?php }else {?> 
+		<a href="javascript:void(0)" class="btn btn-default btn-cstm" id="<?php echo $record['BusinessCardUserID'];?>-SendHandshake" onclick="SendHandshake('<?php echo $record['BusinessCardUserID'];?>');">Send Handshake</a>
+		<?php } ?>		
+		<a href="javascript:void(0)" class="btn btn-default btn-cstm">Change Key</a>
+		
+		<a href="javascript:void(0)" class="btn btn-default btn-cstm">Message</a>
+		
+		
+			</div>
+		</div>
+		<?php } ?>
+		
+		
+		</div>
+   <?php 
+		if($i%2==0 ){
+		 echo '</div>';
+		}
+	 $i++;} ?>
+	 <?php echo $paginglinks;?>
+    <div class="col-md-100 advance-search">
+					<input type="submit" class="btn btn-action" value="Add Cards" name="">
+					</div>
+					</form>
+    </div>
+		
+   
+	</div>
+	</div>
+	
+	</div>
+	</div>
+	
+		

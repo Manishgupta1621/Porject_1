@@ -1,0 +1,35 @@
+Changes made to address recent issues
+
+1) application/core/MY_Controller.php
+- Added PHP 8 compatibility defines for removed mbstring overload constants to avoid vendor error:
+  - Defined global constants: MB_OVERLOAD_MAIL=1, MB_OVERLOAD_STRING=2, MB_OVERLOAD_REGEX=4
+  - Defined namespaced constants: Patchwork\Utf8\MB_OVERLOAD_MAIL=1, Patchwork\Utf8\MB_OVERLOAD_STRING=2, Patchwork\Utf8\MB_OVERLOAD_REGEX=4
+- Inserted these defines before including phpBB in all phpBB integration methods:
+  - user_add_phpbb(...)
+  - user_update_phpbb(...)
+  - validate_username_phpbb(...)
+- Purpose: Fix "Undefined constant \"Patchwork\\Utf8\\MB_OVERLOAD_STRING\"" originating from phpBB3/vendor/patchwork/utf8/src/Patchwork/Utf8/Bootup.php when running on PHP 8 during signup steps.
+
+2) application/models/ClientModel.php
+- Fixed TypeError (count(): Argument #1 must be of type Countable|array, string given) at line 123.
+- Updated conditional checks to safely handle non-array input and missing index:
+  - In getClients(): replaced
+    if (isset($UserCompanyRoleList) && count($UserCompanyRoleList) > 0 && is_array($UserCompanyRoleList) && $postData['showallclient'] != "on") {
+    with
+    if (is_array($UserCompanyRoleList) && !empty($UserCompanyRoleList) && (!isset($postData['showallclient']) || $postData['showallclient'] != "on")) {
+  - Applied the same fix in client_auto_complete() near line 649.
+- Purpose: Prevent calling count() on a string and avoid undefined index notices for 'showallclient'.
+
+Notes
+- Linter checks passed for both modified files.
+- No other files were changed.
+
+3) index.php
+- Removed unconditional forcing of display_errors and let it be controlled by ENVIRONMENT only.
+- Set display_errors to 0 even in 'development' to avoid showing PHP lines on screen during logout.
+- Purpose: Prevent error details from being rendered to end-users.
+
+4) application/config/local.config.php
+- Set $db['phpbb']['db_debug'] = FALSE and $db['demodb']['db_debug'] = FALSE to suppress DB error output.
+- Commented out ENVIRONMENT override so index.php controls environment centrally.
+- Purpose: Ensure errors are logged, not displayed.

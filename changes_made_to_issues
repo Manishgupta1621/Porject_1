@@ -1,0 +1,60 @@
+Changes made to address reported issues (comprehensive log)
+
+1) application/core/MY_Controller.php
+- Added PHP 8 compatibility defines for removed mbstring overload constants to avoid vendor errors:
+  - Defined global constants: MB_OVERLOAD_MAIL=1, MB_OVERLOAD_STRING=2, MB_OVERLOAD_REGEX=4
+  - Defined namespaced constants: Patchwork\Utf8\MB_OVERLOAD_MAIL=1, Patchwork\Utf8\MB_OVERLOAD_STRING=2, Patchwork\Utf8\MB_OVERLOAD_REGEX=4
+- Inserted these defines before including phpBB in all phpBB integration methods:
+  - user_add_phpbb(...)
+  - user_update_phpbb(...)
+  - validate_username_phpbb(...)
+- Purpose: Fix "Undefined constant Patchwork\Utf8\MB_OVERLOAD_STRING" from phpBB vendor libs on PHP 8 during signup and other flows.
+
+2) application/models/ClientModel.php
+- Fixed TypeError (count(): must be Countable|array) where a non-array value could be counted.
+- Updated conditionals to safely handle non-array input and missing index:
+  - In getClients():
+    if (is_array($UserCompanyRoleList) && !empty($UserCompanyRoleList) && (!isset($postData['showallclient']) || $postData['showallclient'] != "on")) { ... }
+  - In client_auto_complete(): same pattern as above.
+- Purpose: Prevent calling count() on invalid types; avoid undefined index 'showallclient'.
+
+3) application/helpers/general_helper.php
+- Fixed unquoted date format usage causing Undefined constant warnings.
+- Replaced: date(Y - m - d) -> date('m-d-Y') in two places where EndDate is compared.
+- Purpose: Ensure valid date formatting and eliminate warnings.
+
+4) themes/default/dashboard/dashboard-pro.php
+- Fixed TypeError (count(): must be Countable|array, bool given) by guarding with is_array() before count().
+- Updated multiple list checks to this pattern: if (isset($var) && is_array($var) && count($var) > 0) { ... }
+  - Affected variables/sections: UnAssignedLeads, AssignedLeads, SalesPersonList, managerList, taskList, AssignedtaskList, TopSalesPerson.
+- Purpose: Prevent count() on booleans or non-arrays in the dashboard.
+
+5) application/config/constants.php
+- Added global compatibility shim for mbstring overload constants so vendor code always finds them:
+  - Global: MB_OVERLOAD_MAIL, MB_OVERLOAD_STRING, MB_OVERLOAD_REGEX
+  - Namespaced: Patchwork\Utf8\MB_OVERLOAD_MAIL, Patchwork\Utf8\MB_OVERLOAD_STRING, Patchwork\Utf8\MB_OVERLOAD_REGEX
+- Purpose: Fix Patchwork/Utf8 constant errors across the whole app, not just signup.
+
+6) index.php
+- Removed unconditional ini_set('display_errors', 1) after ENVIRONMENT switch to avoid forcing on-screen errors.
+- Set display_errors to 0 even in 'development' block to ensure users don’t see PHP notices on logout or elsewhere.
+- Purpose: Prevent error details from being shown to end-users; keep control centralized in ENVIRONMENT.
+
+7) application/controllers/Signup.php
+- Commented a direct ini_set('display_errors',1) call.
+- Purpose: Avoid enabling on-screen errors from within controller code.
+
+8) application/config/local.config.php
+- Set $db['phpbb']['db_debug'] = FALSE and $db['demodb']['db_debug'] = FALSE to suppress DB error output.
+- Commented the ENVIRONMENT override so that index.php remains the single source of truth for environment setting.
+- Purpose: Suppress direct DB error display and maintain consistent environment handling.
+
+9) application/controllers/Logout.php
+- Wrapped phpBB includes and session termination with temporary error suppression during logout:
+  - Lowered error_reporting to hide notices/warnings/deprecated and disabled display_errors; restored previous settings after.
+  - Ensured $user->session_begin() is called before $user->session_kill() to avoid undefined index warnings inside phpBB’s session.php.
+- Purpose: Stop phpBB debug warnings from appearing on screen during logout.
+
+Notes
+- All modified files passed linter checks after changes.
+- If any additional on-screen notices appear, they likely come from vendor libraries or other direct ini_set('display_errors',1) calls; these can be neutralized similarly if needed.

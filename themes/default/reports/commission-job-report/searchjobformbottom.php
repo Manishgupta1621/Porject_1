@@ -1,0 +1,75 @@
+ <div class="col-md-100 col-md-offset-0 col-sm-100 small_full_width_container">
+  <div class="panel panel-default brdr_none_pnnel">
+    <div id="SearchFormAreaBottom" class="panel-body"> <a href="javascript:void(0)" class="SearchCancelBottom search_close"><span class="glyphicon glyphicon-remove-circle pull-right custm-close"></span></a>
+      <div class="advance_forms">
+        <h3 class="thin text-center">Filter By:</h3>
+        <form name="JobsSearchFormBottom" id="JobsSearchFormBottom" action="" method="get">
+          <input type="hidden" name="formtype" id="formtype" value="bottom">
+          <div class="col-md-50 col-sm-50 col-xs-100">
+            <div class="top-margin clearfix"><div class="slider_content_row_2">
+              <label class="col-md-100">Client First Name:</label>
+              <div class=" col-md-100">
+               <div class="slider_txtfield"> <input type="text"  class="form-control client_first_name" name="client_first_name" id="client_first_name" value="<?php echo $this->input->get('client_first_name');?>" ></div>
+                <?php /*<input type="hidden" name="client" id="client" class="client" value="<?php echo $this->input->get('client');?>">*/?>
+              </div></div>
+            </div>
+            <div class="top-margin clearfix"><div class="slider_content_row_2">
+              <label class="col-md-100">Job #:</label>
+              <div class=" col-md-100">
+               <div class="slider_txtfield"> <input type="text" class="form-control job_no"  name="job_no" id="job_no" value="<?php echo $this->input->get('job_no');?>"></div>
+              </div></div>
+            </div>
+            <div class="top-margin clearfix small_row_release">
+              <label class="col-md-100 full_label"><strong>Date:</strong></label>
+              <div class="row">
+                <div class="col-xs-49 small_row_release"><div class="slider_content_row_2">
+                  <label class="col-md-100">Start:</label>
+                  <div class="col-md-100">
+                   <div class="slider_txtfield"> <input type="text" class="form-control" name="start_date" id="start_date"  value="<?php echo $this->input->get('start_date');?>"></div>
+                  </div></div>
+                </div>
+                <div class="col-xs-49 col-xs-offset-2 small_row_release"><div class="slider_content_row_2">
+                  <label class="col-md-100">End:</label>
+                  <div class="col-md-100">
+                    <div class="slider_txtfield"><input type="text" class="form-control" name="end_date" id="end_date" value="<?php echo $this->input->get('end_date');?>"></div>
+                  </div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-50 col-sm-50 col-xs-100">
+            <div class="top-margin clearfix"><div class="slider_content_row_2">
+              <label class="col-md-100">Client Last Name:</label>
+              <div class=" col-md-100">
+                <div class="slider_txtfield"><input type="text"  class="form-control client_last_name" name="client_last_name" id="client_last_name" value="<?php echo $this->input->get('client_last_name');?>" ></div>
+              </div></div>
+            </div>
+            <div class="top-margin clearfix small_row_release">
+              <label class="col-md-100 full_label"><strong>Contract Amount:</strong></label>
+              <div class="row">
+                <div class="col-xs-49 small_row_release"><div class="slider_content_row_2">
+                  <label class="col-md-100">Min:</label>
+                  <div class="col-md-100">
+                   <div class="slider_txtfield"> <input type="text" placeholder="$" class="form-control curMask" name="amount_start" value="<?php echo $this->input->get('amount_start');?>"></div>
+                  </div></div>
+                </div>
+                <div class="col-xs-49 col-xs-offset-2 small_row_release"><div class="slider_content_row_2">
+                  <label class="col-md-100">Max:</label>
+                  <div class="col-md-100">
+                   <div class="slider_txtfield"> <input type="text" placeholder="$" class="form-control curMask" name="amount_end" value="<?php echo $this->input->get('amount_end');?>"></div>
+                  </div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="clear"></div>
+          <div class="col-lg-100 text-center margin-top-15">
+            <input type="hidden" name="pagelimit" value="<?php echo $pagelimit; ?>">
+            <input type="submit" name="submit" value="Search" class="btn btn-action greenbtn smallbtn">
+            <input type="button" name="SearchFormHideBottom" id="SearchFormHideBottom" value="Cancel" class="btn btn-action redbtn smallbtn">
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>

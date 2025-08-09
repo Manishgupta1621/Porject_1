@@ -1,0 +1,62 @@
+/* .redbtn{
+	background-color:blue;	
+}
+*/
+	.jobprintview{
+	clear:both;	
+	}
+	
+	.jobprintview .col-md-50{
+	width:50%;
+	float:left;
+	padding:0 15px;
+	}
+	
+	.jobprintview .col-md-33{
+	width:33%;
+	float:left;
+	padding:0 15px;
+	}
+	
+	@page { size : landscape; }
+
+.payments-columns{
+	    column-count: 3;
+		-moz-column-count: 3;
+	    -webkit-column-count: 3;
+}
+.payments-columns .col-md-33 {
+    width: 100% !important;
+}
+
+.jobprintview .scalable{
+height:auto !important;	
+}
+
+@media print{
+	.jobprintview{
+		width:1200px;
+		padding-left:20px;
+	}
+	
+	.no-print{
+	display:none;	
+	}
+	
+
+.job-profits {page-break-after: always; page-break-inside: avoid; }
+
+.payments{
+    display: block; /* unhide all tabs */
+    break-before: always;
+    page-break-before: always;	
+}
+
+.payment-page-break{
+margin-bottom:100px;	
+}
+
+.payments-columns .col-md-33 {
+    width: 33% !important;
+}
+}

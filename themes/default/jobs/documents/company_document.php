@@ -1,0 +1,171 @@
+<div id="vendorpage">
+	<div class="custom-change-width">
+		 <div class="add_deletepaging row col-md-100 postnRelatve">
+		<?php include 'searchtopcompany.php';?>
+    </div>
+        </div>
+        <div class="container text-center">
+
+		<div class="table-responsive">
+
+		<?php if($this->session->flashdata('message')){ ?><div><?php echo '<p class="succeess">' .$this->session->flashdata('message').'</p>'; ?></div><?php } ?>
+
+		
+
+				<div class="text-left zdisplaying col-md-17" ><?php echo "Displaying $paging_result_start_company - $paging_result_end_company of $paging_result_total_company";?></div>
+<div class="col-md-18 ">
+            <select id="jobaction" name="jobaction" class="form-control jobaction">
+               <option value="">Select Action</option>
+               <option value="delete">Delete</option>
+            </select>
+         </div>
+         <div class="col-md-30 col-md-offset-2"><input type="button" name="SearchFormShowCompany" id="SearchFormShowCompany" value="Search" class="btn margin-top-3 nomar smallbtn redbtn btn-action">
+         <a href="<?php //echo site_url('#');?>#" class="btn smallbtn nomar margin-top-3 btn-action btn-mngnno blackbtn">Add</a></div>
+
+<div class="clear"></div>
+		<div class="col-md-100">
+	    	<table class="table zredstyle table-bordered table-striped font-table" id="vendorpagetop">
+
+	      	<thead>
+
+	        <tr class="txtalighright">
+
+			  <th></th>	
+
+			  <th>Document Name</th>
+
+			  <th>Company Name</th>			 
+
+			  <th>Date Added</th>
+
+	        </tr>
+
+	      </thead>
+
+	      <tbody>        
+
+			<?php if(isset($CompanyDocumentRecords) && $CompanyDocumentRecords!="") {
+
+				foreach($CompanyDocumentRecords as $record){ ?>
+
+			<tr >
+
+	          <td scope="row"><input type="checkbox" name="jobId" value="<?php echo $record['document_id'] ?>" class="jobcheckbox" id="checkboxId-<?php echo $record['document_id'] ?>"> </td>
+
+			  <td class="text-success" ><?php echo $record['document_name'] ?></td> 
+
+			
+
+				 
+
+		<td class="text-success" onclick="selectRow('<?php echo $record['document_id'] ?>')"><?php echo $record['CompanyName'] ?></td>				 
+
+	         <td class="text-success" onclick="selectRow('<?php echo $record['document_id'] ?>')"><?php echo mdate($this->config->item('dateFormatString'),strtotime($record['CreatedAt']));?></td>
+
+	       </tr>
+
+			<?php } }else { ?>
+
+				<tr>
+
+	          <td    class="text-success" colspan="5" align="center" style="text-align:center">No Records found in database </td>
+
+	        </tr>
+
+			<?php } ?>
+
+	        <tr>
+
+	          <td    class="text-success" colspan="5" align="center" style="text-align:center"><?php echo $paginglinksCompany;?> </td>
+
+	        </tr>
+
+	      </tbody>
+
+	    </table>
+
+		 </div>
+
+    </div>
+
+    <div class="add_deletepaging row actionCstm postnRelatve">
+
+    <div class="text-left nomar col-md-17">
+
+			<select id="jobaction" name="jobaction" class="form-control jobaction">
+
+			<option value="">Select Action</option>
+
+			<option value="delete">Delete</option>
+
+			</select>
+
+	</div>
+
+
+	<div class="col-md-28 advance-search-bottom"><input type="button" name="SearchFormShowBottomCompany" id="SearchFormShowBottomCompany" value="Search" class="btn redbtn nomar smallbtn btn-action">
+<a href="<?php //echo site_url('#');?>#" class="btn btn-action blackbtn nomar smallbtn btn-mngnno">Add</a>
+
+	</div>
+
+		<?php include 'searchbottomcompany.php';?>
+
+
+
+    </div>
+
+	
+
+	
+
+ 
+
+	</div>
+
+    </div>
+
+    <script type="text/javascript">
+
+	    $('.jobaction').on('change', function() {
+
+			  var action = this.value ;
+
+			  var count = $(".jobcheckbox:checked").length;
+
+			  if(action!='' && count >0 ){
+
+			  		if(count > 1){
+
+					 	alert('You may perform action only one record at a time');
+
+					}else{
+
+						var documentid = $( ".jobcheckbox:checked").val();
+
+						 if(action=='delete'){
+
+							if (confirm("Are you sure you want to delete this document?")) {
+
+								location.href="<?php echo site_url('jobs/deletejobdocument');?>/"+documentid;
+
+
+
+							}
+
+								return false;
+
+
+
+						}
+
+					}
+
+			 }else{
+
+			 	alert('Please chose any one action and checked one checkbox');
+
+			 }
+
+		});
+
+    </script>

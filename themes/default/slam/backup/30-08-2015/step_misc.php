@@ -1,0 +1,123 @@
+      <div class="row" class="col-md-98"> 
+        <hr>
+        <div class="title_workorder col-md-98">Information</div>
+        <div class="col-md-100"> 
+          <!--first col-->
+          <div class="col-md-100">
+            <div class="top-margin clearfix">
+              <label class="col-md-30 col-md-offset-10">Order Type:<span class="text-danger">*</span></label>
+              <div class=" col-md-40">
+                <select name="order_type" class="form-control">
+                  <option value="1">Roof Order</option>
+                  <option value="2" selected="selected">Misc Order</option>
+                  <option value="3">Custom Order</option>
+                </select>
+
+              </div>
+
+            </div>
+
+          </div>
+
+          <!--end first col--> 
+
+          <!--second col-->
+
+          <div class="col-md-100">
+
+            <div class="top-margin clearfix">
+
+              <label class="col-md-30 col-md-offset-10">Work Description:<span class="text-danger">*</span></label>
+
+              <div class=" col-md-40">
+
+		<textarea name="WorkDescription" class="form-control"></textarea>
+
+              </div>
+
+            </div>
+
+          </div>
+
+          <!--end second col-->
+
+          <div class="col-md-100">
+
+            <div class="top-margin clearfix">
+
+              <label class="col-md-30 col-md-offset-10">Materials Needed:<span class="text-danger">*</span></label>
+
+              <div class=" col-md-40">
+
+                <textarea name="" class="form-control"></textarea>
+
+              </div>
+
+            </div>
+
+          </div>
+
+        </div>
+
+        
+
+        <div class="col-md-100"> 
+		<div class="col-md-100 top-margin">
+                     <div class="top-margin clearfix">
+                        <label class="col-md-16 col-md-offset-10"><span class="text-danger"></span></label>
+                        <div style="text-align:right;" class="col-md-30">Here is an example note:</div>
+                        <div class="col-md-10 col-md-offset-5">1/15/15</div>
+                        <div class="col-md-20"><a href="#">Edit</a>   <a href="#">Delete</a></div>
+                        
+                     </div>
+                      </div>
+                      
+                      <div class="col-md-100">
+                     <div class="top-margin clearfix">
+                        <label class="col-md-16 col-md-offset-10"><span class="text-danger"></span></label>
+                        <div style="text-align:right;" class="col-md-30">Here is an example note:</div>
+                        <div class="col-md-10 col-md-offset-5">1/15/15</div>
+                        <div class="col-md-20"><a href="#">Edit</a>   <a href="#">Delete</a></div>
+                        
+                     </div>
+                      </div>
+		<div class="col-md-100">
+            <div class="top-margin clearfix">
+              <label class="col-md-30 col-md-offset-10">Notes:<span class="text-danger">*</span></label>
+              <div class=" col-md-40">
+               <textarea name="" class="form-control"></textarea>
+<div class=" col-md-100 text-right" style="padding:0px;">
+                     <input type="button" id="submit_note" class="btn btn-action" value="Save" >&nbsp; &nbsp;<input type="button" id="cancel_note" class="btn btn-action" value="Cancel"></div>
+              </div>
+              
+
+            </div>
+
+          </div>
+
+          <!--end first col--> 
+
+          <!--second col-->
+
+          <div class="col-md-100">
+
+            <div class="top-margin clearfix">
+
+              <label class="col-md-30 col-md-offset-10">Delivery Instructions:<span class="text-danger">*</span></label>
+
+              <div class=" col-md-40">
+
+                <textarea name="Biography" class="form-control"></textarea>
+
+              </div>
+              
+              
+
+            </div>
+
+          </div>
+
+          <!--end second col-->         
+
+        </div>
+      </div>      

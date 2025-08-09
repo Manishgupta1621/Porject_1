@@ -1,0 +1,95 @@
+<script src="//ajax.googleapis.com/ajax/libs/jquery/1.10.2/jquery.min.js" type="text/javascript"></script>
+<script src="<?php echo SITE_THEME;?>default/assets/js/jquery.maskMoney.js" type="text/javascript"></script>
+	<!-- just necessary for syntax highlight -->
+	
+	<script type="text/javascript">
+	 $(function(){
+			//$("#demo2").maskMoney();
+			$(".perMask").maskMoney({thousands:'', decimal:'.', allowZero:true, suffix: '%'});
+	 });
+	
+	</script>
+	
+<div id="add_venderpage">
+<div class="table-responsive">
+		<h2 class="thin">Accounting Defaults</h2>
+        
+        <!--Search Vendor-->
+        <div class="col-md-100 col-md-offset-0 col-sm-98 col-sm-offset-2">
+					<div class="panel panel-default">
+						<div class="panel-body">
+							<p>* Indicates field is required</p>
+							<hr>
+								<?php
+                     echo validation_errors('<p class="error">');
+                     echo '<p class="succeess">' .$this->session->flashdata('success_msg').'</p>';
+                ?>
+							<form name="AcountForm" action="" method="post">
+							
+								<div class="row">
+                                <div class="col-md-100">
+									<div class="top-margin clearfix">
+										<label class="col-md-30 col-md-offset-10">Commission on Profit : <span class="text-danger">*</span></label>
+										<div class=" col-md-40"><input type="text" class="form-control perMask" name="CommissionOnProfit" value="<?php echo $PaymentSettingData->CommissionOnProfit;?>" id="phone"></div>
+									</div>
+									<div class="top-margin clearfix">
+										<label class="col-md-30 col-md-offset-10">Commission on Gross : <span class="text-danger">*</span></label>
+										<div class=" col-md-40"><input type="text" class="form-control perMask" name="CommissionOnGross"  value="<?php echo $PaymentSettingData->CommissionOnGross;?>"></div>
+									</div>
+									<div class="top-margin clearfix">
+										<label class="col-md-30 col-md-offset-10">Management Fee :  <span class="text-danger">*</span></label>
+										<div class=" col-md-40"><input type="text" class="form-control perMask" name="ManagementFee"  value="<?php echo $PaymentSettingData->ManagementFee;?>"></div>
+									</div>
+									<div class="top-margin clearfix">
+										<label class="col-md-30 col-md-offset-10">Overhead Cost :  <span class="text-danger">*</span></label>
+										<div class=" col-md-40"><input type="text" class="form-control perMask" name="OverheadCosts"   value="<?php echo $PaymentSettingData->OverheadCosts;?>"></div>
+									</div>
+									<div class="top-margin clearfix">
+										<label class="col-md-30 col-md-offset-10">Draw on Client Payments :  <span class="text-danger">*</span></label>
+										<div class=" col-md-40"><input type="text" class="form-control perMask" name="DrawOnClientPayments"   value="<?php echo $PaymentSettingData->DrawOnClientPayments;?>"></div>
+									</div>
+									<div class="top-margin clearfix">
+										<label class="col-md-30 col-md-offset-10">Draw on Contract Amount :  <span class="text-danger">*</span></label>
+										<div class=" col-md-40"><input type="text" class="form-control perMask" name="DrawOnContractAmount"  value="<?php echo $PaymentSettingData->DrawOnContractAmount;?>"></div>
+									</div>
+								
+									
+								
+								
+								
+								
+								
+                                </div>
+                          
+                                
+                                
+                                </div>
+
+								
+
+								<hr>
+
+								<div class="row">
+									<div class="col-lg-78 text-center col-sm-offset-3">
+									<input type="hidden" name="PaymentSettingId" value="<?php echo $PaymentSettingData->ID;?>" >
+										<button class="btn btn-action" type="submit">Save</button>
+                                        <button class="btn btn-action" type="submit">Cancel</button>
+									</div>
+								</div>
+							</form>
+						</div>
+					</div>
+
+				</div>
+                
+                  <!--Search Vendor END/-->
+        
+        
+        </div>
+        <div class="container text-center">
+        
+        
+        
+		
+	</div>
+    </div>

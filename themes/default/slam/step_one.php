@@ -1,0 +1,98 @@
+<hr>
+    <div class="title_workorder">Roof Information</div>
+                     
+               
+               <div class="col-md-100">
+                  <!--first col-->
+                  <div class="col-md-33">
+                     <div class="top-margin clearfix">
+                        <label class="col-md-30 col-md-offset-10">1 Story (# squares):<span class="text-danger">*</span></label>
+                        <div class=" col-md-40"><input type="text" name="1_story" class="form-control" maxlength="100" id="firstname" name="firstname"></div>
+                     </div>
+                     <div class="top-margin clearfix">
+                        <label class="col-md-30 col-md-offset-10">MainPitch:<span class="text-danger">*</span></label>
+                        <div class=" col-md-40"><select name="mainpitch" class="form-control">
+                                                            <option value="AK">AK</option>
+                                                         
+                                                         </select></div>
+                     </div>
+                     <div class="top-margin clearfix">
+                        <label class="col-md-30 col-md-offset-10">MainPitch:</label>
+                        <div class=" col-md-40"><select name="mainpitch_2" class="form-control">
+                                                            <option value="AK">AK</option>
+                                                            
+                                                         </select></div>
+                     </div>
+                  </div>
+                  <!--end first col-->
+                  <!--second col-->
+                  <div class="col-md-33">
+                     <div class="top-margin clearfix">
+                        <label class="col-md-30 col-md-offset-10">2 Story (# squares):<span class="text-danger">*</span></label>
+                        <div class=" col-md-40"><input type="text"  class="form-control" maxlength="100" id="2_story" name="2_story"></div>
+                     </div>
+                     <div class="top-margin clearfix">
+                        <label class="col-md-30 col-md-offset-10"># squares:<span class="text-danger">*</span></label>
+                        <div class=" col-md-40"><input type="text"  class="form-control" maxlength="100" id="squares_2" name="squares_2"></div>
+                     </div>
+                     <div class="top-margin clearfix">
+                        <label class="col-md-30 col-md-offset-10"># squares:</label>
+                        <div class=" col-md-40"><input type="text"  class="form-control" maxlength="100" id="emailaddress" name="emailaddress"></div>
+                     </div>
+                     
+                     
+                  </div>
+                  <!--end second col-->
+                  <div class="col-md-33">
+                     <div class="top-margin clearfix">
+                        <label class="col-md-30 col-md-offset-10">3 Story (# squares):<span class="text-danger">*</span></label>
+                        <div class=" col-md-40"><input type="text"  class="form-control" maxlength="100" id="3_story" name="3_story"></div>
+                     </div>
+                     
+                  </div>
+               </div>
+			   
+			    <div class="title_workorder">Roof Removal</div>
+                  <div class="col-md-100 top-margin">
+          <label class="col-md-15 text-left">Removal Existing Roof?*<span class="text-danger">*</span></label>
+          <div class=" col-md-75">
+			
+			<label><input type="radio" value="yes" class="zbigcheckbox" name="roof_removel">Yes</label>
+            <label><input type="radio" value="no" class="zbigcheckbox" name="roof_removel">No</label>
+              </div>
+        </div>
+               <div class="col-md-100">
+               
+               
+                  <!--first col-->
+                  <div class="col-md-33">
+                     <div class="top-margin clearfix">
+                        <label class="col-md-30 col-md-offset-10">1 Layer (# squares):<span class="text-danger">*</span></label>
+                        <div class=" col-md-40"><input type="text"  class="form-control" maxlength="100" id="1_layer" name="1_layer"></div>
+                     </div>
+                     
+                     
+                  </div>
+                  <!--end first col-->
+                  <!--second col-->
+                  <div class="col-md-33">
+                     <div class="top-margin clearfix">
+                        <label class="col-md-30 col-md-offset-10">2 Layer (# squares):<span class="text-danger">*</span></label>
+                        <div class=" col-md-40"><input type="text"  class="form-control" maxlength="100" id="2_layer" name="2_layer"></div>
+                     </div>
+                     
+                     
+                  </div>
+                  <!--end second col-->
+                  <div class="col-md-33">
+                     <div class="top-margin clearfix">
+                        <label class="col-md-30 col-md-offset-10">3 Layer (# squares):<span class="text-danger">*</span></label>
+                        <div class=" col-md-40"><input type="text"  class="form-control" maxlength="100" id="3_layer" name="3_layer"></div>
+                     </div>
+                     
+                     
+                  </div>
+               </div>
+			   
+			             
+                
