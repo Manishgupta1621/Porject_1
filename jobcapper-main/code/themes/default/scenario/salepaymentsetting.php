@@ -1,0 +1,42 @@
+<div class="col-md-100 top-margin clearfix">
+				 <a class="btn btn-primary btn-md btn-block" href="#">Fill(<?php echo $SalePerson[0]['SalePersonName'];?>)'s Payment setting below</a>
+			</div>
+			<div class="col-md-100">
+			
+			<div class="border-outer-table top-margin" >
+				<table class="table">
+					  
+					  <tr>
+					  </tr>
+					<tr>
+						<td>Manager</td>
+						
+						<td> <input type="text" name="management_fee" id="management_fee" value="<?php echo $SalePerson[0]['ManagementFee'];?>"></td>
+					</tr>
+					<tr>
+						<td>OverHead</td>
+						
+						<td> <input type="text" name="over_head_costs" id="over_head_costs" value="<?php echo $SalePerson[0]['OverheadCosts'];?>"></td>
+					</tr>
+					<tr>
+						<td>Fixed Lead Cost</td>
+						
+						<td> <input type="text" name="fixed_lead_cost" id="fixed_lead_cost" value="<?php echo $JobDetail[0]['FixedLeadCost'];?>"></td>
+					</tr>
+					<tr>
+						<td>% Gross Lead Cost</td>
+						
+						<td> <input type="text" name="gross_lead_cost" id="gross_lead_cost" value="<?php echo $JobDetail[0]['GrossLeadCostPercentage'];?>"></td>
+					</tr>
+					<tr>
+						<td>Rep. Commission on Profit</td>
+						
+						<td> <input type="text" name="commission_on_profit" id="commission_on_profit" value="<?php echo $SalePerson[0]['CommissionOnProfit'];?>"></td>
+					</tr>
+					<tr>
+						<td>Rep. Commission on Gross</td>						
+						<td> <input type="text" name="commission_on_gross" id="commission_on_gross" value="<?php echo $SalePerson[0]['CommissionOnGross'];?>"></td>
+					</tr>
+	
+				</table>
+			</div>

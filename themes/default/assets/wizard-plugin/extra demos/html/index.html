@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en" class="no-js">
+<head>
+    <meta charset="utf-8"/>
+    
+    <title>Power Tour - Demo</title>
+    
+    <!-- JQUERY CORE -->    
+    <script src="js/jquery-1.11.0.min.js"></script>            
+
+    <!-- POWERTOUR JS CORE -->    
+    <script src="js/powertour.2.5.1.min.js"></script>   
+             
+    <!-- POWERTOUR CSS CORE -->
+    <link rel="stylesheet" href="css/powertour.2.5.1.css"/>      
+    
+    <!-- POWERTOUR STYLING -->    
+    <link rel="stylesheet" href="css/powertour-style-clean.css"/>
+    
+    <!-- POWERTOUR ANIMATIONS(optional if you are using fx) -->
+    <link rel="stylesheet" href="css/animate.min.css"/>
+    
+    <!-- POWERTOUR SETUP -->
+	<script>
+		$(document).ready(function($){
+			$.powerTour({
+				tours : [
+					{
+						trigger            : '#powertour-demo-trigger-id',
+						startWith          : 1,
+						easyCancel         : true,
+						escKeyCancel       : true,
+						scrollHorizontal   : false,
+						keyboardNavigation : true,
+						loopTour           : false,
+						highlightStartSpeed: 200,// new 2.5.0
+						highlightEndSpeed  : 200,// new 2.3.0
+						onStartTour        : function(ui){ },
+						onEndTour          : function(ui){ },	
+						onProgress         : function(ui){ },
+						steps : [
+							  {
+								  hookTo          : '#powertour-demo-box-1',
+								  content         : '#step-id-1',
+								  width           : 400,
+								  position        : 'bm',
+								  offsetY         : 20,
+								  offsetX         : 0,
+								  fxIn            : 'flipInX',
+								  fxOut           : 'bounceOutLeft',
+								  showStepDelay   : 0,
+								  center          : 'step',
+								  scrollSpeed     : 400,
+								  scrollEasing    : 'swing',
+								  scrollDelay     : 0,
+								  timer           : '00:00',
+								  highlight       : false,
+								  keepHighlighted : false,
+								  keepVisible     : false,// new 2.2.0
+								  onShowStep      : function(ui){},
+								  onHideStep      : function(ui){ }
+							  },
+							  {
+								  hookTo          : '#powertour-demo-box-2',
+								  content         : '#step-id-2',
+								  width           : 300,
+								  position        : 'lt',
+								  offsetY         : 0,
+								  offsetX         : 20,
+								  fxIn            : 'fadeIn',
+								  fxOut           : 'fadeOut',
+								  showStepDelay   : 0,
+								  center          : 'step',
+								  scrollSpeed     : 400,
+								  scrollEasing    : 'swing',
+								  scrollDelay     : 0,
+								  timer           : '00:00',
+								  highlight       : true,
+								  keepHighlighted : false,
+								  keepVisible     : false,// new 2.2.0
+								  onShowStep      : function(ui){},
+								  onHideStep      : function(ui){ }
+							  },
+							  {
+								  hookTo          : '#powertour-demo-box-3',
+								  content         : '#step-id-3',
+								  width           : 400,
+								  position        : 'tl',
+								  offsetY         : -40,
+								  offsetX         : 40,
+								  fxIn            : 'rotateIn',
+								  fxOut           : 'rotateOut',
+								  showStepDelay   : 0,
+								  center          : 'step',
+								  scrollSpeed     : 400,
+								  scrollEasing    : 'swing',
+								  scrollDelay     : 0,
+								  timer           : '00:00',
+								  highlight       : false,
+								  keepHighlighted : false,
+								  keepVisible     : false,// new 2.2.0
+								  onShowStep      : function(ui){},
+								  onHideStep      : function(ui){ }
+							  }		
+						],
+						stepDefaults : [
+							{
+								width           : 300,
+								position        : 'tr',
+								offsetY         : 0,
+								offsetX         : 0,
+								fxIn            : 'fadeIn',
+								fxOut           : 'fadeOut',
+								showStepDelay   : 0,
+								center          : 'step',
+								scrollSpeed     : 400,
+								scrollEasing    : 'swing',
+								scrollDelay     : 0,
+								timer           : '00:00',
+								highlight       : true,
+								keepHighlighted : false,
+								keepVisible     : false,// new 2.2.0
+								onShowStep      : function(ui){ },
+								onHideStep      : function(ui){ }
+							}
+						 ]
+					}
+				]
+			});	
+		});	
+	</script>
+
+	<!-- DEMO (not needed) -->
+    <style>	
+		body{
+			font-family:Verdana, Geneva, sans-serif;
+			line-height:24px;
+			font-size:12px;
+			color:#555;
+		}
+		
+		#powertour-demo-trigger-id{
+			margin:80px auto 0 auto;			
+			height:60px; 
+			width:240px; 
+			text-align:center; 
+			background-color:#2854a1;
+			color:#fff;
+			text-decoration:none;
+			display: block;
+			line-height:45px;
+			text-transform:uppercase;
+			font-size:12px;
+			border-radius:5px;
+		}
+			#powertour-demo-trigger-id > span{
+				clear:both;
+				width:100%;
+				float:left;
+				line-height:0;
+				font-size:10px;
+				margin-top:-5px;
+				text-transform:lowercase
+			}
+		.powertour-demo-box{
+			margin:20px auto 0 auto;			
+			height:200px; 
+			width:240px; 
+			text-align:center; 
+			background-color:#fff;
+			border:1px solid #ccc;
+			text-decoration:none;
+			display: block;			
+			font-size:12px;
+			border-radius:5px;	
+		}
+			.powertour-demo-box > p{
+				line-height:160px;
+				text-transform:uppercase;
+			}
+			.powertour-demo-box > span{
+				clear:both;
+				width:100%;
+				float:left;
+				line-height:14px;
+				font-size:10px;
+				margin-top:-80px;
+				text-transform:lowercase
+			}
+	</style>
+</head>
+<body>
+
+	<!-- trigger -->
+    
+    <a href="javascript:void(0);" id="powertour-demo-trigger-id">
+    	Run power tour
+        <span>(trigger)</span>
+    </a>
+    
+    <!-- demo box -->
+    
+    <div class="powertour-demo-box" id="powertour-demo-box-1">
+    	<p>Demo box 1</p>
+        <span>(hookTo)</span>
+    </div>    
+
+    <div class="powertour-demo-box" id="powertour-demo-box-2">
+    	<p>Demo box 2</p>
+        <span>(hookTo)</span>
+    </div> 
+     
+    <div class="powertour-demo-box" id="powertour-demo-box-3">
+    	<p>Demo box 3</p>
+        <span>(hookTo)</span>
+    </div>  
+    
+    <!-- below this line are the steps -->
+    
+    <div class="single-step" id="step-id-1">
+        <h3>Step one</h3>
+        <p>This is the first step. I should be below 'demo box 1'.</p>
+        <br/>
+        <a href="#" data-powertour-action="next">Next step...</a>
+    </div>
+    
+    <div class="single-step" id="step-id-2">
+        <h3>Step two</h3>
+        <p>This is the second step and should be located next(left side) to 'demo box 2'.</p>
+        <br/>
+        <a href="#" data-powertour-action="prev">Prev step</a>
+        <a href="#" data-powertour-action="next" style="float:right">Next step</a>
+    </div>
+    
+    <div class="single-step" id="step-id-3">
+        <h3>Step three</h3>
+        <p>This is the third and last step and should be located above(with offset) 'demo box 3'.</p>
+        <br/>
+        <a href="#" data-powertour-action="prev">Prev step...</a>
+        <a href="#" data-powertour-action="stop" style="float:right">End tour</a>
+    </div>                    
+</body>
+</html>

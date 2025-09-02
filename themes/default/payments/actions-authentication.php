@@ -1,0 +1,1 @@
+<a href="{authHref}" {authonclick} class="authAction {classname}" title="{authtext}">{authtext}</a>

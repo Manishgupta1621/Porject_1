@@ -1,0 +1,178 @@
+.pricing_wraper {
+	padding:30px 10px;
+	background:#f4f4f4;
+}
+.price_heading {
+	text-align:center;
+	font-family: 'Open Sans', sans-serif;
+}
+.pricing_columns {
+	padding-top:30px;
+	padding-left:20px;
+	padding-right:20px;
+}
+.pricing-cost {
+	background:#fff;
+	text-align:center;
+	border-radius:3px;
+	box-shadow:0 1px 2px 0 rgba(0, 0, 0, 0.25);
+	position:relative;
+	text-align:center;
+	padding:0;
+	font-family:'Open Sans', sans-serif;
+	color:#303a4c;
+	transition: all 0.25s ease-in 0s;
+	-moz-transition: all 0.25s ease-in 0s;
+	-webkit-transition: all 0.25s ease-in 0s;
+	border:3px solid #fff;
+	cursor:pointer;
+	position:relative;
+	margin-bottom:20px;
+}
+.pricing-cost:after {
+	position:absolute;
+	left:-12px;
+	top:-12px;
+	width:41px;
+	content:'';
+	height:41px;
+	opacity:0;
+	transition:all ease 0.5s;
+	background:url(../images/chekc.png) no-repeat;
+}
+.pricing-cost:hover:after, .active-plan:after {
+	opacity:1;
+}
+.pricing-cost:hover, .active-plan {
+	border:3px solid #1e9021;
+	background:#fff;
+}
+.pricing-cost h5 {
+	background:#414141;
+	font:300 14px/21px open sans;
+	text-transform:uppercase;
+	color:#fff;
+	padding:11px 0;
+	text-align:center;
+	margin:0;
+}
+.pricing-cost h1 {
+	color:#464646;
+	font:48px/52px oswald;
+	padding-top:15px;
+}
+.pricing-cost h1 span {
+	position:relative;
+}
+.pricing-cost h1 span sup {
+	font: 300 16px/18px oswald;
+	right: 101%;
+	position: absolute;
+	top: 13px;
+}
+.pricing-cost h6 {
+	color:#b8b8b8;
+	font:11px/13px open sans;
+	text-transform:uppercase;
+	border-bottom:1px solid #dedede;
+	padding-bottom:15px;
+}
+.pricing-cost p {
+	color:#656565;
+	font:13px/20px open sans;
+	margin:0;
+	padding:12px 20px;
+}
+.pricing-cost a {
+	background:#ba2912;
+	display:inline-block;
+	margin:0 0 15px 0;
+	font:700 12px/13px open sans;
+	color:#fff;
+	text-decoration:none;
+	padding:10px 35px;
+}
+.pricing_additional {
+	text-align:center;
+	margin:auto;
+	width:100%;
+}
+.all_features {
+	padding:0;
+	margin:0 0 0 0;
+	width:100%; max-width:1000px; background:#fff; position:absolute; left:50%; margin-left:-500px;
+}
+.all_features.main_title {
+	margin-top:0;
+}
+.pricing_table {
+}
+.pricing_table table {
+	margin:0;
+}
+.pricing_table .table-responsive {
+	width:100%;
+}
+.pricing_table table thead th {
+	font:300 16px/17px open sans;
+	text-transform:uppercase;
+	color:#fff;
+	background:#242424;
+	padding:15px 0 !important;
+}
+.pricing_table table tbody td {
+	text-align:center;
+	font-size:16px;
+	font:13px/14px open sans;
+	color:#616161;
+}
+.pricing_table table thead th, .pricing_table table tbody td {
+	padding:15px 20px;
+	border-bottom:1px solid #eeeeee;
+}
+.pricing_table table tbody tr:hover td {
+	background:none;
+	color:inherit;
+}
+.pricing_table table tbody td:first-child {
+	text-align:right;
+}
+.pricing_table table tbody tr:hover a {
+	color:inherit;
+	font-weight:normal;
+	text-decoration:none;
+	text-shadow:none;
+}
+.pricing_table table tbody td a {
+	color:#303a4c;
+}
+.pricing_table table tbody td a:hover {
+	color:#b41800;
+}
+.pricing_table table tbody tr:hover .fa {
+	color:#00cc99;
+	text-shadow:none;
+}
+.pricing_table table tbody td .fa-check-circle {
+	font-size:16px;
+	color:#00cc99
+}
+.pricing_table table tbody td .fa-times-circle {
+	font-size:16px;
+	color:#b41800
+}
+.pricing_table table tbody tr:hover .fa-times-circle {
+	font-size:16px;
+	color:#b41800
+}
+.pricing-cost:hover a, .active-plan a {
+	background:#1e9021;
+}
+@media (min-width:768px) and (max-width:1920px) {
+.pricing_wraper .pricing_columns .col-md-33 {
+	padding:0 10px;
+}
+.pricing-cost {
+	margin-bottom:20px;
+}
+}

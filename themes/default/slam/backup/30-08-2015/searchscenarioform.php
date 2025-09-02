@@ -1,0 +1,101 @@
+<div class="col-md-100 col-md-offset-0 col-sm-98 col-sm-offset-2">
+<div class="panel panel-default brdr_none_pnnel">
+<div id="SearchFormArea">
+<div class="panel-body">
+<h3 class="thin text-center">Filter By:
+		<a href="javascript:void(0)"  class="SearchCancel">
+		<span class="glyphicon glyphicon-remove-circle pull-right custm-close"></span>
+	</a>
+</h3>
+
+<form name="SearchForm" id="SearchForm" action="" method="get">
+
+	<div class="row">
+
+    <div class="col-md-70">
+
+    <div class="top-margin clearfix">
+
+		<label class="col-md-24">Name:</label>
+
+		<div class=" col-md-62"><input type="text" class="form-control" name="name" id="name"  value="<?php echo $this->input->get('name');?>"></div>
+
+	</div>
+
+	<div class="top-margin clearfix">
+
+		<label style="" class="col-md-23">Estimated Amount:</label>
+
+		<div class="col-md-34">
+
+<label class="col-md-30" style="font-size: 13px; text-align: right;">Between:</label>
+
+<div class="col-md-68" style="padding-right: 0px;">
+
+<input type="text" placeholder="$" class="form-control" name="amount_start" value="<?php echo $this->input->get('amount_start');?>">
+
+</div>
+
+		 </div>
+
+		 <div class="col-md-34">
+
+<label style="font-size: 13px;" class="col-md-16">End:</label>
+
+<div class="col-md-68" style="padding-right: 0px;">
+
+<input type="text" placeholder="$" class="form-control" name="amount_end" value="<?php echo $this->input->get('amount_end');?>">
+
+</div>
+
+		 </div>	
+
+	</div>	
+
+    </div>
+
+    <div class="col-md-30">
+
+  <div class="top-margin clearfix">
+
+		<label class="col-md-30">Job #:</label>
+
+		<div class=" col-md-70"> <input type="text" class="form-control"  name="job_no" id="job_no" value="<?php echo $this->input->get('job_no');?>"></div>
+
+	</div>
+
+    </div>
+
+ </div>
+
+	<div class="row">
+
+		<div class="col-lg-100 text-center">
+
+&nbsp;
+
+		</div>
+
+	</div>
+
+		<div class="row">
+
+		<div class="col-lg-100 text-center">
+
+<input type="submit" name="submit" value="Search" class="btn btn-action redbtn smallbtn">
+
+<input type="button" name="SearchFormHide" id="SearchFormHide" value="Cancel" class="btn btn-action blackbtn smallbtn">
+
+		</div>
+
+	</div>
+
+</form>
+
+</div>
+
+	</div>
+
+</div>
+
+	</div>  

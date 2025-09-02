@@ -1,0 +1,388 @@
+<link rel="stylesheet" href="http://code.jquery.com/ui/1.11.0/themes/smoothness/jquery-ui.css">
+	<!-- just necessary for syntax highlight -->
+	 
+	 
+	 <?php //echo '<pre>';
+//print_r($JobRecord);
+ //echo "</pre>";
+	 
+	 
+	 ?>
+	 <div class="col-md-100 margin-top-media">
+	 <label class="col-md-23 label-scenario-page">Edit Scenario 1234</label>
+	 <label class="col-md-8 label-scenario-page">For Job</label>
+	 <div class="col-md-32">
+		<select name="sales_person" class="form-control">									
+		<option value="">Select Type</option>
+		<option value="1">Type 1</option>
+		<option value="2">Type 2</option>
+		<option value="3">Type 3</option>	
+		<option value="4">Type 4</option>
+		</select>
+	 </div>
+	<label class="col-md-20 label-scenario-page" style="text-align: right;">Job #</label>
+	<div class=" col-md-14"><input type="text" class="form-control"></div>
+	</div>
+<div id="vendorpage" class="container">
+	<div class="row">
+		<div class="col-md-50">
+			<div class="col-md-100 top-margin clearfix">
+				 <label style="font-size: 16px; font-weight: normal;" class="col-md-29">Sales Rep.</label>
+				 <div style="padding-right: 0px;" class="col-md-71">
+					<select name="sales_person" class="form-control">									
+					<option value="">Select Type</option>
+					<option value="1">Type 1</option>
+					<option value="2">Type 2</option>
+					<option value="3">Type 3</option>	
+					<option value="4">Type 4</option>
+					</select>
+				 </div>
+			</div>
+			<div class="col-md-100 top-margin clearfix">
+				 <a class="btn btn-primary btn-md btn-block" href="#">Fill(Sam Willam)'s Payment setting below</a>
+			</div>
+			<div class="col-md-100">
+			
+			<div class="border-outer-table top-margin">
+				<table class="table">
+					  
+					  <tr>
+					  </tr>
+					<tr>
+						<td>Manager</td>
+						
+						<td>100 %</td>
+					</tr>
+					<tr>
+						<td>OverHead</td>
+						
+						<td>100 %</td>
+					</tr>
+					<tr>
+						<td>Over Ride</td>
+						
+						<td>100 %</td>
+					</tr>
+					<tr>
+						<td>Over Ride</td>
+						
+						<td>100%</td>
+					</tr>
+					<tr>
+						<td>Over Ride</td>
+						
+						<td>100%</td>
+					</tr>
+					<tr>
+						<td>Over Ride</td>
+						
+						<td>100%</td>
+					</tr>
+	
+				</table>
+				</div>
+			</div>
+			<div class="col-md-100">
+				<table class="table margin-bottom-0">
+					 <h2>Income</h2>
+					  <tr>
+					  </tr>
+					<tr>
+						<td width="50%">Contract Amount</td>
+						
+						<td width="25%"align="right">$45,800</td>
+					</tr>
+					
+				</table>
+			</div>
+			
+			<div class="col-md-100">
+				<table class="table" id="table-padding-6">
+					 <h2>Expenses</h2>
+					  <tr>
+					  </tr>
+					<tr>
+						<td width="50%">Material from Details :</td>
+						<td width="25%"align="right">$45,800</td>
+					</tr>
+					
+					<tr>
+						<td width="50%">Labor from details :</td>
+						<td width="25%"align="right">$45,800</td>
+					</tr>
+					
+					<tr>
+						<td width="50%" style="font-weight:bold;">Office Cost:</td>
+						
+						<td width="25%"align="right" style="font-weight:bold;">100.00%</td>
+					</tr>
+					<tr>
+						<td width="50%" style="font-weight:bold;">Total Job Expenses:</td>
+						
+						<td width="25%"align="right" style="font-weight:bold;">100.00%</td>
+					</tr>
+					<tr>
+						<td width="50%" style="font-weight:bold;">Gross Job Profit:</td>
+						
+						<td width="25%"align="right" style="font-weight:bold;">100.00%</td>
+					</tr>
+					<tr>
+						<td width="50%" style="font-weight:bold;">Management Commission:</td>
+						
+						<td width="25%"align="right" style="font-weight:bold;">100.00%</td>
+					</tr>
+					<tr>
+						<td width="50%" style="font-weight:bold;">Total Rep.Commission:</td>
+						
+						<td width="25%"align="right" style="font-weight:bold;">100.00%</td>
+					</tr>
+					
+				</table>
+				
+			</div>
+		</div>
+		<div class="col-md-50 head_mrgn">
+			<div class="col-md-100 top-margin clearfix">
+				 <a class="btn btn-primary btn-md btn-block" href="#">Create Job From This Scenario</a>
+			</div>
+			<div class="col-md-100 margin-bottom-25">
+			
+					<div class="col-md-100 top-margin clearfix margin-bottom-80 margin-top-75">
+						<label class="col-md-20">Notes</label>
+						<div class="col-md-80">
+								<textarea rows="8" style="resize:none;" id="message" class="form-control" placeholder="Type your text here"></textarea>
+						</div>
+					</div>
+				
+					 <h2 class="col-md-100 text-center">Labor & Sub Payments</h2>
+					 <div class="fixed-table-scenario border-outer-table ">
+					<table class="table table-striped custab tble_pdding">
+					<thead>
+						<tr>
+							<th>Trade</th>
+							<th>To</th>
+							<th>Amount</th>
+							
+						</tr>
+					</thead>
+					<tbody>
+						<tr>
+							<td>Roof</td>
+							<td>Oscar</td>
+							<td>Dummy</td>
+							
+							
+						</tr>
+						<tr>
+							<td>Roof</td>
+							<td>Oscar</td>
+							<td>Dummy</td>
+							
+							
+						</tr>
+						<tr>
+							<td>Roof</td>
+							<td>Oscar</td>
+							<td>Dummy</td>
+							
+							
+						</tr>
+						<tr>
+							<td>Roof</td>
+							<td>Oscar</td>
+							<td>Dummy</td>
+							
+							
+						</tr>
+						<tr>
+							<td>Roof</td>
+							<td>Oscar</td>
+							<td>Dummy</td>
+							
+							
+						</tr>
+						<tr>
+							<td>Roof</td>
+							<td>Oscar</td>
+							<td>Dummy</td>
+							
+							
+						</tr>
+						<tr>
+							<td>Roof</td>
+							<td>Oscar</td>
+							<td>Dummy</td>
+							
+							
+						</tr>
+						<tr>
+							<td>Roof</td>
+							<td>Oscar</td>
+							<td>Dummy</td>
+							
+							
+						</tr>
+						<tr>
+							<td>Roof</td>
+							<td>Oscar</td>
+							<td>Dummy</td>
+							
+							
+						</tr>
+						<tr>
+							<td>Roof</td>
+							<td>Oscar</td>
+							<td>Dummy</td>
+							
+							
+						</tr>
+						<tr>
+							<td>Roof</td>
+							<td>Oscar</td>
+							<td>Dummy</td>
+							
+							
+						</tr>
+						<tr>
+							<td>Roof</td>
+							<td>Oscar</td>
+							<td>Dummy</td>
+							
+							
+						</tr>
+						<tr>
+							<td>Roof</td>
+							<td>Oscar</td>
+							<td>Dummy</td>
+							
+							
+						</tr>
+						<tr>
+							<td>Roof</td>
+							<td>Oscar</td>
+							<td>Dummy</td>
+							
+							
+						</tr>
+						<tr>
+							<td>Roof</td>
+							<td>Oscar</td>
+							<td>Dummy</td>
+							
+							
+						</tr>
+						<tr>
+							<td>Roof</td>
+							<td>Oscar</td>
+							<td>Dummy</td>
+							
+							
+						</tr>
+						<tr>
+							<td>Roof</td>
+							<td>Oscar</td>
+							<td>Dummy</td>
+							
+							
+						</tr>
+						<tr>
+							<td>Roof</td>
+							<td>Oscar</td>
+							<td>Dummy</td>
+							
+							
+						</tr>
+						<tr>
+							<td>Roof</td>
+							<td>Oscar</td>
+							<td>Dummy</td>
+							
+							
+						</tr>
+					</tbody>
+				</table>
+			</div>
+			<div class="col-md-100 margin-top-9">
+				<a href="#" class="btn btn-primary btn-xs pull-left ">Add Row</a>
+				<div class="pull-right col-md-50">
+				<label class="col-md-65 margin-bottom-11">Total Details Labor:</label>
+				<span>$2,900.86</span>
+				</div>
+			</div>
+			</div>
+		</div>
+		<div class="col-md-100">
+			<div class="col-md-100 margin-bottom-25">
+				<label class="col-md-94">Estimasted Material Required</label>
+				<a href="#" class="btn btn-primary btn-xs pull-right">Add Row</a>
+			</div>
+			<div class="table-responsive table-custom-width">
+				<table class="table table-bordered table-striped">
+				  <thead>
+					<tr class="txtalighright">
+					  <th>Description</th>
+					  <th>Qty</th>
+					  <th>Each</th>
+					  <th>Cost</th>
+					  
+					</tr>
+				  </thead>
+				  <tbody>
+					<tr>
+					  <td>Dummy Text Dummy Text</td>
+					  <td>76.00</td>
+					  <td>176.00</td>
+					  <td>11,176.00</td>
+					</tr>
+					
+					<tr>
+					  <td>Dummy Text Dummy Text</td>
+					  <td>76.00</td>
+					  <td>176.00</td>
+					  <td>11,176.00</td>
+					</tr>
+					<tr>
+					  <td>Dummy Text Dummy Text</td>
+					  <td>76.00</td>
+					  <td>176.00</td>
+					  <td>11,176.00</td>
+					</tr>
+					<tr>
+					  <td>Dummy Text Dummy Text</td>
+					  <td>76.00</td>
+					  <td>176.00</td>
+					  <td>11,176.00</td>
+					</tr>
+					<tr>
+					  <td>Dummy Text Dummy Text</td>
+					  <td>76.00</td>
+					  <td>176.00</td>
+					  <td>11,176.00</td>
+					</tr>
+					<tr>
+					  <td>Dummy Text Dummy Text</td>
+					  <td>76.00</td>
+					  <td>176.00</td>
+					  <td>11,176.00</td>
+					</tr>
+				  </tbody>
+				</table>
+				<!--<div class="add_deletepaging row">
+				<div class="add_deletestep col-md-60 text-right"><a href="#">
+				
+				<i class="fa fa-arrow-circle-left"></i>
+				<i class="fa fa-caret-square-o-right"></i>
+				<i class="fa fa-arrow-circle-right"></i>
+				</a></div>
+				<div class="add_deletestep col-md-40 text-right"><a class="btn btn-action" href="http://192.168.0.207/jobcapper/vendor/add">Add</a></div>
+				
+				</div>-->
+				
+			  </div>
+				<div class="pull-right col-md-23">
+					<label class="col-md-65 margin-bottom-11">Total Details Labor:</label>
+					<span>$2,900.86</span>
+				</div>
+		</div>
+	</div>
+</div>

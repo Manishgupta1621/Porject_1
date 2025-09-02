@@ -1,0 +1,241 @@
+<div id="vendorpage">
+<div class="maintopbg vendorbg1">	
+<div class="ztitlesep bggreen col-md-23"><h2>People Management</h2></div>
+<div class="col-md-77 advance-search postnAbsolte">
+<a href="" class="btn btn-action btn-mngnno blackbtn">Add</a>
+<input type="button" name="SearchFormShow" id="SearchFormShow" value="Search" class="btn redbtn btn-action">
+</div>
+</div><div class="custom-change-width">
+		<div class="add_deletepaging row col-md-100 postnRelatve"></div>
+		</div>
+        <div class="container text-center">
+		<div class="table-responsive">
+		<div><?php echo '<p class="succeess">' .$this->session->flashdata('message').'</p>'; ?></div>
+				<div class="text-left zdisplaying col-md-17" ><?php echo "Displaying $paging_result_start - $paging_result_end of $paging_result_total";?></div>
+				<div class=" col-md-18 ">		
+				<select id="clientaction" name="clientaction" class="form-control clientaction">
+				<option value="">Select Action</option>
+				<option value="edit">Edit</option>
+				<option value="delete">Delete</option>
+				
+			</select>
+			 </div>
+			 <div class="col-md-58">
+
+	<div class="text-left zdisplaying fleft">&nbsp;&nbsp;Filter:&nbsp;&nbsp;</div>
+
+		 <form name="PeopleSearchForm" id="PeopleSearchForm" action="" method="get" class="zpeopleform">
+
+
+	<input type="checkbox" name="people_type_salesperson" id="people_type_salesperson" checked="checked" class="check_people">	Salesperson
+	<input type="hidden" name="people_type_hidden_salesperson" id="people_type_hidden_salesperson" value="1">
+
+	
+	<input type="checkbox" name="people_type_manager" id="people_type_manager" checked="checked" class="check_people">	Manager
+	<input type="hidden" name="people_type_hidden_manager" id="people_type_hidden_manager" value="1">
+
+	
+	<input type="checkbox" name="people_type_subcontractor" id="people_type_subcontractor" checked="checked" class="check_people">	Subcontractor
+	<input type="hidden" name="people_type_hidden_subcontractor" id="people_type_hidden_subcontractor" value="1">
+
+	
+	<input type="checkbox" name="insurance_adjuster" checked="checked" value="0" id="insurance_adjuster">	Insurance Adjuster
+
+	<input type="hidden" name="insurance_adjuster_hidden" id="insurance_adjuster_hidden" value="1">
+
+
+
+
+
+</form>
+
+
+
+		 </div>
+    <table class="table zredstyle noradius table-bordered table-striped" id="vendorpagetop">
+
+      <thead>
+
+        <tr class="txtalighright">
+
+		<th></th>
+
+          <th> Name </th>
+		  <th> Email Address  </th>
+		  <th >Type</th>
+         <th>Address </th>
+          <th> City &nbsp;</th>
+          <th>State </th>
+          <th>Zip </th>
+          <th>Phone # </th>
+          <th >Notes </th>        
+        </tr>
+      </thead>
+      <tbody>
+	  <tr>
+		<td scope="row"><input type="checkbox" name="ActionID" value="72" class="Actioncheckbox" id="checkboxId-72"></td>
+          <td scope="row" >Abel Sales</td>
+		    <td scope="row"><a href="mailto:na@na.com">na@na.com</a></td>
+			<td scope="row">Salesperson </td>
+          <td class="text-success" > 7602 Hwy 183</td>
+          <td class="text-success" > Cisco</td>
+          <td class="text-success" >  TX</td>
+          <td class="text-success" > 76437</td>
+          <td class="text-success" > (512)-630-6111</td>
+          <td class="text-success" ></td>		
+       </tr>
+	  <tr>
+		<td scope="row"><input type="checkbox" name="ActionID" value="72" class="Actioncheckbox" id="checkboxId-72"></td>
+          <td scope="row" >Amanda Bentley	</td>
+		    <td scope="row"><a href="mailto:na@na.com">na@na.com</a></td>
+			<td scope="row">Salesperson </td>
+          <td class="text-success" > 7602 Hwy 183</td>
+          <td class="text-success" > Cisco</td>
+          <td class="text-success" >  TX</td>
+          <td class="text-success" > 76437</td>
+          <td class="text-success" > (512)-630-6111</td>
+          <td class="text-success" ></td>		
+       </tr>
+	 <tr>
+		<td scope="row"><input type="checkbox" name="ActionID" value="72" class="Actioncheckbox" id="checkboxId-72"></td>
+          <td scope="row" >Gordon Woolam</td>
+		    <td scope="row"><a href="mailto:na@na.com">na@na.com</a></td>
+			<td scope="row">Manager </td>
+          <td class="text-success" > 7602 Hwy 183</td>
+          <td class="text-success" > Cisco</td>
+          <td class="text-success" >  TX</td>
+          <td class="text-success" > 76437</td>
+          <td class="text-success" > (512)-630-6111</td>
+          <td class="text-success" ></td>		
+       </tr>
+	   <tr>
+		<td scope="row"><input type="checkbox" name="ActionID" value="72" class="Actioncheckbox" id="checkboxId-72"></td>
+          <td scope="row" >R&R Roofing NA	</td>
+		    <td scope="row"><a href="mailto:na@na.com">na@na.com</a></td>
+			<td scope="row">Subcontractor </td>
+          <td class="text-success" > 7602 Hwy 183</td>
+          <td class="text-success" > Cisco</td>
+          <td class="text-success" >  TX</td>
+          <td class="text-success" > 76437</td>
+          <td class="text-success" > (512)-630-6111</td>
+          <td class="text-success" ></td>		
+       </tr>
+	   <tr>
+		<td scope="row"><input type="checkbox" name="ActionID" value="72" class="Actioncheckbox" id="checkboxId-72"></td>
+          <td scope="row" >Steve Atkins</td>
+		    <td scope="row"><a href="mailto:na@na.com">na@na.com</a></td>
+			<td scope="row">Insurance Adjusters </td>
+          <td class="text-success" > 7602 Hwy 183</td>
+          <td class="text-success" > Cisco</td>
+          <td class="text-success" >  TX</td>
+          <td class="text-success" > 76437</td>
+          <td class="text-success" > (512)-630-6111</td>
+          <td class="text-success" ></td>		
+       </tr>
+	   <tr>
+		<td scope="row"><input type="checkbox" name="ActionID" value="72" class="Actioncheckbox" id="checkboxId-72"></td>
+          <td scope="row" >Alexis Walton</td>
+		    <td scope="row"><a href="mailto:na@na.com">na@na.com</a></td>
+			<td scope="row">Subcontractor </td>
+          <td class="text-success" > 7602 Hwy 183</td>
+          <td class="text-success" > Cisco</td>
+          <td class="text-success" >  TX</td>
+          <td class="text-success" > 76437</td>
+          <td class="text-success" > (512)-630-6111</td>
+          <td class="text-success" ></td>		
+       </tr>
+	   <tr>
+		<td scope="row"><input type="checkbox" name="ActionID" value="72" class="Actioncheckbox" id="checkboxId-72"></td>
+          <td scope="row" >Will Mazel</td>
+		    <td scope="row"><a href="mailto:na@na.com">na@na.com</a></td>
+			<td scope="row">Sales person </td>
+          <td class="text-success" > 7602 Hwy 183</td>
+          <td class="text-success" > Cisco</td>
+          <td class="text-success" >  TX</td>
+          <td class="text-success" > 76437</td>
+          <td class="text-success" > (512)-630-6111</td>
+          <td class="text-success" ></td>		
+       </tr>
+	   <tr>
+		<td scope="row"><input type="checkbox" name="ActionID" value="72" class="Actioncheckbox" id="checkboxId-72"></td>
+          <td scope="row" >Shayne Palmour</td>
+		    <td scope="row"><a href="mailto:na@na.com">na@na.com</a></td>
+			<td scope="row">Subcontractor </td>
+          <td class="text-success" > 7602 Hwy 183</td>
+          <td class="text-success" > Cisco</td>
+          <td class="text-success" >  TX</td>
+          <td class="text-success" > 76437</td>
+          <td class="text-success" > (512)-630-6111</td>
+          <td class="text-success" ></td>		
+       </tr>
+	   
+	   <tr>
+		<td scope="row"><input type="checkbox" name="ActionID" value="72" class="Actioncheckbox" id="checkboxId-72"></td>
+          <td scope="row" > Walton</td>
+		    <td scope="row"><a href="mailto:na@na.com">na@na.com</a></td>
+			<td scope="row">Manager </td>
+          <td class="text-success" > 7602 Hwy 183</td>
+          <td class="text-success" > Cisco</td>
+          <td class="text-success" >  TX</td>
+          <td class="text-success" > 76437</td>
+          <td class="text-success" > (512)-630-6111</td>
+          <td class="text-success" ></td>		
+       </tr>
+	   <tr>
+		<td scope="row"><input type="checkbox" name="ActionID" value="72" class="Actioncheckbox" id="checkboxId-72"></td>
+          <td scope="row" > Palmour</td>
+		    <td scope="row"><a href="mailto:na@na.com">na@na.com</a></td>
+			<td scope="row">Subcontractor </td>
+          <td class="text-success" > 7602 Hwy 183</td>
+          <td class="text-success" > Cisco</td>
+          <td class="text-success" >  TX</td>
+          <td class="text-success" > 76437</td>
+          <td class="text-success" > (512)-630-6111</td>
+          <td class="text-success" ></td>		
+       </tr>
+	   <tr>
+		<td scope="row"><input type="checkbox" name="ActionID" value="72" class="Actioncheckbox" id="checkboxId-72"></td>
+          <td scope="row" >Alexis Walton</td>
+		    <td scope="row"><a href="mailto:na@na.com">na@na.com</a></td>
+			<td scope="row">Manager </td>
+          <td class="text-success" > 7602 Hwy 183</td>
+          <td class="text-success" > Cisco</td>
+          <td class="text-success" >  TX</td>
+          <td class="text-success" > 76437</td>
+          <td class="text-success" > (512)-630-6111</td>
+          <td class="text-success" ></td>		
+       </tr>
+	   <tr> <td class="text-success" colspan="10" align="center" style="text-align:center">&nbsp;<strong>1</strong>&nbsp;<a href="#">2</a>&nbsp;<a href="#">3</a>&nbsp;<a href="#">Next</a>&nbsp;&nbsp;<a href="#">Last ›</a> </td>
+	        </tr>
+
+      </tbody>
+
+    </table>
+
+	</div>
+
+	</div>
+
+	<div class="add_deletepaging row actionCstm postnRelatve">
+
+    <div class="col-md-17 pddng-Pgng0">
+				<select id="clientaction" name="clientaction" class="form-control clientaction">
+				<option value="">Select Action</option>			 
+				<option value="edit">Edit</option>
+				<option value="delete">Delete</option>
+				
+			</select>
+
+
+	</div>
+
+	<div class="col-md-28 advance-search"><input type="button" name="SearchFormShowBottom" id="SearchFormShowBottom" value="Search" class="btn redbtn smallbtn btn-action">
+
+
+
+  <a href="#" class="btn blackbtn smallbtn btn-action btn-mngnno">Add</a>
+	</div>
+    </div>
+	</div>
+	</div>
+		

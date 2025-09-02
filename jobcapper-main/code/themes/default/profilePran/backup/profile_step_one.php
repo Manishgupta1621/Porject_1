@@ -1,0 +1,372 @@
+<script>
+function deleteItem() {
+		if (confirm("Are you sure you want to delete this business card?")) {
+		return true;
+		}
+		return false;
+	}	
+</script>
+
+<div id="add_venderpage">
+<div class="table-responsive">
+		<h2 class="thin">User Profile</h2>
+        <div class="col-md-100 col-md-offset-0 col-sm-offset-2">
+					<div class="panel panel-default">
+						<div class="panel-body">
+							<div><?php echo '<p class="succeess">' .$this->session->flashdata('message').'</p>'; ?></div>
+							<hr>
+							<?php
+                     echo validation_errors('<p class="error">');
+                     echo '<p class="succeess">' .$this->session->flashdata('success_msg').'</p>';
+                ?>
+							<form name="form1" method="post" action="<?php echo site_url('profile');?>"  enctype="multipart/form-data" >	
+								<div class="row">
+                                <div class="col-md-10"><div class="icon_circle">1st<br />
+								 few<br /> icon</div></div>
+                                <div class="col-md-30"> 
+                                <div class="top-margin clearfix">
+									<label class="col-md-60 col-md-offset-0">Jack Almen User Profile</label>
+									<div class=" col-md-40"><a href="#">Edit Profile</a></div>
+								</div>
+								  <div class="top-margin clearfix">
+									<label class="col-md-100 col-md-offset-0">JobCapper ID #</label>
+									
+									</div>
+								   <div class="top-margin clearfix">
+										<label class="col-md-100 col-md-offset-0">JobCapper Stars/Score/Rating</label>								
+									</div>
+									<div class="top-margin clearfix">
+						<div class="col-md-50">
+                                    <img border="0" alt="" src="<?php echo base_url()?>assets/UserProfiles/Author-icon1.png">
+										</div> 
+                       <div class="col-md-50">
+                            <img border="0" alt="" src="<?php echo base_url()?>assets/UserProfiles/selector.png">
+                            <img border="0" alt="" src="<?php echo base_url()?>assets/UserProfiles/selector.png">
+                            <img border="0" alt="" src="<?php echo base_url()?>assets/UserProfiles/selector.png">
+                            <img border="0" alt="" src="<?php echo base_url()?>assets/UserProfiles/selector.png">
+                            <img border="0" alt="" src="<?php echo base_url()?>assets/UserProfiles/selector.png">
+                            <img border="0" alt="" src="<?php echo base_url()?>assets/UserProfiles/selector.png">
+                            <img border="0" alt="" src="<?php echo base_url()?>assets/UserProfiles/selector.png">
+                            <img border="0" alt="" src="<?php echo base_url()?>assets/UserProfiles/selector.png">
+                                                        <img border="0" alt="" src="<?php echo base_url()?>assets/UserProfiles/selector.png">
+                            <img border="0" alt="" src="<?php echo base_url()?>assets/UserProfiles/selector.png">
+                            <img border="0" alt="" src="<?php echo base_url()?>assets/UserProfiles/selector.png">
+                            <img border="0" alt="" src="<?php echo base_url()?>assets/UserProfiles/selector.png">
+                            <img border="0" alt="" src="<?php echo base_url()?>assets/UserProfiles/selector.png">
+                            <img border="0" alt="" src="<?php echo base_url()?>assets/UserProfiles/selector.png">
+                            <img border="0" alt="" src="<?php echo base_url()?>assets/UserProfiles/selector.png">
+                            <img border="0" alt="" src="<?php echo base_url()?>assets/UserProfiles/selector.png">                            
+  					</div>            
+									</div>
+									<div class="top-margin clearfix">
+										<div class=" col-md-45"><label class="col-md-100 col-md-offset-0">Upload Pictures</label>
+										<div class=" col-md-100">
+									<input type="file" name="user_profile" id="user_profile">
+										</div></div>
+                                        
+                                        <div class=" col-md-55"><label class="col-md-100 col-md-offset-0">*Tag one as profile pic<br />
+											*Mouse over view or click big</label>
+										</div>
+									</div>
+                                </div>
+								    <div class="col-md-60">
+									<div class="userprofile_right">
+                                    <div class="top-margin clearfix">
+									
+                                    <div class="col-md-100">
+                                    <h3>Sam’s People Finder Window</h3></div>
+                                    <div class="userprofile col-md-100">
+                                    <div class="col-md-4"><img border="0" alt="" src="<?php echo base_url()?>assets/UserProfiles/help.png"></div>
+                                    <div class="col-md-46">
+                                      <a href="#">Save Jack’s Card<br />
+                                    Send Jack Your Card<br />
+                                    Jack has 123 Card Holders</a>
+                                    </div>
+                                    
+                                     <div class="col-md-50">
+                                    Jack’s Work Categories<br />
+                                    Sales Person<br />
+                                    Sales Manager<br />
+                                    General Managerm</div></div>
+                                       <div class="userprofile col-md-100">
+                                    <div class="col-md-4"><img border="0" alt="" src="<?php echo base_url()?>assets/UserProfiles/help.png"></div>
+                                     <div class="col-md-46">
+                                     <div class="col-md-100"> <a href="#">Offer Jack Employment Hire/Unhire Jack</a></div>                                     
+                                       </div>                                      
+                                       
+                                       <div class="col-md-50">
+                                    
+                                    Jack’s Status: Available<br />
+                                    Geographic Areo: Texas<br />
+                                    Availability: 4/15/2015</div>                                      
+                                  <div class="col-md-100">
+                                       <div class="col-md-4"><img border="0" alt="" src="<?php echo base_url()?>assets/UserProfiles/help.png"></div>
+                                       <a href="#">Sam’s Internal Notes</a></div>
+                                                                   </div>
+                                    </div>  
+                                    <div class="col-md-100 mabottom45">
+       <div class="col-md-66">
+         <div class="col-md-100">
+        <div class="col-md-50">
+		Select Jack’s Status
+        <select class="form-control"><option selected="" value="1"> Available</option>
+			<option value="3"> Unavailable</option>
+			<option value="2"> Committed</option>
+			<option value="4"> Unemployed</option>
+			
+		</select> 
+		<div class="clear invis"></div> 
+		</div>
+        <div class="col-md-50">
+		Select Work Area
+        <select class="form-control"><option selected="" value="0"> West Coast</option>
+			<option value="1"> North East</option>
+				<option value="1"> Texas</option>
+		</select> 
+		<div class="clear invis"></div> 
+		</div>
+        </div>
+        
+        <div class="col-md-100">
+        <h3>Jack’s Social Pages</h3>
+         <div class="col-md-100">
+         <div class="col-md-30">Facebook</div>
+        <a href="#">Facebook/Sam</a>
+        </div>
+         <div class="col-md-100">
+        <div class="col-md-30">Twitter</div>
+        <a href="#">#jobcapper</a>
+        </div>        
+        </div>      
+        
+        </div>
+        <div class="col-md-34">
+        
+        <div class="col-md-100">
+        Specify City
+		<input type="text" value="" class="form-control" placeholder="Phoenix"> 
+	     Radius in Miles
+       <input type="text" value="" class="form-control" placeholder="100 Miles"> 
+       Disaster Area
+       <select class="form-control"><option selected="" value="0">San Fran</option>
+			<option value="1"> Dollas Starm</option>
+		</select>
+    
+    
+    	<div class="clear invis"></div> 
+		</div></div>
+
+		</div>     </div>
+                                    </div>
+                                <div class="col-md-100"></div>
+                                </div>
+                                
+                               
+                               
+              <div class="form_userprofile">
+               <div class="top-margin clearfix">
+                <label class="col-md-30 col-md-offset-10">Username:<span class="text-danger"></span></label>
+                <div class=" col-md-40"><input type="text" value="" class="form-control" maxlength="100" id="firstname" name="firstname"></div>
+				</div>
+                
+                <div class="top-margin clearfix">
+                <label class="col-md-30 col-md-offset-10">Passward:<span class="text-danger"></span></label>
+                <div class=" col-md-40"><input type="text" value="" class="form-control" maxlength="100" id="firstname" name="firstname"></div>
+				</div>
+              <div class="top-margin clearfix">
+                <label class="col-md-30 col-md-offset-10">Confirm Passward:<span class="text-danger"></span></label>
+                <div class=" col-md-40"><input type="text" value="" class="form-control" maxlength="100" id="firstname" name="firstname"></div>
+				</div>
+              <div class="top-margin clearfix">
+                <label class="col-md-30 col-md-offset-10">Email:<span class="text-danger"></span></label>
+                <div class=" col-md-40"><input type="text" value="" class="form-control" maxlength="100" id="firstname" name="firstname"></div>
+				</div>
+              <div class="top-margin clearfix">
+                <label class="col-md-30 col-md-offset-10">Website:<span class="text-danger"></span></label>
+                <div class=" col-md-40"><input type="text" value="" class="form-control" maxlength="100" id="firstname" name="firstname"></div>
+				</div>
+                
+              <div class="top-margin clearfix">
+                <label class="col-md-30 col-md-offset-10">First Name:<span class="text-danger"></span></label>
+                <div class=" col-md-40"><input type="text" value="" class="form-control" maxlength="100" id="firstname" name="firstname"></div>
+				</div>
+                <div class="top-margin clearfix">
+                <label class="col-md-30 col-md-offset-10">Last Name:<span class="text-danger"></span></label>
+                <div class=" col-md-40"><input type="text" value="" class="form-control" maxlength="100" id="firstname" name="firstname"></div>
+				</div>               
+                
+                <div class="top-margin clearfix">
+                <label class="col-md-30 col-md-offset-10"></label>
+                <div class=" col-md-40">
+                <div class=" col-md-50">
+                <input type="radio" name="gender" value="Male"> Male </div>
+                <div class=" col-md-50"><input type="radio"name="gender"  value="Female"> Female</div></div>
+				</div>               
+                
+            <div class="top-margin clearfix">
+                <div class="col-md-30 col-md-offset-10">
+                <label class="col-md-50">Address Info:</label>
+                <label class="col-md-50">Street</label>
+                </div>
+                <div class=" col-md-40">
+                <input type="text" value="" class="form-control" maxlength="100" id="firstname" name="firstname"></div>
+				</div>                               
+                
+                <div class="top-margin clearfix">
+                <div class="col-md-30 col-md-offset-10">
+                <label class="col-md-50"></label>
+                <label class="col-md-50">Street2</label>
+                </div>
+                <div class=" col-md-40">
+                <input type="text" value="" class="form-control" maxlength="100" id="firstname" name="firstname"></div>
+				</div>
+                <div class="top-margin clearfix">
+                <div class="col-md-30 col-md-offset-10">
+                <label class="col-md-50"></label>
+                <label class="col-md-50">City</label>
+                </div>
+                <div class=" col-md-40">
+                <input type="text" value="" class="form-control" maxlength="100" id="firstname" name="firstname"></div>
+				</div>  
+                
+                <div class="top-margin clearfix">
+                <div class="col-md-30 col-md-offset-10">
+                <label class="col-md-50"></label>
+                <label class="col-md-50">State</label>
+                </div>
+                <div class=" col-md-40">
+                    <div class=" col-md-50">
+              <select class="form-control"><option value="0" selected=""> Texas</option>
+			
+		</select></div>
+        <div class=" col-md-50">
+                 <label class="col-md-50">Zip Code</label>
+                    <div class=" col-md-50"><input type="text" value="" class="form-control"></div>              
+              </div>        
+        
+        </div>
+				</div>
+                <div class="top-margin clearfix">
+                <div class="col-md-30 col-md-offset-10">
+                <label class="col-md-50"></label>
+                <label class="col-md-50">Region</label>
+                </div>
+                <div class=" col-md-40">
+                <select class="form-control"><option value="0" selected=""> USa</option>
+			<option value="1"> England</option>
+			<option value="2"> Germany</option>
+		</select></div>
+				</div>                
+                
+                <div class="top-margin clearfix">
+                <div class="col-md-90 col-md-offset-10">
+                <label class="col-md-100">Biograhy</label>
+                </div>
+                <div class=" col-md-70 col-md-offset-10">
+				<textarea class="form-control"></textarea>
+            	
+                <div class="top-margin clearfix">
+                	<label class="col-md-30">Upload Resume</label> 
+                    <div class=" col-md-70">
+                    <input type="file" id="user_profile" name="user_profile"></div>
+                    <label class="col-md-100">Resume.doc</label>                    
+                
+                </div>
+				<div class="top-margin clearfix">
+                	
+                    <div class=" col-md-100">
+                    <a href="<?php echo site_url('profile/step_two');?>" class="pull-right btn btn-default btn-cstm blackbtn">Employment Categories </a></div> 
+                </div>	
+            </div>
+				</div>
+              </div>
+								<hr>
+								<!-- Start Business card  Area-->	
+        <div class="container text-center">
+	<div class="ztitlearea2">
+       <h2>Business Cards</h2>
+      
+       </div>
+       <div class="redgrbg zcardredbg">
+	   <?php
+	   if(isset($cardRecords) && is_array($cardRecords) && count($cardRecords)>0){ ?>
+       
+		<div class="table-responsive">
+	
+		 <div class="topaddbusinesscard">	
+	<?php 
+	$i = 1;
+	
+	$user_id = $this->session->userdata('user_id');
+	foreach($cardRecords as $record){
+		if($i%2==1  ){
+		 echo '<div class="row addbusinesscard">';
+		}
+		?>	
+ <div class="col-md-50 padingbtmtop">
+<div class="col-md-100">
+ <div class="box <?php if($i%2==0){echo '2';}else {echo '1';}?>" id="<?php echo 'businessBoxId_'.$i?>">
+<div class="row">
+<div class="col-md-100 left">
+<div class="custm-crd">
+<label class="pround">
+<?php include(SITE_DOCUMENT_THEME_PATH.'cards/circle.php');?>
+<img class="holderimg pull-left cutm-mrng" src="<?php echo SITE_THEME;?>default/assets/images/Author-icon1.png" alt="img" />
+<?php echo $record['CompanyName'];?> <br>
+<?php echo $record['AddressLine1'];?> <?php echo $record['AddressLine2'];?><br>
+<?php echo $record['City'];?>, <?php echo $record['State'];?> <?php echo $record['Zip'];?> <br>
+<?php echo $record['FirstName'];?> <?php echo $record['LastName'];?> <?php echo $record['Number'];?> <br>
+<?php include(SITE_DOCUMENT_THEME_PATH.'cards/advertisement.php');?>
+								</label>
+							</div>
+						</div>
+					</div>
+				</div>
+</div>
+	
+			
+		<div class="col-md-100">
+			<div class="col-md-100 zcenter">
+			
+		
+				
+				<a  href="<?php echo site_url('profile/carddelete');?>/<?php echo $record['BusinessCardID']?>" onclick="return deleteItem();"  class="btn btn-default btn-cstm redbtn" >Delete</a>
+			
+			</div>	
+		</div>
+	</div>
+   <?php 
+		if($i%2==0 ){
+		 echo '</div>';
+		}
+	 $i++;} ?>
+	
+	 </div> 
+    </div>
+	
+	   <?php } else {
+		   
+		   echo "You have not created business card yet.";
+	   } ?>
+	   
+	   <div class="col-md-100 text-right margin10"><a  href="<?php echo site_url('cards/add');?>/<?php echo $record['BusinessCardID']?>"   class="btn btn-default btn-cstm blackbtn" >Add Business card</a></div>
+	   </div>
+	</div>
+	<!-- end Business card  Area-->	
+								
+								
+								<div class="row">
+								<input type="hidden" name="check" value="yes">
+									<div class="col-lg-90 text-center col-sm-offset-3">
+				<button class="btn btn-action" type="submit"  onclick="return checkvalid();">Save</button>
+				<button class="btn btn-action" type="button" onclick="window.location.href='<?php echo base_url();?>profile'">Cancel</button>
+
+				&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+				<button class="btn btn-action" type="button" onclick="window.location.href='<?php echo site_url('profile/upgrade');?>'">Upgrade</button>			</div>
+								</div>
+							</form>
+						</div>
+					</div>
+				</div>
+        </div>
+    </div>

@@ -1,0 +1,783 @@
+<?php
+
+	function getTitle($type){
+		return '<h1 class="panel_title">Add '.$type.' Payment</h1>';
+	}
+
+	function getPaymentType($PaymentType){
+		foreach($PaymentType as $type) {
+			$option.='<option value="'.$type['ID'].'">'.$type['Name'].'</option>';
+		}
+		return '<div class="form-group col-md-20"><label class="control-label">Payment Type:<span class="text-danger">*</span></label><select class="form-control" name="payment_type" id="payment_type"  onchange="change_payment_type(this.value)">
+		<option value=""></option>'.$option.'</select></div><div class="form-group col-md-20" id="payment_check_option"><label class="control-label">Check #:<span class="text-danger">*</span></label><input type="text" class="form-control" name="check" id="check" maxlength="15" value=""></div>';
+	}
+
+	function getAccountDropdown($AccountOption){
+		foreach($AccountOption as $type) {
+			$balance=($type['Balance']=='')?'$0.00':'$'.$type['Balance'];
+			$option.='<option value="'.$type['AccountID'].'">'.$type['Name'].' '.$balance.'</option>';
+
+		}
+		return '<div class="form-group col-md-50"><label>Accounts<span class="color-red">*</span></label><select name="trasfer_payment_account_id" id="trasfer_payment_account_id"  class="form-control ">  <option value="">Select Account</option>'.$option.'</select></div>';
+	}
+
+	function addAccount(){
+		return "<a href='javascript:void(0)' onclick='accountAction('accountbase','add')' class='btn blackbtn smallbtn btn-action open-AddDialogAccount job_green'>Add Account</a>";
+	}
+
+	function getDateAmount(){
+		return '<div class="form-group col-md-20"><label class="control-label">Date:<span class="text-danger">*</span></label><input type="text" class="form-control" name="payment_date" id="payment_date_add"  value=""></div><div class="form-group col-md-20"><label class="control-label">Amount:<span class="text-danger">*</span></label><input type="text" name="amount" id="amount"  maxlength="15" class="form-control curMask" value=""><div class=" col-md-20"> </div></div>';
+	}
+
+	function getVendorDropdown($vendor){
+		foreach($vendor as $key => $vendors){
+			$option.='<option value="'.$vendors['VendorID'].'" >'.ucfirst($vendors['Name']).'</option>';
+		}
+		return '<div class="form-group col-md-80"><div class=""><label class="control-label">Vendor:<span class="text-danger">*</span></label>
+			<select class="form-control modified_drop" name="recipient" id="recipient" data-parsley-required data-parsley-error-message="The Vendor field is required">';
+	}
+
+	/*
+		common method for getting account listing
+	*/
+	function getAccountListItem($record){
+		if($record['Balance']<0){
+				$balnce=number_format($record['Balance'], 2, '.', ',');
+				$Balance=str_replace("-","- $",$balnce);
+			}else{
+				$Balance="$".number_format($record['Balance'], 2, '.', ',');
+			}
+		
+		return '<li><a href="' . site_url('payments/index?AccountID='.$record['AccountID']) . '">'. '<span title="Account name" data-toggle="tooltip" class="acc_name">'. $record['Name'] .'</span>'. ' <span class="acc_balance" data-toggle="tooltip" title="Account Balance">'. (($Balance != "" && $Balance != NULL) ?$Balance: '$0.00'). '</span></a></li>';
+	}
+	
+	/*
+		common method for getting account according to grouping category
+		this method is for account listing page
+		*/
+	
+	function getAccountCategoryList($accounts,$type=''){
+		$accountList=array();
+		if(!empty($accounts) && !empty($type)){
+			foreach($accounts as $account){
+				if($type==$account['Type']){
+					$category=$account['Category'];
+					if($type=='Liability'){
+						$category=($account['Category']=='Long Term Liability')?'Long Term Liability':'Short Term Liability';
+					}
+					$accountList[$category]['Balance']+=$account['Balance'];
+					$accountList[$category][]=$account;
+				}
+			}
+			
+			$accountListHtml='';
+			if(!empty($accountList)){
+				
+				foreach($accountList as $key=>$val){
+					$accountBalance=number_format($accountList[$key]['Balance'],2, '.', ',');
+					$accountTableHtml=(is_array($accountList[$key]))?getAccountListTable($accountList[$key]):'';
+					$accountTableDiv=(is_array($accountList[$key]))?getAccountListDiv($accountList[$key]):'';
+					$accountListHtml.='<tr class="asstes_tbl_heading"><td colspan="5"><div class="finance_table"><h3 class="modified_head_finance"><span>'.$key.'</span><!--<p class="payment_total_value">TOTAL:$<i class="view-job-payment-list-span">'.numberFormat($accountBalance).'</i></p>--></h3>'.$accountTableHtml.$accountTableDiv.'</div></td></tr>';
+				}
+			}
+			return $accountListHtml;		
+		}
+	}
+	
+	function getAccountCategoryExpCogsList($accounts){
+		$accountList=array();
+		if(!empty($accounts)){
+			foreach($accounts as $account){
+				if(($account['Type']=='Expenses' || $account['Type']=='COGS')){
+						$category=($account['Type']=="COGS")?'COGS':'Expenses';
+						$accountList[$category]['Balance']+=$account['Balance'];
+						$accountList[$category][]=$account;
+					}
+			}
+			
+			$accountListHtml='';
+			if(!empty($accountList)){
+				
+				foreach($accountList as $key=>$val){
+					$accountBalance=number_format($accountList[$key]['Balance'],2, '.', ',');
+					$accountTableHtml=(is_array($accountList[$key]))?getAccountListTable($accountList[$key]):'';
+					$accountTableDiv=(is_array($accountList[$key]))?getAccountListDiv($accountList[$key]):'';
+					$accountListHtml.='<tr class="asstes_tbl_heading"><td colspan="5"><div class="finance_table"><h2 class="modified_head_finance"><span>'.$key.'</span><!--<p class="payment_total_value">TOTAL:$<i class="view-job-payment-list-span">'.numberFormat($accountBalance).'</i></p>--></h2><div class="">&nbsp;</div>'.$accountTableHtml.$accountTableDiv.'</div></td></tr>';
+				}
+			}
+			return $accountListHtml;		
+		}	
+	}
+		
+	
+	/*
+		inner method of getAccountCategoryList for generating table
+		html according to category
+	*/
+	function getAccountListTable($categoryAccounts){
+		$accountTableHtml='';
+		if($categoryAccounts){
+			unset($categoryAccounts['Balance']);
+			foreach($categoryAccounts as $accounts){
+				$date=date('m/d/Y');
+				$accountTableHtml.='<tr><td><a href="'.base_url().'payments/index?AccountID='.$accounts['AccountID'].'">'.$accounts['Name'].'</a></td><td>*'.$accounts['AccountID'].'</td><td>'.$date.'</td><td>'.numberFormat($accounts['Balance']).'</td><td><select class="accountListActions"><option>Actions</option><option value="transfer_funds">Transfer Funds</option><option value="'.$accounts['AccountID'].'">View</option></select></td></tr>';
+			}
+		}else{
+			$accountTableHtml.='<tr>No account found</tr>';
+		}	
+		//$accountTableHtml.='</tbody></table>';
+		return $accountTableHtml;
+	}
+	
+	/*
+		inner method of getAccountCategoryList for generating div
+		html according to category
+	*/
+	function getAccountListDiv($categoryAccounts){
+		$ci=get_instance();
+		$accountTableDiv='<div class="mobile_only_table mobile_accordian"><div class="table_head_parent"><div class="table_row"><div class="table_head">Name</div><div class="table_head">Account</div><div class="table_head">As of</div><div class="table_head">Balance</div><div class="table_head">I want to</div></div></div><div class="table_data_parent">';
+		if($categoryAccounts){
+			unset($categoryAccounts['Balance']);
+			foreach($categoryAccounts as $accounts){
+				$date=date('m/d/Y');
+				$accountTableDiv.='<div class="accordion"><h3><span><a href="'.base_url().'payments/index?AccountID='.$accounts['AccountID'].'">'.$accounts['Name'].'</a></span><i>Balance</i></h3><div class="table_row"><div class="table_data">'.$accounts['Name'].'</div><div class="table_data">*'.$accounts['AccountID'].'</div><div class="table_data">'.numberFormat($accounts['Balance']).'</div><div class="table_data">'.$date.'</div><div class="table_data"><select class="accountListActions"><option>Actions</option><option value="transfer_funds">Transfer Funds</option><option value="'.$accounts['AccountID'].'">View</option></select></div></div></div>';
+			}
+		}else{
+			$accountTableDiv.='<div class="accordion">No account found</div>';
+		}
+		$accountTableDiv.='</div></div>';
+		return $accountTableDiv;
+	}
+	
+	function notifyPayments($paymentRecord){
+	$content = '';
+	
+	foreach($paymentRecord as $payment){
+	//pr($payment);
+	$content .= '<tr><td>'.date('m/d/Y',strtotime($payment["Date"])).'</td><td>'.$payment["CheckNum"].'</td><td>$'.$payment["Amount"].'</td></tr>';
+	}
+
+    return $content;
+	
+	}
+	
+	
+	function sumPayments($paymentRecord){
+	$totamount = '';
+		foreach($paymentRecord as $payment){
+		//pr($payment);
+		$totamount += $payment["Amount"];
+		}
+
+		return $totamount;
+	
+	}
+	
+	
+	/*
+		common method for getting job view payments listing
+	*/
+	function getJobViewPayments($payments,$notesShown,$type,$role){
+		$paymentArrayIDS=array();
+		$ci = get_instance();
+		if(!empty($payments)) {
+			$paymentHtml='';
+			$paymentTotal=0.00;
+
+			foreach($payments as $record) {
+				if(in_array($record['ID'],$paymentArrayIDS)){
+					continue;
+				}
+				
+				if($record["TransactionTypeId"]==10){
+				$paymentTotal-=$record['Amount'];
+				}else{
+				$paymentTotal+=$record['Amount'];
+				}
+				
+				
+				
+				$totalNotes=0;
+				if(!empty($record['Note'])){
+					$totalNotes++;
+				}
+				array_push($paymentArrayIDS,$record['ID']);
+			}
+			switch($type){
+				case 'client':
+				$elementId='jobViewClientPayment';
+				break;
+				case 'material':
+				$elementId='materialpayment';
+				break;
+				case 'labor':
+				$elementId='laborpayment';
+				break;
+				case 'misc':
+				$elementId='miscellaneousPayment';
+				break;
+				case 'salesrep':
+				$elementId='salespayment';
+				break;
+				default:
+				$elementId='managerpayment';
+				break;
+			}
+			$paymentArrayIDS=[];
+			foreach($payments as $record) {
+				if(in_array($record['ID'],$paymentArrayIDS)){
+					continue;
+				}
+				
+				
+				$parentrec = '';
+				$totalAmt = '';
+				$paymenttype = '';
+				if($record['ExpenseParentID']>0){
+				$parentrec = ' <img alt="" title="Split Cheque" src="'.base_url().'themes/default/assets/images/checkbook-icon.jpg" width="25px">';
+				$paymenttype = 'split_check';
+				
+				$totalamountArr = (array)$ci->UniversalModel->getRecords(TABLE_PAYMENT,array( 'ExpenseParentID'=> $record['ExpenseParentID']));
+				
+				foreach($totalamountArr as $totalamount){
+				if($totalamount["EntityType"]=='ExpTotal'){
+				continue;
+				}
+				$totalAmt += $totalamount["Amount"];
+				}
+				
+				}
+				if($record['PayParentID']>0){
+				$parentrec .= ' <i title="Deposit" class="fa fa-money green_text_ico table_ico" aria-hidden="true"></i>';
+				$paymenttype = 'deposit';
+				
+				$totalamount = (array)$ci->UniversalModel->getRecord(TABLE_PAYMENT,array('ID' => $record['PayParentID']));
+				$totalAmt = $totalamount["Amount"];
+				
+				}
+				
+				$editHtml="onclick=editClientPayment('".base_url()."jobpayment/edit/".$record['ID']."?from=viewjob&param=".$role."&paymentType=".$paymenttype."','".ucfirst($type)."','".$elementId."','".$record['ID']."',this)";
+				$href="javascript:void(0);";
+				if($record['ParentID']){
+					$editHtml="";
+					$href=base_url()."payments/index?AccountID=10004.000001&deposit=1&pid=".$record['ParentID'];
+				}
+				
+				$deleteHtml="onclick=deleteSlidePayment(this,'".base_url()."jobpayment/delete/".$record['ID']."?from=viewjob&param=".$role."','".number_format(str_replace('-','',$record['Amount']),2)."','".$paymenttype."','".$totalAmt."','".$record['ID']."')";
+				
+
+				if($notesShown==1){
+				$totalNotes = 1;
+						if(isset($record['Name']) && $record['Name']!=""){
+							$nameEntity = $record['Name'];
+						}elseif(isset($record['PersonName']) && $record['PersonName']!=""){
+							$nameEntity = $record['PersonName'];
+						}elseif(isset($record['ClientName']) && $record['ClientName']!=""){
+							$nameEntity = $record['ClientName'];
+						}elseif(isset($record['VendorName']) && $record['VendorName']!=""){
+							$nameEntity = $record['VendorName'];
+						}else {
+							$nameEntity = $record['Name'];
+						}
+						
+						
+					$NotesPaidHtml="<td class='text-success notesHtmlClone'>".$nameEntity."&nbsp;&nbsp; <a class='nocolor' onclick='getPaymentNote(".$record['ID'].")' href='javascript:void(0);' data-toggle='tooltip' title='".(($record['Note']!="")?$totalNotes:'')."'>".((!empty($record['Note']))?"<span class='counter_note'><label>".$totalNotes."</label></label><img src='".SITE_THEME."default/assets/images/note_icon_job.png' width='30' height='30'/></span>":"")."</a></td>";
+				}else{
+					$NotesPaidHtml="<td>".$record['Name'].((strpos($record['Amount'], '-') !== false)?"(Refund)":"")."</td>";
+				}
+				
+				//$".number_format(str_replace('-','',$record['Amount']),2).((strpos($record['Amount'], '-') !== false)?'(Refund)':'')." ".(?"(".$record["transtypename"].")":"")." 
+				
+				$paymentamt = '$ '.number_format(str_replace('-','',$record['Amount']),2);
+				if(isset($record["transtypename"]) && $record["transtypename"]!=''){
+				$paymentamt = '<span class="redtext">$ ('.number_format(str_replace('-','',$record['Amount']),2).') '.$record["transtypename"].'</span>';
+				}
+				
+				$checkdata = $record['CheckNum'];
+				if($record['payTypeName']!=PAYMENT_TYPE_CHECK_NAME){
+				$checkdata = $record['payTypeName'];
+				}
+				
+				
+				$paymentHtml.="<tr id=\"paymentRec".$record['ID']."\"><td>".date('m/d/y',strtotime($record['Date']))."</td><td>".$checkdata."<input type='hidden' id='checknum_".$elementId."_".$record['ID']."' value='".$record['PaymentTypeID']."'/><input type='hidden' class='jobViewPaymentTotalAmount' value='".number_format($paymentTotal,2)."'/></td>".$NotesPaidHtml."<td>".$parentrec."</td><td class='col-md-25' style='text-align:right;'>".$paymentamt."</td><td>".((check_privileges('edit-client-payment')==true)?
+				"<a class='editAction'  title='Edit payment' href='".$href."' ".$editHtml."><span class='fa fa-edit table_ico yellow_ico'></span></a>":"")."<input type='hidden' id='paidto_".$elementId."_".$record['ID']."' value='".$record['Name']."'/><input type='hidden' id='account_type_".$elementId."_".$record['ID']."' value='".(($type=='client'?$record['Debit']:$record['Credit']))."'/>".((check_privileges('delete-client-payment')==true)?"<a href='javascript:void(0);' title='Delete payment' class='deleteAction' ".$deleteHtml."><span class='fa fa-close table_ico red_ico'></span></a>":"")."</td></tr>";
+				array_push($paymentArrayIDS,$record['ID']);
+			}
+		}else{
+		
+					
+			$paymentHtml='<tr class="empty_row_payment"><td colspan="5" align="center" class="text-center"><i class="fa fa-plus addAction"></i> Add your first '.$type.' Payment</td></tr>';
+		}
+		echo $paymentHtml;die;
+	}
+	
+	
+/*
+		common method for getting job view invoice listing
+	*/
+	function getJobViewInvoices($payments,$notesShown,$type,$role, $jobBaseId){
+		$paymentArrayIDS=array();
+		$ci = get_instance();
+		if(!empty($payments)) {
+			$paymentHtml='';
+			$paymentTotal=0.00;
+//pr($payments);
+			foreach($payments as $record) {
+				if(in_array($record['ID'],$paymentArrayIDS)){
+					continue;
+				}
+				
+				$paymentTotal+=$record['Amount'];
+								
+				$totalNotes=0;
+				if(!empty($record['Note'])){
+					$totalNotes++;
+				}
+				array_push($paymentArrayIDS,$record['ID']);
+			}
+			$elementId='invoicePayment';
+			
+			$paymentArrayIDS=[];
+			foreach($payments as $record) {
+				if(in_array($record['ID'],$paymentArrayIDS)){
+					continue;
+				}
+				
+				
+				$parentrec = '';
+				$totalAmt = '';
+				$paymenttype = '';
+				if($record['ExpenseParentID']>0){
+				$parentrec = ' <img alt="" title="Split Cheque" src="'.base_url().'themes/default/assets/images/checkbook-icon.jpg" width="25px">';
+				$paymenttype = 'split_check';
+				
+				$totalamountArr = (array)$ci->UniversalModel->getRecords(TABLE_PAYMENT,array( 'ExpenseParentID'=> $record['ExpenseParentID']));
+				
+				foreach($totalamountArr as $totalamount){
+				if($totalamount["EntityType"]=='InvoiceTotal'){
+				continue;
+				}
+				$totalAmt += $totalamount["Amount"];
+				}
+				
+				}
+				
+				//$jobBaseId
+				$editHtml="onclick=editInvoice('".base_url()."jobs/editinvoice/".$record['ID']."?from=viewjob','".ucfirst($type)."','".$elementId."','".$record['ID']."',this,'".$record['JobBaseEntityID']."')";
+				$href="javascript:void(0);";
+				if($record['ParentID']){
+					$editHtml="";
+					$href=base_url()."payments/index?AccountID=10004.000001&deposit=1&pid=".$record['ParentID'];
+				}
+				//this,'".base_url()."jobpayment/delete/".$record['ID']."?from=viewjob&param=".$role."','".number_format(str_replace('-','',$record['Amount']),2)."','".$paymenttype."','".$totalAmt."',
+				
+				$deleteHtml="onclick=deleteInvoicePayment('".$record['ID']."')";
+				$printHtml="onclick=pdf_option_invoice('".$record['ID']."')";
+
+				if($notesShown==1){
+				$totalNotes = 1;
+						if(isset($record['Name']) && $record['Name']!=""){
+							$nameEntity = $record['Name'];
+						}elseif(isset($record['PersonName']) && $record['PersonName']!=""){
+							$nameEntity = $record['PersonName'];
+						}elseif(isset($record['ClientName']) && $record['ClientName']!=""){
+							$nameEntity = $record['ClientName'];
+						}elseif(isset($record['VendorName']) && $record['VendorName']!=""){
+							$nameEntity = $record['VendorName'];
+						}else {
+							$nameEntity = $record['Name'];
+						}
+						
+						
+					$NotesPaidHtml="<td class='text-success notesHtmlClone'>".$nameEntity."&nbsp;&nbsp; <a class='nocolor' onclick='getPaymentNote(".$record['ID'].")' href='javascript:void(0);' data-toggle='tooltip' title='".(($record['Note']!="")?$totalNotes:'')."'>".((!empty($record['Note']))?"<span class='counter_note'><label>".$totalNotes."</label></label><img src='".SITE_THEME."default/assets/images/note_icon_job.png' width='30' height='30'/></span>":"")."</a></td>";
+				}else{
+					$NotesPaidHtml="<td>".$record['Name'].((strpos($record['Amount'], '-') !== false)?"(Refund)":"")."</td>";
+				}
+				
+				//$".number_format(str_replace('-','',$record['Amount']),2).((strpos($record['Amount'], '-') !== false)?'(Refund)':'')." ".(?"(".$record["transtypename"].")":"")." 
+				
+				$paymentamt = '$ '.number_format(str_replace('-','',$record['Amount']),2);
+				if(isset($record["transtypename"]) && $record["transtypename"]!=''){
+				$paymentamt = '<span class="redtext">$ ('.number_format(str_replace('-','',$record['Amount']),2).') '.$record["transtypename"].'</span>';
+				}
+				
+							
+				
+				$paymentHtml.="<tr id=\"paymentRec".$record['ID']."\"><td>".date('m/d/y',strtotime($record['Date']))."</td>".$NotesPaidHtml."<td>".$record['Email']."</td><td>".$record['InvoiceNumber']."</td><td class='col-md-25' style='text-align:right;'>".$paymentamt."</td><td>".((check_privileges('edit-client-payment')==true)?
+				"<a class='editAction'  title='Edit Invoice' href='".$href."' ".$editHtml."><span class='fa fa-edit table_ico yellow_ico'></span></a>":"")."<input type='hidden' id='paidto_".$elementId."_".$record['ID']."' value='".$record['Name']."'/><input type='hidden' id='account_type_".$elementId."_".$record['ID']."' value='".(($type=='client'?$record['Debit']:$record['Credit']))."'/>".((check_privileges('delete-client-payment')==true)?"<a href='javascript:void(0);' title='Delete Invoice' class='deleteAction' ".$deleteHtml."><span class='fa fa-close table_ico red_ico'></span></a>":"")." <a href='javascript:void(0);' title='Print Invoice' class='deleteAction' ".$printHtml."><span class='fa fa-print table_ico '></span></a></td></tr>";
+				array_push($paymentArrayIDS,$record['ID']);
+			}
+		}else{
+		
+					
+			$paymentHtml='<tr class="empty_row_payment"><td colspan="5" align="center" class="text-center"><i class="fa fa-plus addAction"></i> Add your first '.$type.' Payment</td></tr>';
+		}
+		echo $paymentHtml;die;
+	}
+	//generate deposit slip right side html with data
+	function depositChildPaymentHtml($cash,$lessCash,$childPayments){
+	
+		$childPaymentsHtml='';
+		$childPaymentsHtml.='<div class="deposit_slip_right_row">
+			  <div class="deposit_slip_right_row_cell col-xs-40">
+				<label>CASH</label>
+			  </div>
+			  <div class="deposit_slip_right_row_cell col-xs-60 deposit_slip_right_cash"><input type="text" class="curMask" id="depositSlipCash" value="'.$cash[0]['Amount'].'"/> </div><input type="hidden" id="hiddendepositSlipCash" value="'.$cash[0]['ID'].'"/></div>';
+		if(!empty($childPayments)){
+			$paymentSubtotal=0;
+			$paymentSubtotals=0;
+			if(!empty($cash[0]['Amount'])){
+				$paymentSubtotals+=$cash[0]['Amount'];
+			}
+			$paymentLessCashTotal=$sumCashBackpayment;
+			$paymenttotal=0;
+			
+			foreach($childPayments as $payment){
+				/*-----------FROM----------------*/
+				if($payment['PeopleName']!=null){
+					$FromName = $payment['PeopleName'];
+				}elseif($payment['VendorName']!=null){
+					$FromName = $payment['VendorName'];
+				}elseif($payment['ClientName']!=null){
+					$FromName = $payment['ClientName'];
+				}elseif($payment['miscellaneousName']!=null){
+					$FromName = $payment['miscellaneousName'];
+				}else{
+					$FromName = '';
+				}
+				if($payment['PaymentID']==$cash[0]['ID'] || $payment['PaymentID']==$lessCash[0]['ID']){
+					continue;
+				}
+				$childPaymentsHtml.='<div class="deposit_slip_right_row deposit_slip_right_checks">
+				  <div class="deposit_slip_right_row_cell col-xs-40">'.$FromName.'</div>
+				  <div class="deposit_slip_right_row_cell col-xs-60 undeposit_checks_amount">'.number_format($payment['Amount'],2).'<div class="circle_icons"> <a class="table_ico fa fa-search green_ico" title="" href="'.site_url('view-job/'.$payment['JobBaseID']).'" ></a> <a class="table_ico fa fa-close red_ico row-deposited" title="" href="javascript:void(0);" onclick="deletedUndepositPayment(this,'.$payment['PaymentID'].');"></a> </div></div>
+				<input type="hidden" id="hiddenJobNumber" value="'.$payment['JobPreset'].'-'.$payment['JobNumber'].'"/>
+					<input type="hidden" id="hiddenActionId" value="'.$payment['PaymentID'].'"/>
+					<input type="hidden" id="hiddenJobDate" value="'.date("m/d/Y",strtotime($payment['Date'])).'"/></div>';
+				$paymentSubtotal+=$payment['Amount'];
+				$paymentSubtotals+=$payment['Amount'];
+			}
+			$paymentSubtotal=$paymentSubtotals;
+			$paymenttotal=((float)$paymentSubtotals)-abs((float)$lessCash[0]['Amount']);
+			$childPaymentsHtml.='<input type="hidden" id="hiddenPaymentIds" value=""/><input type="hidden" id="newPaymentIds" value=""/>
+				<input type="hidden" id="hiddenPaymentTotal" value="'.$paymentSubtotal.'"/><div class="deposit_slip_right_row"><div class="deposit_slip_right_row_cell col-xs-40"><label></label></div><div class="deposit_slip_right_row_cell col-xs-60"> </div></div><div class="deposit_slip_right_row"><div class="deposit_slip_right_row_cell col-xs-40"><label>Subtotal</label></div><div class="deposit_slip_right_row_cell col-xs-60" id="depositSlipSubTotal">'.number_format($paymentSubtotal,2).'</div></div><div class="deposit_slip_right_row"><div class="deposit_slip_right_row_cell col-xs-40"><label>Less Cash</label></div><div class="deposit_slip_right_row_cell col-xs-60"><input type="text" class="curMask" id="depositSlipLessCash" value="'.$lessCash[0]['Amount'].'"/></div></div><input type="hidden" id="hiddendepositSlipLessCash" value="'.$lessCash[0]['ID'].'"/><div class="deposit_slip_right_row"><div class="deposit_slip_right_row_cell col-xs-40 total"><label class="">TOTAL</label></div><div class="deposit_slip_right_row_cell col-xs-60"><strong id="undeposit_total_amount">'.number_format($paymenttotal,2).'</strong></div></div><div class="col-md-50 col-sm-100 col-xs-100 text-right top-margin"><a class="btn greenbtn smallbtn btn-action" href="javascript:void(0);" onclick="makeDepositEdit('.$payment['ParentID'].');">Save Deposit</a>&nbsp;&nbsp;<a class="btn greenbtn smallbtn btn-action" href="javascript:void(0);" onclick="resetUndeposit();">Cancel</a></div>';
+		}
+		return $childPaymentsHtml;
+	}
+
+	//generate default payments deposit and html
+	function depositDefaultPayments($defaultPayments){
+		$defaultPaymentsHtml='';
+		$defaultPaymentsHtml.='<div class="deposit_slip_right_row">
+			  <div class="deposit_slip_right_row_cell col-xs-40">
+				<label>CASH</label>
+			  </div>
+			  <div class="deposit_slip_right_row_cell col-xs-60"><input type="text" class="curMask" id="depositSlipCash" value="0.00"/> </div><input type="hidden" id="hiddendepositSlipCash" value=""/></div>';
+
+		if(!empty($defaultPayments)){
+			$paymentSubtotal=0;
+			$paymentLessCashTotal=$sumCashBackpayment;
+			$paymenttotal=0;
+			foreach($defaultPayments as $payment){
+				/*-----------FROM----------------*/
+				if($payment['PeopleName']!=null){
+					$FromName = $payment['PeopleName'];
+				}elseif($payment['VendorName']!=null){
+					$FromName = $payment['VendorName'];
+				}elseif($payment['ClientName']!=null){
+					$FromName = $payment['ClientName'];
+				}elseif($payment['miscellaneousName']!=null){
+					$FromName = $payment['miscellaneousName'];
+				}else{
+					$FromName = '';
+				}
+				$defaultPaymentsHtml.='<div class="deposit_slip_right_row">
+				  <div class="deposit_slip_right_row_cell col-xs-40">'.$FromName.'</div>
+				  <div class="deposit_slip_right_row_cell col-xs-60">$'.number_format($payment['Amount'],2).'<div class="circle_icons"> <a class="table_ico fa fa-search green_ico" title="" href="javascript:void(0);" onclick="getDepositLeft(this,'.$payment['PaymentID'].')"></a> <a class="table_ico fa fa-close red_ico" title="" href="javascript:void(0);" onclick="deletedUndepositPayment(this,'.$payment['PaymentID'].');"></a> </div></div>
+				</div>';
+				$paymentSubtotal+=$payment['Amount'];
+			}
+			$paymenttotal=(float)$paymentSubtotal;
+			$defaultPaymentsHtml.='<input type="hidden" id="hiddenPaymentIds" value=""/>
+				<input type="hidden" id="hiddenPaymentTotal" value="'.$paymentSubtotal.'"/><div class="deposit_slip_right_row"><div class="deposit_slip_right_row_cell col-xs-40"><label></label></div><div class="deposit_slip_right_row_cell col-xs-60"> </div></div><div class="deposit_slip_right_row"><div class="deposit_slip_right_row_cell col-xs-40"><label>Subtotal</label></div><div class="deposit_slip_right_row_cell col-xs-60" id="depositSlipSubTotal">'.number_format($paymentSubtotal,2).'</div></div><div class="deposit_slip_right_row"><div class="deposit_slip_right_row_cell col-xs-40"><label>Less Cash</label></div><div class="deposit_slip_right_row_cell col-xs-60"><input type="text" class="curMask" id="depositSlipLessCash" value="0.00"/></div></div><input type="hidden" id="hiddendepositSlipLessCash" value=""/><div class="deposit_slip_right_row"><div class="deposit_slip_right_row_cell col-xs-40 total"><label class="">TOTAL</label></div><div class="deposit_slip_right_row_cell col-xs-60"><strong id="undeposit_total_amount">'.number_format($paymenttotal,2).'</strong></div></div><div class="col-md-50 col-sm-100 col-xs-100 text-right top-margin"><a class="btn greenbtn smallbtn btn-action" href="javascript:void(0);" onclick="makeUndepositSubmission();">Make Deposit</a>&nbsp;&nbsp;<a class="btn greenbtn smallbtn btn-action" href="javascript:void(0);" onclick="resetUndeposit();">Reset</a></div>';
+		}else{
+			$defaultPaymentsHtml.='<div class="deposit_slip_right_row"><input type="hidden" value="" id="hiddenPaymentIds"><input type="hidden" value="" id="hiddenPaymentTotal"><div class="deposit_slip_right_row"><div class="deposit_slip_right_row_cell col-xs-40"><label></label></div><div class="deposit_slip_right_row_cell col-xs-60"> </div></div><div class="deposit_slip_right_row"><div class="deposit_slip_right_row_cell col-xs-40">
+            <label>Subtotal</label></div><div id="depositSlipSubTotal" class="deposit_slip_right_row_cell col-xs-60">0.00</div></div><div class="deposit_slip_right_row"><div class="deposit_slip_right_row_cell col-xs-40"><label>Less Cash</label></div><div class="deposit_slip_right_row_cell col-xs-60"><input type="text" value="0.00" id="depositSlipLessCash" class="curMask deposit_reset_amount"></div></div><div class="deposit_slip_right_row"><div class="deposit_slip_right_row_cell col-xs-40 total"><label class="">TOTAL</label></div><div class="deposit_slip_right_row_cell col-xs-60"><strong id="undeposit_total_amount">0.00</strong> </div></div>';
+		}
+		return $defaultPaymentsHtml;
+	}
+
+	/**
+	* Function Name -  getAccountListType()
+	* Function Description - get accountList according to type
+	*/
+	function getAccountListType($type,$category=''){
+		//echo $account_id;
+		//die;
+		$ci = get_instance();
+		$ci->db->where_in('Type',$type);
+		(($category=='')?$ci->db->where(array('CompanyID'=>$ci->session->userdata('CompanyID'))):$ci->db->where(array('CompanyID'=>$ci->session->userdata('CompanyID'),'Category'=>$category)));
+		$query=$ci->db->get(TABLE_ACCOUNT);
+		$accountHtml='<option value=""></option>';
+		if($query->num_rows()>0){
+			$accounts=$query->result_object();
+
+			foreach($accounts as $account){
+				$accountHtml.='<option jtype="jobCapperAccountType'.$account->ID.'" class="jobCapperAccountType'.$account->ID.'" value="'.$account->Number.'">'.$account->Name.'</option>';
+			}
+			//$accountHtml .= $account_id;
+			return $accountHtml;
+		}
+	}
+
+	/**
+	* Function Name -  getAccountListTypeBalance()
+	* Function Description - get accountList according to type with balances
+	*/
+	function getAccountListTypeBalance($type,$category='',$accountID = ''){
+		if(isset($_GET['AccountID'])) {
+		$accountID = $_GET['AccountID'];
+		}
+		$ci = get_instance();
+		$ci->db->where_in('Type',$type);
+		(($category=='')?$ci->db->where(array('CompanyID'=>$ci->session->userdata('CompanyID'),'DeletedBy'=>NULL)):$ci->db->where(array('CompanyID'=>$ci->session->userdata('CompanyID'),'Category'=>$category,'DeletedBy'=>NULL)));
+		$query=$ci->db->get(TABLE_ACCOUNT);
+		$accountHtml='';
+		if($query->num_rows()>0){
+			$accounts=$query->result_object();
+			$accountHtml.='<option class="withclientpayment withclientselectoption" selected="selected" value="">Select Account</option>';
+			foreach($accounts as $account){
+				$accountBalance=(getAccountBalances($account->Number,$account->Type))?getAccountBalances($account->Number,$account->Type):'$0.00';
+				
+				$accountBalance=($accountBalance<0)?str_replace("-","- $",$accountBalance):"$".$accountBalance;
+				$selectedAccount = '';
+				if($account->Number  == $accountID) {
+					$selectedAccount = 'selected="selected"';
+				}
+				
+				if(isset($_GET["entityid"]) &&  $_GET["entityid"]!='' &&  trim($account->Name)  == PAYABLEAC){
+					$selectedAccount = 'selected="selected"';
+				}
+				
+				
+				$accountHtml.='<option class="withclientpayment" jtype="jobCapperAccountType'.$account->ID.'" class="jobCapperAccountType'.$account->ID.'" value="'.$account->Number.'" '.$selectedAccount.'>'.$account->Name.' ('.$accountBalance.')</option>';
+			}
+			return $accountHtml;
+		}
+	}
+
+	/**
+	* Function Name -  getAccountBalances()
+	* Function Description - get accounts balances
+	*/
+	function getAccountBalances($accountID='',$type=''){
+		if($_GET['debug']==1){
+			$creditBalance=getAccountCreditDebit('Credit',$accountID);
+			$debitBalance=getAccountCreditDebit('Debit',$accountID);
+		}
+		$creditBalance=getAccountCreditDebit('Credit',$accountID);
+		$debitBalance=getAccountCreditDebit('Debit',$accountID);
+			if(!empty($creditBalance) || !empty($debitBalance)){
+				switch($type){
+					case 'Expenses':
+					case 'Asset':
+
+						if(!empty($debitBalance) && !empty($creditBalance)){
+							return $debitBalance-$creditBalance;
+						}else if(!empty($debitBalance) && empty($creditBalance)){
+							return $debitBalance;
+						}else{
+							return "-".abs($creditBalance);
+						}
+					break;
+					default:
+						if(!empty($debitBalance) && !empty($creditBalance)){
+							return $creditBalance-$debitBalance;
+						}else if(!empty($debitBalance) && empty($creditBalance)){
+							return "-".abs($debitBalance);
+						}else{
+							return $creditBalance;
+						}
+					break;
+
+				}
+			}else{
+				return '0.00';
+			}
+	}
+
+	/**
+	* Function Name - getAccountCreditDebit()
+	* Function Description  -   get sum for accountID in payments
+	*/
+	function getAccountCreditDebit($type,$id){
+		$ci = get_instance();
+		$ci->db->select_sum('Amount');
+
+		$query=$ci->db->get_where('payment',array($type=>$id,'DeletedBy'=>NULL,'LocationID'=>$ci->session->userdata('CompanyID')));
+			$result=$query->row_array();
+		if($result['Amount']!=NULL){
+			return $result['Amount'];
+		}else{
+			return false;
+		}
+	}
+
+	/**
+	* Function Name - getUndepositFundsAccount()
+	* Function Description  -   get undeposit funds account number for currect company
+	*/
+	function getUndepositFundsAccount(){
+		$ci = get_instance();
+		$query=$ci->db->get_where('account',array('Name'=>'Undeposited Funds','CompanyID'=>$ci->session->userdata('CompanyID')));
+		$result=$query->row();
+		if($result->Number){
+			return $result->Number;
+		}else{
+			return false;
+		}
+	}
+	
+	/**
+	* Function Name - getAllCategory()
+	* Function Description  -   get all category of current location
+	*/
+	function getAllCategory(){
+		$ci = get_instance();
+		$ignore = array('Expenses','Accounts Receivable','COGS','Fixed Asset','Inventory','Invoices','Undeposited Funds', 'Accounts Recievable', 'Capital', 'Income');
+		$ci->db->where_not_in('Category', $ignore);
+		 $ci->db->group_by('Category'); 
+		$query=$ci->db->get_where('account',array('CompanyID'=>$ci->session->userdata('CompanyID')));
+		if($_GET['debug']==1){
+			//echo $ci->db->last_query();die;
+		}
+		$accountCategoryHtml='<option value="">Select Category</option>';
+		if($query->num_rows()>0){
+			foreach($query->result_object() as $category){ 
+				$accountCategoryHtml.='<option class="addAccountCategory_'.$category->Type.'" value="'.$category->Category.'">'.$category->Category.'</option>';
+			}
+			return $accountCategoryHtml;
+		}else{
+			return false;
+		}
+	}
+
+
+	/*
+		Convert amount into words
+	*/
+	function convert_number_to_words($num) {
+
+		$decones = array(
+            '01' => "One",
+            '02' => "Two",
+            '03' => "Three",
+            '04' => "Four",
+            '05' => "Five",
+            '06' => "Six",
+            '07' => "Seven",
+            '08' => "Eight",
+            '09' => "Nine",
+            10 => "Ten",
+            11 => "Eleven",
+            12 => "Twelve",
+            13 => "Thirteen",
+            14 => "Fourteen",
+            15 => "Fifteen",
+            16 => "Sixteen",
+            17 => "Seventeen",
+            18 => "Eighteen",
+            19 => "Nineteen"
+            );
+$ones = array(
+            0 => " ",
+            1 => "One",
+            2 => "Two",
+            3 => "Three",
+            4 => "Four",
+            5 => "Five",
+            6 => "Six",
+            7 => "Seven",
+            8 => "Eight",
+            9 => "Nine",
+            10 => "Ten",
+            11 => "Eleven",
+            12 => "Twelve",
+            13 => "Thirteen",
+            14 => "Fourteen",
+            15 => "Fifteen",
+            16 => "Sixteen",
+            17 => "Seventeen",
+            18 => "Eighteen",
+            19 => "Nineteen"
+            );
+$tens = array(
+            0 => "",
+            2 => "Twenty",
+            3 => "Thirty",
+            4 => "Forty",
+            5 => "Fifty",
+            6 => "Sixty",
+            7 => "Seventy",
+            8 => "Eighty",
+            9 => "Ninety"
+            );
+$hundreds = array(
+            "Hundred",
+            "Thousand",
+            "Million",
+            "Billion",
+            "Trillion",
+            "Quadrillion"
+            ); //limit t quadrillion
+$num = number_format($num,2,".",",");
+$num_arr = explode(".",$num);
+$wholenum = $num_arr[0];
+$decnum = $num_arr[1];
+$whole_arr = array_reverse(explode(",",$wholenum));
+krsort($whole_arr);
+$rettxt = "";
+foreach($whole_arr as $key => $i){
+    if($i < 20){
+        $rettxt .= $ones[$i];
+    }
+    elseif($i < 100){
+        $rettxt .= $tens[substr($i,0,1)];
+        $rettxt .= " ".$ones[substr($i,1,1)];
+    }
+    else{
+        $rettxt .= $ones[substr($i,0,1)]." ".$hundreds[0];
+        $rettxt .= " ".$tens[substr($i,1,1)];
+        $rettxt .= " ".$ones[substr($i,2,1)];
+    }
+    if($key > 0){
+        $rettxt .= " ".$hundreds[$key]." ";
+    }
+
+}
+$rettxt = $rettxt." Dollars";
+
+if($decnum > 0){
+    $rettxt .= " and ";
+    if($decnum < 20){
+        $rettxt .= $decones[$decnum];
+    }
+    elseif($decnum < 100){
+        $rettxt .= $tens[substr($decnum,0,1)];
+        $rettxt .= " ".$ones[substr($decnum,1,1)];
+    }
+    $rettxt = $rettxt." Cents";
+}
+return $rettxt;
+	}
+	
+	/*
+@Developer:-Jasmaninder Singh
+@Method:-numberFormat
+@Params:-$numberFormat()
+@Creation Date:-20-July-2016
+@Description:-This method will generate number in proper format
+*/
+function numberFormat($number){
+	return "$".number_format($number,2,'.',',');
+}

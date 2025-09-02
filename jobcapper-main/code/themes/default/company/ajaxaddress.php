@@ -1,0 +1,31 @@
+<div class=" col-md-100" id="address_show_<?php echo $GetAddressData['AddressID'];?>">
+                                    
+                                    <div class=" col-md-50 "><?php 
+									if($GetAddressData['AddressLine1']!="") {
+										echo  $GetAddressData['AddressLine1'].',';
+										
+									}
+									if($GetAddressData['AddressLine2']!="") {
+										echo  $GetAddressData['AddressLine2'].',';
+										
+									}
+									if($GetAddressData['City']!="") {
+										echo  $GetAddressData['City'].',';
+										
+									}
+									if($GetAddressData['State']!="") {
+										echo  $GetAddressData['State'].',';
+										
+									}
+									if($GetAddressData['Zip']!="") {
+										echo  $GetAddressData['Zip'];
+										
+									}
+									?></div>
+                                    <div class=" col-md-15"><?php 	echo  $GetAddressData['AddressType'];?></div>
+                                  	<div class=" col-md-20"><a href="javascript:void(0)" onclick="editAddress('<?php echo $GetAddressData['AddressID'];?>')">Edit</a> <a class="col-md-offset-5" href="javascript:void(0)" onclick="deleteAddress('<?php echo $GetAddressData['AddressID'];?>')">Delete</a></div>
+                                    </div>
+
+
+
+ 

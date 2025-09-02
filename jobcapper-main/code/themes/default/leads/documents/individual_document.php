@@ -1,0 +1,128 @@
+<div id="vendorpage">
+   <div class="custom-change-width">
+<div class="add_deletepaging row col-md-100 postnRelatve">
+ <?php include 'searchtop.php';?>
+</div>
+   </div>
+   <div class="container text-center">
+<div class="table-responsive">
+   <?php if($this->session->flashdata('message')){ ?>
+   <div><?php echo '<p class="succeess">' .$this->session->flashdata('message').'</p>'; ?></div>
+   <?php } ?>
+   <div class="text-left zdisplaying col-md-17" ><?php echo "Displaying $paging_result_start - $paging_result_end of $paging_result_total";?></div>
+      <div class="col-md-18 ">
+<select id="jobaction" name="jobaction" class="form-control jobaction">
+<option value="">Select Action</option>
+<option value="delete">Delete</option>
+</select>
+   </div>
+   <div class="col-md-30"><input type="button" name="SearchFormShow" id="SearchFormShow" value="Search" class="btn btn-action redbtn smallbtn nomar">
+      <a href="<?php //echo site_url('#');?>#" class="btn btn-action btn-mngnno blackbtn smallbtn nomar">Add</a>
+   </div>
+
+   <div class="col-md-100">
+<table class="table zredstyle table-bordered table-striped font-table" id="vendorpagetop">
+<thead>
+   <tr class="txtalighright">
+<th></th>
+<th>Document Name</th>
+<th>Client Name</th>
+<th>Job Title</th>
+<th>Job Number</th>
+<th>Job Nickname</th>
+<th>Date Added</th>
+   </tr>
+</thead>
+<tbody>
+   <?php if(isset($DocumentRecords) && $DocumentRecords!="") {
+foreach($DocumentRecords as $record){ ?>
+   <tr >
+<td scope="row"><input type="checkbox" name="jobId" value="<?php echo $record['document_id'] ?>" class="jobcheckbox" id="checkboxId-<?php echo $record['document_id'] ?>"> </td>
+<td class="text-success" > 
+   <?php 
+if(file_exists(SITE_DOCUMENT_ROOT."assets/Jobs/".$record['JobID']."/".$record['document_name'])){?>
+   <a href="<?php echo base_url();?>assets/Jobs/<?php echo $record['JobID'];?>/<?php echo $record['document_name'];?>" target="blank"><?php echo $record['document_name'];?></a>
+   <?php }elseif(file_exists(SITE_DOCUMENT_ROOT."assets/Jobs/".$record['JobBaseID']."/".$record['document_name'])){ ?>
+   <a href="<?php echo base_url();?>assets/Jobs/<?php echo $record['JobBaseID'];?>/<?php echo $record['document_name'];?>" target="blank"><?php echo $record['document_name'];?></a>
+   <?php  }else {
+echo $record['document_name'];
+
+} ?>
+</td>
+<td class="text-success" onclick="selectRow('<?php echo $record['document_id'] ?>')"> <?php echo $record['ClientName'];?></td>
+<td class="text-success" onclick="selectRow('<?php echo $record['document_id'] ?>')"> <?php echo $record['JobName'];?></td>
+<td class="text-success" onclick="selectRow('<?php echo $record['document_id'] ?>')"><?php echo $record['JobNumber'];?> </td>
+<td class="text-success" onclick="selectRow('<?php echo $record['document_id'] ?>')">-</td>
+<td class="text-success" onclick="selectRow('<?php echo $record['document_id'] ?>')"><?php echo mdate($this->config->item('dateFormatString'),strtotime($record['CreatedAt']));?></td>
+   </tr>
+   <?php } }else { ?>
+   <tr>
+<td    class="text-success" colspan="8" align="center" style="text-align:center">No Records found in database </td>
+   </tr>
+   <?php } ?>
+   <tr>
+<td    class="text-success" colspan="8" align="center" style="text-align:center"><?php echo $paginglinks;?> </td>
+   </tr>
+</tbody>
+</table>
+   </div>
+</div>
+<div class="add_deletepaging row actionCstm postnRelatve">
+   <div class="text-left zdisplaying col-md-17">
+<select id="jobaction" name="jobaction" class="form-control jobaction">
+<option value="">Select Action</option>
+<option value="delete">Delete</option>
+</select>
+   </div>
+
+   <div class="col-md-28 advance-search-bottom"><input type="button" name="SearchFormShowBottom" id="SearchFormShowBottom" value="Search" class="btn redbtn smallbtn btn-action">
+<a href="<?php //echo site_url('#');?>#" class="btn blackbtn smallbtn btn-action btn-mngnno">Add</a>
+   </div>
+   <?php include 'searchbottom.php';?>
+</div>
+   </div>
+</div>
+<script type="text/javascript">
+   $('.jobaction').on('change', function() {
+   
+   var action = this.value ;
+   
+   var count = $(".jobcheckbox:checked").length;
+   
+   if(action!='' && count >0 ){
+   
+   		if(count > 1){
+   
+    	alert('You may perform action only one record at a time');
+   
+   }else{
+   
+   	var documentid = $( ".jobcheckbox:checked").val();
+   
+   	 if(action=='delete'){
+   
+   		if (confirm("Are you sure you want to delete this document?")) {
+   
+   			location.href="<?php echo site_url('jobs/deletejobdocument');?>/"+documentid;
+   
+   
+   
+   		}
+   
+   			return false;
+   
+   
+   
+   	}
+   
+   }
+   
+   }else{
+   
+   alert('Please chose any one action and checked one checkbox');
+   
+   }
+   
+   });
+   
+</script>

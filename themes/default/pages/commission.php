@@ -1,0 +1,120 @@
+ <?php include('compJS.php'); ?>
+ <script type="text/javascript" src="<?php echo SITE_THEME;?>default/assets/js/jquery-1.8.0.min.js"></script>
+<script src="<?php echo SITE_THEME;?>default/assets/js/jquery.maskMoney.js" type="text/javascript"></script>
+<script src="<?php echo SITE_THEME;?>default/assets/js/jquery.maskedinput.min.js" type="text/javascript"></script>
+	<script type="text/javascript">
+	 $(function(){
+			//$("#demo2").maskMoney();
+			$(".perMask").maskMoney({thousands:'', decimal:'.', allowZero:true, suffix: ' %'});
+			$(".curMask").maskMoney({thousands:'', decimal:'.', allowZero:true, prefix: ' $'});
+			 $("#phone_number").mask("(999)-999-9999");
+			$("#statustxt").val('');
+		$("select#insurance").change();			
+	 });
+	</script>
+<div id="add_venderpage">
+<div class="table-responsive">
+		<h2 class="thin">Commission</h2>       
+        <div class="col-md-100 col-md-offset-0 col-sm-98 col-sm-offset-2">
+					<div class="panel panel-default">	
+						<div class="panel-body">
+							<p>* Indicates field is required</p>
+							<hr>
+							<?php
+							//echo '<pre>';print_r($CompanyAddresses);
+                     echo validation_errors('<p class="error">');
+                     echo '<p class="succeess">' .$this->session->flashdata('success_msg').'</p>';
+                ?>
+				<form name="CompanyForm" id="CompanyForm" action="" method="post">
+					<div class="row">
+					
+                         </div>	
+						<hr>
+						
+						<div class="row">
+                         <div class="col-md-100">
+						<div class="top-margin clearfix">
+							<label class="col-md-30 col-md-offset-10">Commission on Profit : <span class="text-danger">*</span></label>
+							<div class=" col-md-40"><input type="text" class="form-control perMask" name="CommissionOnProfit" value="10.00%" id="phone"></div>
+
+									</div>
+
+									<div class="top-margin clearfix">
+
+										<label class="col-md-30 col-md-offset-10">Commission on Gross : <span class="text-danger">*</span></label>
+
+										<div class=" col-md-40"><input type="text" class="form-control perMask" name="CommissionOnGross"  value="10.00%"></div>
+
+									</div>
+
+									<div class="top-margin clearfix">
+
+										<label class="col-md-30 col-md-offset-10">Management Fee :  <span class="text-danger">*</span></label>
+
+										<div class=" col-md-40"><input type="text" class="form-control perMask" name="ManagementFee"  value="5.00%"></div>
+
+									</div>
+
+									<div class="top-margin clearfix">
+
+										<label class="col-md-30 col-md-offset-10">Overhead Cost :  <span class="text-danger">*</span></label>
+
+										<div class=" col-md-40"><input type="text" class="form-control perMask" name="OverheadCosts"   value="20.00%"></div>
+
+									</div>
+
+									<div class="top-margin clearfix">
+
+										<label class="col-md-30 col-md-offset-10">Draw on Client Payments :  <span class="text-danger">*</span></label>
+
+										<div class=" col-md-40"><input type="text" class="form-control perMask" name="DrawOnClientPayments"   value="10.00%%"></div>
+
+									</div>
+
+									<div class="top-margin clearfix">
+
+										<label class="col-md-30 col-md-offset-10">Draw on Contract Amount :  <span class="text-danger">*</span></label>
+
+										<div class=" col-md-40"><input type="text" class="form-control perMask" name="DrawOnContractAmount"  value="10.00%"></div>
+
+									</div>
+                                </div>                  
+                                </div>
+						
+						
+
+					<hr>
+						
+						<div class="row">
+
+									<div class="col-lg-78 text-center col-sm-offset-3">
+
+										
+
+									 <button class="btn btn-action" >Save</button>
+
+                                    <button class="btn btn-action" type="button" >Cancel</button>
+
+									</div>
+
+								</div>
+							
+							</form>
+
+						</div>
+
+					</div>
+
+
+
+				</div>
+
+                
+
+                  <!--Search Vendor END/-->
+				  </div>
+
+        <div class="container text-center">    
+	</div>
+
+    </div>

@@ -1,0 +1,331 @@
+<script type="text/javascript" >
+
+   
+$(document).ready(function() {
+  $('#submit_phone').click(function(){
+        var phone_number = $('#phone_number').val();
+        var phone_type = $('#phone_type').val();
+		 var phoneID = $('#phoneID').val();
+		 
+		 if(phoneID!="") {
+			var dataTypeShow =  'json';
+			 
+		 }else {
+			 
+			 var dataTypeShow =  '';
+			 
+		 }
+		 error = false;
+		  if(phone_number == '') {
+			  
+			 $('#phone_number').css('border-color','red');
+			   error = true;
+			 
+		 }
+		 
+		 if( error == true) {
+			
+			
+			return false;
+		}
+        var message = $('#feedbackmessage').val();
+		
+           var formvalues = {
+            phone_number  : phone_number,
+            phone_type  : phone_type, 
+			phoneID  : phoneID, 			
+        };
+        $.ajax({
+            type: "POST",
+            url:  "<?php echo site_url('company/addphone/'.$CompanyData->ID);?>",
+            data: { FORMDATA: formvalues },
+			dataType: dataTypeShow,
+			 success: function(response) {
+				
+	
+				
+				if(response!="error") {
+					//alert(response.PhoneNumberID);
+					if(response.PhoneNumberID!="" && response.PhoneNumberID!=undefined){
+						//alert("dada");
+						//alert(response.PhoneNumberID);
+						var replacehtml = '  <div class=" col-md-20 ">'+response.Number+'</div> <div class=" col-md-15">'+response.PhoneType+'</div><div class=" col-md-40"><a href="javascript:void(0)" onclick="editPhone('+response.PhoneNumberID+')">Edit</a> <a class="col-md-offset-5" href="javascript:void(0)" onclick="deletePhone('+response.PhoneNumberID+')">Delete</a></div>';
+						$("#phone_"+response.PhoneNumberID).html(replacehtml);
+					}else {
+							
+						$("#showAjax").html(response);
+					}
+					
+				}
+				
+                
+				
+				
+            },
+            error: function(error) {
+                alert(error);
+            }
+        });
+    });
+	
+	
+	 $('#address_submit').click(function(){
+        var address1 = $('#address_line1').val();
+        var city = $('#city').val();
+		 var state = $('#state').val();
+		 var zip = $('#zip').val();
+		 var address_type = $('#address_type').val();
+		 var addressID = $('#addressID').val();
+		 var error = false;
+		 if(address1 == '') {
+			
+			// style="border-color:red" 
+			$('#address_line1').css('border-color','red');
+			 error = true;
+		 }
+		  if(city == '') {
+			  
+			 $('#city').css('border-color','red');
+			   error = true;
+			 
+		 }
+		  
+		  if(zip == '') {
+			 
+				$('#zip').css('border-color','red');
+				 error = true;
+		   }
+		  
+		if( error == true) {
+			
+			
+			return false;
+		}
+		 
+		 if(addressID!="") {
+			var dataTypeShow =  'json';
+			 
+		 }else {
+			 
+			 var dataTypeShow =  '';
+			 
+		 }
+        
+		
+           var formvalues = {
+            address1  : address1,
+            city  : city, 
+			 state  : state, 
+			zip  : zip, 	
+			address_type  : address_type, 	
+			addressID  : addressID, 	
+
+		
+        };
+        $.ajax({
+            type: "POST",
+            url:  "<?php echo site_url('company/addaddress/'.$CompanyData->ID);?>",
+            data: { FORMDATA: formvalues },
+			dataType: dataTypeShow,
+			 success: function(response) {
+				
+	
+				
+				if(response!="error") {
+					//alert(response.PhoneNumberID);
+					if(response.AddressID!="" && response.AddressID!=undefined){
+						//alert("dada");
+						//alert(response.PhoneNumberID);
+						var replacehtml = '  <div class=" col-md-50 ">'+response.AddressLine1+', '+response.City+', '+response.State+', '+response.Zip+' </div> <div class=" col-md-15">'+response.AddressType+'</div><div class=" col-md-20"><a href="javascript:void(0)" onclick="editAddress('+response.AddressID+')">Edit</a> <a class="col-md-offset-5" href="javascript:void(0)" onclick="deleteAddress('+response.AddressID+')">Delete</a></div>';
+						$("#address_show_"+response.AddressID).html(replacehtml);
+					}else {
+							
+						$("#showAjaxAddress").html(response);
+						newAddress();
+					}
+					
+				}
+				
+                
+				
+				
+            },
+            error: function(error) {
+                alert(error);
+            }
+        });
+    });
+});
+
+function deletePhone(phoneid) {
+	
+	var result = confirm("Are you sure Want to delete?");
+if (result==true) {
+    //Logic to delete the item
+
+	
+	$.ajax({
+            type: "POST",
+            url:  "<?php echo site_url('company/phonedelete/');?>",
+            data: { phoneid: phoneid },
+			 success: function(response) {
+				
+
+				//alert(response)
+				
+				if(response!="error") {
+					newphone();
+					$("#"+response).hide();
+					
+				}
+				
+                
+				
+				
+            },
+            error: function(error) {
+                alert(error);
+            }
+        });
+	
+	
+	}
+	
+}
+
+function deleteAddress(AddressId) {
+	
+	var result = confirm("Are you sure Want to delete?");
+if (result==true) {
+    //Logic to delete the item
+
+	
+	$.ajax({
+            type: "POST",
+            url:  "<?php echo site_url('company/addressdelete/');?>",
+            data: { AddressId: AddressId },
+			 success: function(response) {
+				
+
+				//alert(response)
+				if(response!="error") {
+					 newAddress();
+					$("#"+response).hide();
+					
+				}
+				
+                
+				
+				
+            },
+            error: function(error) {
+                alert(error);
+            }
+        });
+	
+	
+	}
+	
+}
+
+function newphone(){
+	
+					$("#phone_number").val('');
+					$("#phone_type").val('Home');
+					$("#phoneID").val('')
+	
+}
+
+function newAddress(){
+	
+					$("#address_line1").val('');
+					$("#city").val('');
+					$("#zip").val('');
+					$("#state").val('AK');
+					$("#address_type").val('');
+					$("#addressID").val('');
+					
+			
+	
+}
+function changeC(id){
+	$('#'+id).css('border-color','');
+	
+}
+
+function editPhone(phoneid) { 
+
+
+	$.ajax({
+            type: "POST",
+            url:  "<?php echo site_url('company/phoneedit/');?>",
+            data: { phoneid: phoneid },
+			dataType: "json",
+			 success: function(response) {
+				
+
+				//alert(response)
+				if(response!="error") {
+					
+					$("#phone_number").val(response.Number);
+					$("#phone_type").val(response.PhoneType);
+					$("#phoneID").val(response.PhoneNumberID)
+				//	$("#"+response).hide();phone_number
+				//  phoneID
+					
+				}
+				
+                
+				
+				
+            },
+            error: function(error) {
+                alert(error);
+            }
+        });
+
+
+
+}
+
+function editAddress(addressId) { 
+
+
+	$.ajax({
+            type: "POST",
+            url:  "<?php echo site_url('company/addressedit/');?>",
+            data: { addressId: addressId },
+			dataType: "json",
+			 success: function(response) {
+				
+
+				//alert(response)
+				if(response!="error") {
+					
+					//address_line1,city,state,zip,address_type,addressID
+					$("#address_line1").val(response.AddressLine1);
+					$("#city").val(response.City);
+					$("#state").val(response.State);
+					$("#zip").val(response.Zip);
+					$("#address_type").val(response.AddressType);
+					$("#addressID").val(response.AddressID);
+				//	$("#"+response).hide();phone_number
+				//  phoneID
+					
+				}
+				
+                
+				
+				
+            },
+            error: function(error) {
+                alert(error);
+            }
+        });
+
+
+
+}
+
+
+</script>

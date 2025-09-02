@@ -1,0 +1,105 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<title>Slider HTML</title>
+<script src="http://code.jquery.com/jquery-1.10.2.js"></script>
+<link rel="stylesheet" href="css/style.css" type="" />
+<script>
+
+$(document).ready(function(){
+	$(".slider_txtfield input,.slider_txtfield select,.slider_txtfield textarea").focus(function() {
+		
+		$(this).closest('.slider_content_row').addClass("focused");
+	});
+	
+	$(".slider_txtfield input,.slider_txtfield select,.slider_txtfield textarea").blur(function() {
+		
+		$(this).closest('.slider_content_row').removeClass("focused");
+	});
+});
+</script>
+</head>
+
+<body>
+<div class="slider">
+  <h1>ADD CLIENT PAYMENT</h1>
+  <div class="slider_content">
+    <div class="slider_content_block">
+      <h4 class="slider_content_block_title">Transaction</h4>
+      <div class="slider_content_row">
+        <label>date</label>
+        <div class="slider_txtfield">
+          <input type="text" placeholder="" />
+        </div>
+      </div>
+      <div class="slider_content_row">
+        <label>amount</label>
+        <div class="slider_txtfield">
+          <input type="text" placeholder="" />
+        </div>
+      </div>
+      <div class="slider_content_row">
+        <label>payment type</label>
+        <div class="slider_txtfield">
+          <select>
+            <option>Cash</option>
+            <option>Check</option>
+            <option>Cash</option>
+            <option>Check</option>
+          </select>
+        </div>
+      </div>
+    </div>
+    <div class="slider_content_block">
+      <h4 class="slider_content_block_title">Accounts</h4>
+      <div class="slider_content_row">
+        <label>from account</label>
+        <div class="slider_txtfield">
+          <input type="text" placeholder="" />
+        </div>
+      </div>
+      <div class="slider_content_row">
+        <label>category</label>
+        <div class="slider_txtfield">
+          <select>
+            <option>Cash</option>
+            <option>Check</option>
+            <option>Cash</option>
+            <option>Check</option>
+          </select>
+        </div>
+      </div>
+    </div>
+    <div class="slider_content_block">
+      <h4 class="slider_content_block_title">recipient</h4>
+      <div class="slider_content_row">
+        <label>client</label>
+        <div class="slider_txtfield">
+          <select>
+            <option>Liza</option>
+            <option>Peter Brown</option>
+            <option>Natan</option>
+            <option>Sam Williams</option>
+          </select>
+        </div>
+        <p>Manage accounts on the <a target="_blank" href="#">Financial Page</a></p>
+      </div>
+      <div class="slider_content_row">
+        <label>Note</label>
+        <div class="slider_txtfield">
+          <textarea>This is note</textarea>
+        </div>
+      </div>
+      <div class="slider_content_row">
+        <input type="submit" value="SAVE PAYMENT" class="double_btn greenbtn" />
+        <input type="reset" value="cancel" class="double_btn redbtn" />
+      </div>
+    </div>
+  </div>
+  <div class="clear"></div>
+</div>
+<div class="clear"></div>
+</div>
+</body>
+</html>

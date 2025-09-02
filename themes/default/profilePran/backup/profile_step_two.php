@@ -1,0 +1,189 @@
+<div id="add_venderpage">
+<div class="table-responsive">
+		<h2 class="thin">User Profile</h2>
+        <div class="col-md-100 col-md-offset-0 col-sm-offset-2">
+					<div class="panel panel-default">
+						<div class="panel-body">
+							<div><?php echo '<p class="succeess">' .$this->session->flashdata('message').'</p>'; ?></div>
+							<hr>
+							<?php
+                     echo validation_errors('<p class="error">');
+                     echo '<p class="succeess">' .$this->session->flashdata('success_msg').'</p>';
+                ?>
+							<form name="form1" method="post" action="<?php echo site_url('profile');?>"  enctype="multipart/form-data" >	
+								
+              <div class="form_userprofile">
+              <div class="col-md-100 mabottom45">
+              <h3>Employement Categories/Specialties</h3>
+              <p>*Check all that apply</p>
+              </div>
+              <div class="top-margin clearfix">
+                <label class="col-md-50 col-md-offset-10"><div class="col-md-5"><input type="checkbox" value="Male"></div> Exactimate Experience</label>
+                </div>
+                <div class="top-margin clearfix">
+                <label class="col-md-50 col-md-offset-10"><div class="col-md-5"><input type="checkbox" value="Male"></div>SIMSOL Experience</label>
+                </div>
+                <div class="top-margin clearfix">
+                <label class="col-md-50 col-md-offset-10"><div class="col-md-5"><input type="checkbox" value="Male"></div>Sales Person</label>
+                </div>
+                
+                <div class="top-margin clearfix">
+                <div class="col-md-50 col-md-offset-10"><div class="col-md-3"></div>
+                <div class="col-md-80">
+                <div class="col-md-100"><div class="col-md-5"><input type="checkbox" value="Male"></div>Roofing</div>
+                
+                <div class="col-md-100"><div class="col-md-5"><input type="checkbox" value="Male"></div>Siding/Gutters</div>
+                <div class="col-md-100"><div class="col-md-5"><input type="checkbox" value="Male"></div>Insulation/Weatherizing</div>
+                <div class="col-md-100"><div class="col-md-5"><input type="checkbox" value="Male"></div>Windows/Doors</div>
+                <div class="col-md-100"><div class="col-md-5"><input type="checkbox" value="Male"></div>Decks/Patios/Carpentry</div>
+                <div class="col-md-100"><div class="col-md-5"><input type="checkbox" value="Male"></div>Fencing</div>
+                <div class="col-md-100"><div class="col-md-5"><input type="checkbox" value="Male"></div>General Construction</div>
+                <div class="col-md-100"><div class="col-md-5"><input type="checkbox" value="Male"></div><input type="text" placeholder="Other Specialty" /></div>
+                
+                
+                <div class="col-md-100"><div class="col-md-5"><input type="checkbox" value="Male"></div><div class="col-md-30">Residential</div> <div class="col-md-5"><input type="checkbox" value="Male"></div> <div class="col-md-30">Commercial</div></div>
+                <div class="col-md-100"><div class="col-md-5"><input type="checkbox" value="Male"></div><div class="col-md-30">Industrial</div> <div class="col-md-5"><input type="checkbox" value="Male"></div> <div class="col-md-30">Institutional</div></div>
+                
+            </div>
+                </div>
+              </div>
+              	</div>
+                <div class="col-md-100">     
+              <div class="col-md-100">
+                <label class="col-md-50 col-md-offset-10"><div class="col-md-5"><input type="checkbox" value="Male"></div>Manager</label>
+                </div>
+			<div class="top-margin clearfix">
+                <div class="col-md-50 col-md-offset-10"><div class="col-md-3"></div>
+                <div class="col-md-80">
+                <div class="col-md-100"><div class="col-md-5"><input type="checkbox" value="Male"></div>Sales Manager</div>
+                <div class="col-md-100"><div class="col-md-5"><input type="checkbox" value="Male"></div>Production Manager</div>
+                <div class="col-md-100"><div class="col-md-5"><input type="checkbox" value="Male"></div>Office Manager</div>
+                <div class="col-md-100"><div class="col-md-5"><input type="checkbox" value="Male"></div>General Manager</div>
+                <div class="col-md-100"><div class="col-md-5"><input type="checkbox" value="Male"></div>Quality Manager</div>
+                <div class="col-md-100"><div class="col-md-5"><input type="checkbox" value="Male"></div>Materials Aquizition</div>
+                <div class="col-md-100"><div class="col-md-5"><input type="checkbox" value="Male"></div>Personnel Recruting</div>
+                <div class="col-md-100"><div class="col-md-5"><input type="checkbox" value="Male"></div><input type="text" placeholder="Other Specialty" /></div>
+                <div class="col-md-100"><div class="col-md-5"><input type="checkbox" value="Male"></div><div class="col-md-30">Residential</div> <div class="col-md-5"><input type="checkbox" value="Male"></div> <div class="col-md-30">Commercial</div></div>
+                <div class="col-md-100"><div class="col-md-5"><input type="checkbox" value="Male"></div><div class="col-md-30">Industrial</div> <div class="col-md-5"><input type="checkbox" value="Male"></div> <div class="col-md-30">Institutional</div></div>
+                </div>
+                </div>
+                </div>
+                </div>
+                 <div class="col-md-100">     
+              <div class="col-md-100">
+                <label class="col-md-50 col-md-offset-10"><div class="col-md-5"><input type="checkbox" value="Male"></div>Component Installer (CI)</label>
+                </div>
+			<div class="top-margin clearfix">
+                <div class="col-md-50 col-md-offset-10"><div class="col-md-3"></div>
+                <div class="col-md-80">
+                <div class="col-md-100"><div class="col-md-5"><input type="checkbox" value="Male"></div>Roofing</div>
+                <div class="col-md-100"><div class="col-md-5"><input type="checkbox" value="Male"></div>Production Manager</div>
+                <div class="col-md-100"><div class="col-md-5"><input type="checkbox" value="Male"></div>Office Manager</div>
+                <div class="col-md-100"><div class="col-md-5"><input type="checkbox" value="Male"></div>General Manager</div>
+                <div class="col-md-100"><div class="col-md-5"><input type="checkbox" value="Male"></div>Quality Manager</div>
+                <div class="col-md-100"><div class="col-md-5"><input type="checkbox" value="Male"></div>Materials Aquizition</div>
+                <div class="col-md-100"><div class="col-md-5"><input type="checkbox" value="Male"></div>Personnel Recruting</div>
+                <div class="col-md-100"><div class="col-md-5"><input type="checkbox" value="Male"></div><input type="text" placeholder="Other Specialty" /></div>
+                <div class="col-md-100"><div class="col-md-5"><input type="checkbox" value="Male"></div><div class="col-md-30">Residential</div> <div class="col-md-5"><input type="checkbox" value="Male"></div> <div class="col-md-30">Commercial</div></div>
+                <div class="col-md-100"><div class="col-md-5"><input type="checkbox" value="Male"></div><div class="col-md-30">Industrial</div> <div class="col-md-5"><input type="checkbox" value="Male"></div> <div class="col-md-30">Institutional</div></div>
+                </div>
+                </div>
+                </div>
+                </div>                      
+                     
+                  <div class="col-md-100">     
+              <div class="col-md-100">
+                <label class="col-md-50 col-md-offset-10"><div class="col-md-5"><input type="checkbox" value="Male"></div>Insurance Adjuster</label>
+                </div>
+			<div class="top-margin clearfix">
+                <div class="col-md-50 col-md-offset-10"><div class="col-md-3"></div>
+                <div class="col-md-80">
+                
+                <div class="col-md-100"><div class="col-md-5"><input type="checkbox" value="Male"></div>
+                <div class="col-md-95"><label>Licensed?</label>
+                <div class="row">
+                <div class="col-md-100">
+                <div class="row">
+                <div class="col-md-20">State:</div>
+                <div class="col-md-30"><div class="col-md-95"><select class="form-control"><option value="0" selected=""> Texas</option>
+		
+		</select></div></div></div>
+                </div></div>
+               </div>
+                </div>
+                <!---Start-->
+                <div class="col-md-100"><div class="col-md-5"><input type="checkbox" value="Male"></div>
+                <div class="col-md-95"><label>Staff Adjuster</label>
+                <div class="row">
+                <div class="col-md-100">
+                <div class="row">
+                <div class="col-md-20">Company:</div>
+                <div class="col-md-30">
+                 <div class="col-md-95">
+                <select class="form-control"><option value="0" selected=""> State Farm </option>
+			
+		</select></div>
+         <div class="col-md-94 top-margin"><input type="text" placeholder="All State" class="form-control" /></div>
+        
+        </div></div>
+                </div></div>
+               </div>
+                </div>
+                <!----END-->                
+                   <!---Start-->
+                <div class="col-md-100"><div class="col-md-5"><input type="checkbox" value="Male"></div>
+                <div class="col-md-95"><label>Independent Adjuster</label>
+                <div class="row">
+                <div class="col-md-100">
+                <div class="row">
+                <div class="col-md-20">Company:</div>
+                <div class="col-md-30">
+         <div class="col-md-94"><input type="text" placeholder="Enter Company" class="form-control" /></div>
+        
+        </div></div>
+                </div></div>
+               </div>
+                </div>
+                <!----END-->
+            
+                <div class="col-md-100"><div class="col-md-5"><input type="checkbox" value="Male"></div>Personnel Recruting</div>
+                
+                <div class="col-md-100"><div class="col-md-5"><input type="checkbox" value="Male"></div><div class="col-md-30">Residential</div> <div class="col-md-5"><input type="checkbox" value="Male"></div> <div class="col-md-30">Commercial</div></div>
+                <div class="col-md-100"><div class="col-md-5"><input type="checkbox" value="Male"></div><div class="col-md-30">Industrial</div> <div class="col-md-5"><input type="checkbox" value="Male"></div> <div class="col-md-30">Institutional</div></div>
+                </div>
+                </div>
+                </div>
+                </div>
+         <div class="col-md-100">     
+              <div class="col-md-100">
+                <label class="col-md-50 col-md-offset-10"><div class="col-md-5"><input type="checkbox" value="Male"></div>Vendor/Material Supplier</label>
+                </div>
+			<div class="top-margin clearfix">
+                <div class="col-md-50 col-md-offset-10"><div class="col-md-3"></div>
+                <div class="col-md-80">
+                <div class="col-md-100"><div class="col-md-5"><input type="checkbox" value="Male"></div>Sales Manager</div>
+                <div class="col-md-100"><div class="col-md-5"><input type="checkbox" value="Male"></div>Production Manager</div>
+                <div class="col-md-100"><div class="col-md-5"><input type="checkbox" value="Male"></div>Office Manager</div>
+                <div class="col-md-100"><div class="col-md-5"><input type="checkbox" value="Male"></div>General Manager</div>
+                <div class="col-md-100"><div class="col-md-5"><input type="checkbox" value="Male"></div>Quality Manager</div>
+                <div class="col-md-100"><div class="col-md-5"><input type="checkbox" value="Male"></div>Materials Aquizition</div>
+                <div class="col-md-100"><div class="col-md-5"><input type="checkbox" value="Male"></div>Personnel Recruting</div>
+                <div class="col-md-100"><div class="col-md-5"><input type="checkbox" value="Male"></div><input type="text" placeholder="Other Specialty"></div>
+              </div>
+                </div>
+                </div>
+                </div>	
+							</form>
+							<div class="top-margin clearfix">
+                	
+                    <div class=" col-md-100">
+                    <a href="<?php echo site_url('profile/step_three');?>" class="pull-right btn btn-default btn-cstm blackbtn">Other Information</a></div> 
+                </div>	
+						</div>
+					</div>
+				</div>
+        </div>
+		
+	
+    </div>
+	

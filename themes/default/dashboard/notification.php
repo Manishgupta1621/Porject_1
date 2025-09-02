@@ -1,0 +1,2 @@
+<div class="container text-center">	<h2 class="thin">Notification</h2>	<div class="table-responsive">	<h2 style="color:#b51900"><?php echo $this->session->flashdata('notification_msg');?></h2>	<br><br><br>  </div>	</div>
+	

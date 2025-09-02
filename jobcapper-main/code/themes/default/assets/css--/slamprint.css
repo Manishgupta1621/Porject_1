@@ -1,0 +1,50 @@
+.purchase_order {
+ margin:20px auto;
+ width:800px;
+ background:#fff;
+ padding:20px;
+ overflow:hidden;
+ border:1px solid #ccc;
+}
+.purchase_order_title {
+ text-align:right;
+ color:#b51900;
+ font:700 26px/30px arial;
+ text-transform:uppercase;
+ margin-bottom:20px;
+}
+.purchase_order table {
+ border-collapse:collapse;
+ margin-top:20px;
+}
+.purchase_order table.stable {
+ border-bottom:1px solid rgba(0,0,0,0.4);
+}
+.purchase_order table tr th {
+ background:#5a5959;
+ color:#fff;
+ text-transform:uppercase;
+ font:700 12px/14px arial;
+ border:1px solid #5a5959;
+ text-align:center;
+ padding:10px 10px;
+}
+.purchase_order table tr td {
+ border:1px solid rgba(0,0,0,0.4);
+ height:35px;
+ padding:10px;
+ color:#666;
+ font:12px/16px arial;
+ border-bottom:0;
+ border-top:0;
+}
+.purchase_order table tr.leaset td.totals {
+ border-top:1px solid rgba(0,0,0,0.4);
+ border-bottom:1px solid rgba(0,0,0,0.4);
+}
+.purchase_order table tr.leaset td.totals2 {
+ border-top:1px solid rgba(0,0,0,0.4);
+}
+.purchase_order table tr.leaset td.short {
+ border-left:none;
+}

@@ -1,0 +1,705 @@
+<?php 
+$ClientTotalPayment = 0;
+$VendorTotalPayment = 0;
+$SubContractorTotalPayment = 0;
+$ManagerTotalPayment = 0;
+$SalespersonTotalPayment = 0;
+if(isset($ClientPayment) && $ClientPayment!="") {
+	foreach($ClientPayment as $payment) {
+		//$ClientTotalPayment+=$payment['Amount'];
+		if($payment["TransactionTypeId"]==10){
+			$ClientTotalPayment-=$payment['Amount'];
+		}else{
+			$ClientTotalPayment+=$payment['Amount'];
+		}
+	}
+}
+if(isset($VendorPayment) && $VendorPayment!="") {
+	foreach($VendorPayment as $payment) {
+		//$VendorTotalPayment+=$payment['Amount'];
+		if($payment["TransactionTypeId"]==10){
+			$VendorTotalPayment-=$payment['Amount'];
+		}else{
+			$VendorTotalPayment+=$payment['Amount'];
+		}
+	}
+}
+if(isset($SubContractorPayment) && $SubContractorPayment!="") {
+	foreach($SubContractorPayment as $payment) {
+		//$SubContractorTotalPayment+=$payment['Amount'];	
+		if($payment["TransactionTypeId"]==10){
+			$SubContractorTotalPayment-=$payment['Amount'];
+		}else{
+			$SubContractorTotalPayment+=$payment['Amount'];
+		}
+	}
+}
+if(isset($ManagerPayment) && $ManagerPayment!="") {
+	foreach($ManagerPayment as $payment) {
+		//$ManagerTotalPayment+=$payment['Amount'];
+		if($payment["TransactionTypeId"]==10){
+			$ManagerTotalPayment-=$payment['Amount'];
+		}else{
+			$ManagerTotalPayment+=$payment['Amount'];
+		}
+	}
+}
+if(isset($SalesRepPayment) && $SalesRepPayment!="") {
+	foreach($SalesRepPayment as $payment) {
+		//$SalespersonTotalPayment+=$payment['Amount'];
+		if($payment["TransactionTypeId"]==10){
+			$SalespersonTotalPayment-=$payment['Amount'];
+		}else{
+			$SalespersonTotalPayment+=$payment['Amount'];
+		}
+	}
+}
+$MaterialPercentage = 0;
+$LaborPercentage = 0;
+$PermitPercentage = 0;
+$officeCostPercentage = 0;
+$TotalJobExpensesPercentage = 0;
+$GrossJobProfitPercentage = 0;
+$ManagementCommissionPercentage = 0;
+$TotalRepCommissionPercentage = 0;
+$AvailableDrawAmountnPercentage = 0;
+$CommissionBalanceDueRepPercentage = 0;
+?>
+<?php /*<link rel="stylesheet" href="http://code.jquery.com/ui/1.11.0/themes/smoothness/jquery-ui.css">*/ ?>
+<style type="text/css"> @import url("../../themes/default/assets/css/jobprintview.css"); </style>
+<?php include('jobJS.php');?>
+<script type='text/javascript'>
+function printJob(){
+	window.print();
+	//window.close();	
+}
+function CloseJob(){	
+	window.close();	
+}
+  </script>
+  <div class="no-print">
+  	<div class="col-md-25"> <a class="redbtn widebtn btn btn-primary btn-xs pull-left marginbtomnone " onclick="printJob();" >Print</a></div>
+<div class="col-md-25"> <a class="blackbtn widebtn btn btn-primary btn-xs pull-left marginbtomnone " onclick="CloseJob();" >Close!</a></div>
+  </div>
+<div class="jobprintview">
+<div id="vendorpage" class="container">
+	<div class="row">	
+	  <div class="border-outer-table viewjobsales">
+	   <div style="text-align:center;">
+       <img src="<?php echo SITE_THEME;?>default/assets/images/jobcap-report.jpg" style="margin-top:-30px;width:300px;height:auto;" />
+<h4 style="margin-bottom: 12px;">Job #<?php echo $JobRecord[0]['JobNumber'] ?> - Job Number:&nbsp;<?php echo $JobPreset.'-'.$JobNumber;?> - <?php echo $JobRecord[0]['ClientName'] ?> - 
+		<?php if(check_privileges('Job-Status')==true){ ?>
+		Status: <?php echo $JobRecord[0]['JobStatusName'];?>
+       
+		<?php }
+		//print_r($JobRecord);
+        if( $JobRecord[0]['JobStatusName'] == 'Capped' ){ echo ' on '. mdate($this->config->item('dateFormatString'),strtotime($JobRecord[0]['CapDate'])) ;}?>
+</h4></div>
+<div class="row" >
+<div class="col-md-33">
+	  		<table class="table zredstyle">
+  <tr><th colspan="2">Job Info</th></tr>
+  <tr><td width="40%">Address:</td> <td><?php echo ($JobAddressData[0]['AddressLine1']!=''?$JobAddressData[0]['AddressLine1']:$clientData["AddressLine1"]) .'<br/>'. ($JobAddressData[0]['AddressLine2']!=''?$JobAddressData[0]['AddressLine2']:$clientData["AddressLine2"]); ?></td></tr>
+  <tr><td>City/State/Zip:</td> <td><?php  echo ($JobAddressData[0]['City']!=''?$JobAddressData[0]['City']:$clientData["City"]) . ', ' . ($JobAddressData[0]['State']!=''?$JobAddressData[0]['State']:$clientData["State"]) . ' ' . ($JobRecord[0]['Zip']!=''?$JobRecord[0]['Zip']:$JobRecord[0]['Zip']); ?></td></tr>
+  <?php
+  //var_dump(getClientAllPhoneNumbers($JobRecord[0]['ClientID']));
+$clientPhones = getClientAllPhoneNumbers($JobRecord[0]['ClientID']);
+                     if(isset($clientPhones) ) {
+                      foreach($clientPhones as $phone){ 
+                      	switch ($phone['PhoneType'])
+                      		{
+                      		case 'Home':  $clientPhone['home'] = "(".$phone['AreaCode'].") ".$phone['Number'] ; break;
+                      		case 'Cell':  $clientPhone['cell'] = "(".$phone['AreaCode'].") ".$phone['Number'] ; break;                      		
+                      		}
+                      	}  
+                     }
+                     
+                     ?>
+
+  	<?php if(isset($clientPhone['home'])){ ?>
+	 <tr><td>Home:</td> <td><?php echo (isset($clientPhone['home']) ? $clientPhone['home'] : ''); ?></td></tr>
+	 <?php } else echo "<tr><td>Phone</td><td>N/A</td></tr>" ; ?>
+	 
+  	<?php if(isset($clientPhone['cell'])){ ?>
+	 <tr><td>Cell:</td> <td><?php echo (isset($clientPhone['cell']) ? $clientPhone['cell'] : '');?></td></tr>
+	 <?php } else echo  "<tr></tr>" ;?>
+	 
+	 <?php if($JobRecord[0]['ClientEmail']){ ?>
+	 <tr><td>Email:</td>  <td><a href="mailto:<?php echo $JobRecord[0]['ClientEmail'];?>" style="text-decoration:underline;"><?php  echo $JobRecord[0]['ClientEmail'];?></a></td></tr>
+	<?php } else echo "<tr><td>Email:</td><td>N/A</td></tr>" ; ?>
+	 </table>
+</div>	
+
+
+	  	<div class="col-md-33">
+	<table class="table zredstyle">	
+		<tr>
+   <th colspan="2">Rep Info</th>
+ </tr>
+<!-- 		<tr style="display:none">
+<td style="display:none" >Manager Commissions</td>
+<td  align="right"><?php echo $JobRecord[0]['ManagementFee'];?> %</td>
+</tr> -->
+<tr><td>Sales Rep:</td><td><?php  echo $JobRecord[0]['SalePersonName'];?></td></tr>
+		<tr>
+<td>Company Overhead</td>
+<td align="right"><?php echo $JobRecord[0]['OverheadCosts'];?>%</td>
+		</tr>
+		<tr>
+<td>Commission on Gross</td>
+<td align="right"><?php echo $JobRecord[0]['CommissionOnGross'];?>%</td>
+		</tr>
+		<tr>
+
+<td>Commission on Profit</td>
+<td align="right"><?php echo $JobRecord[0]['CommissionOnProfit'];?>%</td>
+		</tr>	
+</table>
+	</div>	
+
+<div class="col-md-33">
+ <table width="100%" class="table zredstyle">
+<tr>
+   <th colspan="2">Insurance Info</th>
+ </tr>
+<tr>
+<td>Claim Number</td>
+<td><?php if($JobRecord[0]['ClaimNumber']!="") { echo $JobRecord[0]['ClaimNumber']; } else { echo 'N/A';}?></td>
+ </tr>
+ 	<tr>
+  <td>Carrier:</td>
+  <td><?php echo $JobRecord[0]['InsurancecompanyName']?></td>
+</tr>
+<tr>
+	 <td>Adjuster:</td>
+  <td><?php echo $JobRecord[0]['AdjustorPersonName']?></td>
+</tr>
+<tr>
+ <td>Phone</td>
+  <td><?php   
+  $AdjustorPhones = getPersonPhoneNumbers($JobRecord[0]['AdjustorPersonID']);
+     if(isset($AdjustorPhones)) {      
+      $homeCount = 0;     
+      foreach($AdjustorPhones as $phone){      
+          echo $phone['AreaCode']."-".$phone['Number'] ."<br>";     
+          $homeCount++;
+      }
+       if($homeCount==0){
+        echo "N/A<br>";     
+      }     
+     } ?></td>
+
+</tr>
+ </table>
+</div>
+ </div>
+</div>
+
+<div class="col-md-50">
+<table class="table">
+	 <tr>
+   <th colspan="3">Job Income</th>
+ </tr>
+	<tr> 
+<td width="50%">Contract Amount:</td>
+<td width="25%" align="right">$<?php if($JobRecord[0]['ContractAmount']!=Null) {  echo number_format ( $JobRecord[0]['ContractAmount'],2); }?></td>
+<td width="25%" align="right">100.00%</td>
+	</tr>
+	<tr>
+<td width="50%">Client Payments:</td>
+<td width="25%" align="right">$<?php echo number_format ($ClientTotalPayment,2);?></td>
+<td width="25%" align="right">
+<?php
+$Collected = 0;
+if($ClientTotalPayment!="0") {
+ $Collected = ($ClientTotalPayment/$JobRecord[0]['ContractAmount'])*100;
+	echo ($JobRecord[0]['ContractAmount']!=Null && $JobRecord[0]['ContractAmount']!=0)?number_format($Collected,2):'100.00';
+}else {
+	echo ($JobRecord[0]['ContractAmount']!=Null && $JobRecord[0]['ContractAmount']!=0)?'0.00':'100.00';;	
+}?>%</td>
+		</tr>
+		<tr>
+<td width="50%">Contract Balance:</td>
+<td width="25%" align="right">$<?php 
+  $ContractBalance = ($JobRecord[0]['ContractAmount'] - $ClientTotalPayment);
+   echo number_format ($ContractBalance, 2);
+ /*  if($ContractBalance>0){
+  echo number_format ($ContractBalance, 2);
+  } else {
+	  echo '0.00';
+  } */?></td>
+  <td width="25%" align="right">
+  <?php if($Collected!="0") {
+		$diff = 100-$Collected;
+		 if($diff>0){
+		  echo  ($JobRecord[0]['ContractAmount']!=Null && $JobRecord[0]['ContractAmount']!=0)?round ($diff,2):'100.00';
+		 }else {
+			 echo ($JobRecord[0]['ContractAmount']!=Null && $JobRecord[0]['ContractAmount']!=0)?'0.00':'100.00';
+		}
+		}else{echo ($JobRecord[0]['ContractAmount']!=Null && $JobRecord[0]['ContractAmount']!=0)?'0.00':'100.00';}?>%</td>
+		</tr>
+	</table>
+	<table class="table">
+ <tr>
+   <th colspan="3">Job Expenses</th>
+ </tr> 
+<tr>
+
+<td width="50%"><span style="border-right:2px solid #ff3344;">Labor From Detail:</span><br/><span style="border-right:2px solid #FF99AA;">Material From Detail:</span><br/><span style="border-right:2px solid #ffff00;">Misc. From Detail:</span></td>
+<td width="25%" align="right">
+$<?php if($SubContractorTotalPayment!="0") { echo number_format ( $SubContractorTotalPayment,2);}else { echo '0.00';} ?><br/>
+$<?php if($VendorTotalPayment!="0") { echo number_format ($VendorTotalPayment,2);}else { echo '0.00';} ?><br/>
+$<?php if($MiscellaneousPaymentTotal!="0") { echo number_format ($MiscellaneousPaymentTotal,2);}else { echo '0.00';} ?>
+</td>
+<td width="25%" align="right"><?php   if($ClientTotalPayment!='0' && $SubContractorTotalPayment!="0") { $LaborPercentage = ($SubContractorTotalPayment/$ClientTotalPayment)*100; }
+echo number_format($LaborPercentage,2); ?>%<br/>
+<?php  if($ClientTotalPayment!='0' && $VendorTotalPayment!="0") {  $MaterialPercentage = ($VendorTotalPayment/$ClientTotalPayment)*100; }
+echo number_format($MaterialPercentage,2); ?>% <br/>
+<?php  if($ClientTotalPayment!='0' && $MiscellaneousPaymentTotal!="0") { $MiscPercentage = ($MiscellaneousPaymentTotal/$ClientTotalPayment)*100; }
+echo number_format($MiscPercentage,2); ?>%
+</td>
+</tr>
+		<tr>
+<td width="50%"></td>
+<td width="25%" align="right"></td>
+<td width="25%" align="right"></td>
+		</tr>
+		<tr>
+<td width="50%">Expenses Subtotal: <br/><span style="border-right:2px solid #0000cc;">Company Overhead:</span></td>
+<td width="25%" align="right">
+<?php 	$officeCost = 0; 
+$TotalJobExpenses =  $VendorTotalPayment + $SubContractorTotalPayment + $JobRecord[0]['Permit'] ; echo '$'.number_format($TotalJobExpenses,2) . '<br/>';
+
+		if($ClientTotalPayment!="0") { $officeCost = ($ClientTotalPayment * ($JobRecord[0]['OverheadCosts'] + $JobRecord[0]['GrossLeadCostPercentage'])/100) + $JobRecord[0]['FixedLeadCost']; echo '$'.number_format($officeCost,2); }else { echo '0.00'; }?>
+</td>
+<td width="25%" align="right">
+<?php  if($ClientTotalPayment!='0' && $TotalJobExpenses!="0") {  $TotalJobExpensesPercentage = ($TotalJobExpenses/$ClientTotalPayment)*100; } echo number_format($TotalJobExpensesPercentage,2); ?>%<br/>
+<?php if($ClientTotalPayment!='0' && $officeCost!="0") { $officeCostPercentage = ($officeCost/$ClientTotalPayment)*100; } echo number_format($officeCostPercentage,2); ?>%
+</td>
+		</tr>
+		<tr>
+<td width="50%">Total Job Expenses:</td>
+<td width="25%" align="right">$<?php 
+ $TotalJobExpenses =  $VendorTotalPayment + $SubContractorTotalPayment + $JobRecord[0]['Permit'] + $officeCost;
+echo number_format($TotalJobExpenses,2);
+?>  </td>
+<td width="25%" align="right"><?php  if($ClientTotalPayment!='0' && $TotalJobExpenses!="0") {  $TotalJobExpensesPercentage = ($TotalJobExpenses/$ClientTotalPayment)*100; }
+echo number_format($TotalJobExpensesPercentage,2);
+?>%</td>
+</tr>
+ <tr>
+   <th colspan="3">Job Profits</th>
+ </tr>
+ <tr>
+<td width="50%">
+Client Payments:<br/>
+- Job Expenses:<br/>
+- Company Overhead:
+</td>
+<td width="25%" align="right">
+$<?php echo number_format ($ClientTotalPayment,2);?><br/> 
+$<?php echo number_format($JobExpenses = ($VendorTotalPayment + $SubContractorTotalPayment + $JobRecord[0]['Permit']),2); ?><br/>
+$<?php echo number_format($officeCost,2); ?><br/>
+</td>
+
+<td width="25%" align="right">
+<?php if($ClientTotalPayment!="0") echo number_format((($ClientTotalPayment/$ClientTotalPayment)*100), 2); else echo '0.00'; ?>%<br/>
+<?php if($JobExpenses!="0") echo number_format((($JobExpenses/$ClientTotalPayment)*100), 2); else echo '0.00'; ?>%<br/>
+<?php if($officeCost!="0") echo number_format((($officeCost/$ClientTotalPayment)*100), 2); else echo '0.00'; ?>%<br/>
+</td>td>
+</tr>
+
+<tr>
+<td width="50%">Gross Job Profit:</td>
+<td width="25%" align="right">$<?php 
+$GrossJobProfit = 0;
+if($ClientTotalPayment!=0)  { $GrossJobProfit =  $ClientTotalPayment-$TotalJobExpenses;  echo number_format ($GrossJobProfit,2); } else { echo '0.00';} ?></td>
+
+<td width="25%" align="right">
+	<?php   
+		if($ClientTotalPayment!='0') { $GrossJobProfitPercentage = ($GrossJobProfit/$ClientTotalPayment)*100; }
+		echo number_format($GrossJobProfitPercentage,2);
+	?>%</td>
+</tr>
+</table>	
+</div>
+<div class="col-md-50">
+<?php if(check_privileges('view-rep-commission')==true) { ?> 
+	<table class="table " style="" >
+	<tbody>
+ <tr>
+   <th colspan="3">Rep Commissions</th>
+ </tr>
+<tr>
+<td width="49%" style="">Rep Commission Earned:</td>
+<td width="26%" align="right">$<?php   $TotalRepCommission = 0;
+if($ClientTotalPayment!=0) {
+$TotalRepCommission =  	($GrossJobProfit *$JobRecord[0]['CommissionOnProfit'] + $ClientTotalPayment * $JobRecord[0]['CommissionOnGross'])/100;
+echo number_format($TotalRepCommission,2);
+}else {
+	echo '0.00';
+}
+?>
+</td>
+<td width="25%" align="right"><?php   if($ClientTotalPayment!='0') { $TotalRepCommissionPercentage = ($TotalRepCommission/$ClientTotalPayment)*100; }
+	echo number_format($TotalRepCommissionPercentage,2);
+	?>%</td>
+		</tr>
+		<tr>
+		<td width="50%"><span style="border-right:2px solid #cc00cc;">Payments From Detail:</span></td>
+<td width="25%" align="right">
+<?php   $CommissionPaid = 0;
+if($SalespersonTotalPayment!=0) {
+$CommissionPaid =  	($SalespersonTotalPayment);
+echo '$'.number_format($CommissionPaid,2);
+}else {
+	echo '$0.00';
+}
+?>
+</td>
+<td width="25%" align="right"><?php   if($ClientTotalPayment!='0') { $TotalRepCommissionPercentage = ($CommissionPaid/$ClientTotalPayment)*100; }
+
+	echo number_format($TotalRepCommissionPercentage,2);
+
+	?>%
+</td>
+		</tr>
+		<tr>
+<td width="50%">Commission Balance:</td>
+<td width="25%" align="right" >$<?php
+     $CommissionBalanceDueRep = 0;
+     if($TotalRepCommission!='0') {
+		  $CommissionBalanceDueRep =  $TotalRepCommission-$SalespersonTotalPayment;
+		  if( $CommissionBalanceDueRep > 0) {
+			echo number_format($CommissionBalanceDueRep,2);
+		  }else {
+			  echo  '0.00';
+		  }
+     }else {
+		echo '0.00';
+     }
+     ?> </td>
+  <td width="25%" align="right" ><?php  
+  if($ClientTotalPayment!='0') {  $CommissionBalanceDueRepPercentage = ($CommissionBalanceDueRep/$ClientTotalPayment)*100; }
+  if($CommissionBalanceDueRepPercentage > 0) {
+     echo number_format($CommissionBalanceDueRepPercentage,2);
+  } else { echo '0.00';}
+      ?>%</td>
+		</tr>
+	<tr>
+<td width="50%">Draw Available:</td>
+<td width="25%" align="right">$<?php if($SalespersonTotalPayment > ((($ClientTotalPayment * $JobRecord[0]['DrawOnClientPayments']) + ($JobRecord[0]['ContractAmount'] * $JobRecord[0]['DrawOnContractAmount']))/100)) {
+	$AvailableDrawAmount = '';
+	echo '0.00';
+}else {
+	//($JobRecord[0]['ContractAmount'] + 	$JobRecord[0]['DrawOnContractAmount']
+	echo '';
+	echo  number_format ($AvailableDrawAmount = ((($ClientTotalPayment * $JobRecord[0]['DrawOnClientPayments']) + ($JobRecord[0]['ContractAmount'] * $JobRecord[0]['DrawOnContractAmount']) )/100) - $SalespersonTotalPayment,2);		
+}  
+?></td>
+<td width="25%" align="right"><?php  if($ClientTotalPayment!='0') {  $AvailableDrawAmountnPercentage = ($AvailableDrawAmount/$ClientTotalPayment)*100; }
+	echo number_format($AvailableDrawAmountnPercentage,2);
+	?>%</td>
+		</tr>
+</table>
+<?php } ?>
+<?php if(check_privileges('job-owner-view')==true) { ?>
+	<table class="table">
+<tr><th colspan="3">Owner View</th></tr>
+
+<tr>
+<td width="50%">Client Payments:</td>
+<td width="25%" align="right"><?php $GrossJobProfit = 0;
+if($ClientTotalPayment!=0)  { $GrossJobProfit =  $ClientTotalPayment-$TotalJobExpenses; 
+echo "$". number_format ($ClientTotalPayment,2); } else { echo '$0.00';}?>
+
+</td>
+<td width="25%" align="right"><?php   if($ClientTotalPayment!='0') { $GrossJobProfitPercentage = ($GrossJobProfit/$ClientTotalPayment)*100; }
+echo number_format($Collected,2);?>%</td>
+</tr>
+
+<tr>
+<td width="50%"></td>
+<td width="25%" align="right">
+
+</td>
+<td width="25%" align="right">
+
+</td>
+</tr>
+<tr>
+<td width="50%"><span style="border-right:2px solid #00cc00;"> - Material Cost:</span><br/>- Labor Cost:</td>
+<td width="25%" align="right">
+<?php 
+//$CompanyShareProfit = $GrossJobProfit - $TotalJobCommissions;
+echo  "$". number_format($VendorTotalPayment,2);		
+?><br/><?php 	$officeCost = 0; 
+if($ClientTotalPayment!="0") {
+$CompanyOverhead = ($ClientTotalPayment * ($JobRecord[0]['OverheadCosts'] + $JobRecord[0]['GrossLeadCostPercentage'])/100) + $JobRecord[0]['FixedLeadCost'];
+echo "$". number_format($SubContractorTotalPayment,2);
+}else {
+echo '$0.00';
+}
+
+
+?>
+</td>
+<td width="25%" align="right"><?php   if($ClientTotalPayment!='0') { $CompanyShareProfitPercentage = ($CompanyShareProfit/$ClientTotalPayment)*100; }
+	echo number_format($MaterialPercentage,2);
+	?>%
+	<br/><?php
+$CompanyOverheadPercentage = '0.00';
+if($ClientTotalPayment!='0' && $CompanyOverhead!="0") { $CompanyOverheadPercentage = ($CompanyOverhead/$ClientTotalPayment)*100; }
+	echo number_format($LaborPercentage,2);
+	?>%
+</td>
+</tr>
+
+<tr>
+<td width="50%">Miscellaneous Payments:</td>
+<td width="25%" align="right"> $<?php echo number_format($MiscellaneousPaymentTotal,2)?></td>
+<td width="25%" align="right"> $<?php echo number_format($MiscellaneousPaymentPercentage,2)?></td>
+
+</tr>
+
+<tr>
+<td width="50%">- Rep Commissions Paid:</td>
+<td width="25%" align="right">
+<?php
+$TotalRepCommissionJob = 0;
+if($CommissionPaid!=0) {
+	$TotalRepCommissionJob =  	($GrossJobProfit *$JobRecord[0]['CommissionOnProfit'] + $ClientTotalPayment * $JobRecord[0]['CommissionOnGross'])/100;
+	$TotalRepCommissionJob = $CommissionPaid;
+	//echo number_format($TotalRepCommission,2);
+} else { $TotalRepCommissionJob = '0.00'; }
+	$ManagementCommissionJob = 	$GrossJobProfit * $JobRecord[0]['ManagementFee']/100;	
+	$TotalJobCommissions = $TotalRepCommissionJob + $ManagementCommissionJob;
+	echo  "$". number_format($TotalJobCommissions,2);
+	?>
+</td>
+<td width="25%" align="right"><?php 
+
+if($ClientTotalPayment!='0') { 
+	$TotalCommissionPercentage = ($TotalJobCommissions/$ClientTotalPayment)*100;
+	echo number_format($TotalCommissionPercentage,2);
+}else{
+	echo '0.00';
+}	
+	?>%</td>
+</tr>
+
+<tr>
+<td width="50%">Total Company Job Profit:</td>
+<td width="25%" align="right">
+<?php 
+$TotalCompanyJobProfit = $CompanyShareProfit + $CompanyOverhead;
+echo  "$". number_format($TotalCompanyJobProfit,2);		
+?>
+</td>
+<td width="25%" align="right"><?php   if($ClientTotalPayment!='0') { $TotalCompanyJobProfitPercentage = ($TotalCompanyJobProfit/$ClientTotalPayment)*100; }
+	echo number_format($TotalCompanyJobProfitPercentage,2);
+	?>%</td>
+		</tr>
+</table>
+<?php } ?>
+<hr/><p style="color: blue;text-align:center"><i>*Percentages in <u>Job Income</u> section are percent of <u>Contract Amount</u>.  All others are percent of <u>Client Payments</u> and all are rounded.</i></p><hr/>
+<?php
+ require ('gChart.php');
+ 
+$jcChart = array();
+$jsChart = array_pad($jsChart, 6);
+
+
+$data = array( 
+		'data' => $VendorTotalPayment, 
+		'legend' => 'Mat: ' . '$' . number_format ($VendorTotalPayment, 2, '.', ','), 
+		'label' => number_format ( $MaterialPercentage, 2) . '%',
+		'color' => "ff99aa");
+if ($VendorTotalPayment || true) array_push($jcChart, $data);
+		
+$data = array( 
+		'data' => $SubContractorTotalPayment, 
+		'legend' => 'Labor: ' . '$' . number_format ($SubContractorTotalPayment, 2, '.', ','), 
+		'label' => number_format( $LaborPercentage, 2) . '%' , 
+		'color' => "ff3344"	);
+if ($SubContractorTotalPayment || true) array_push($jcChart, $data);
+	
+$data = array( 
+		'data' => $MiscellaneousPaymentTotal, 
+		'legend' => 'Misc: ' . '$' .  number_format ($MiscellaneousPaymentTotal, 2, '.', ','), 
+		'label' => number_format($MiscPercentage, 2) . '%',
+		'color' => "ffff00");
+if ($MiscellaneousPaymentTotal || true) array_push($jcChart, $data);
+		
+$data = array( 
+		'data' => $CommissionPaid, 
+		'legend' => 'Comm: ' . '$' . number_format ($CommissionPaid, 2, '.', ','), 
+		'label' => number_format($TotalRepCommissionPercentage, 2) . '%',
+		'color' => "cc00cc");
+if ($CommissionPaid || true) array_push($jcChart, $data);
+
+$data = array( 
+		'data' => $TotalCompanyJobProfit, 
+		'legend' => 'Profit: ' . '$' . number_format ($TotalCompanyJobProfit, 2, '.', ','), 
+		'label' => number_format ($TotalCompanyJobProfitPercentage, 2) . '%',
+		'color' => "00cc00"
+	);
+if ($TotalCompanyJobProfit || true) array_push($jcChart, $data);
+
+
+$pie3dChart = new gPie3DChart(700,300);
+$pie3dChart->addDataSet(array($jcChart[0]['data'],$jcChart[1]['data'],$jcChart[2]['data'],$jcChart[3]['data'],$jcChart[4]['data'],$jcChart[5]['data']));
+$pie3dChart->setLegend(array($jcChart[0]['legend'],$jcChart[1]['legend'],$jcChart[2]['legend'],$jcChart[3]['legend'],$jcChart[4]['legend'],$jcChart[5]['legend'],));
+$pie3dChart->setLabels(array($jcChart[0]['label'],$jcChart[1]['label'],$jcChart[2]['label'],$jcChart[3]['label'],$jcChart[4]['label'],$jcChart[5]['label'],));
+$pie3dChart->setColors(array($jcChart[0]['color'],$jcChart[1]['color'],$jcChart[2]['color'],$jcChart[3]['color'],$jcChart[4]['color'],$jcChart[5]['color'],));
+
+?>
+</div>
+
+   <script type="text/javascript">
+
+      google.charts.setOnLoadCallback(drawPie);
+	  
+      function drawPie() {
+        var data = google.visualization.arrayToDataTable([
+          ['Task', 'Hours per Day'],
+          ['Work',     11],
+          ['Eat',      2],
+          ['Commute',  2],
+          ['Watch TV', 2],
+          ['Sleep',    7]
+        ]);
+
+        var options = {
+          title: 'My Daily Activities',
+          is3D: true,
+        };
+
+        var chart = new google.visualization.PieChart(document.getElementById('piechart_3d'));
+        chart.draw(data, options);
+      }
+    </script>
+ <div id="piechart_3d" ></div>   
+<div style="text-align:center"><img src="<?php print $pie3dChart->getUrl();  ?>" /><div style="font-weight:bold;color:#FFF;font-size:21px;position:relative;margin-top:-120
+px;margin-left:-100px;z-index:1000"><?php echo '$' . number_format ($ClientTotalPayment, 2, '.', ',') ;?></div></div>
+<div class="clear payment-page-break" style=""></div>
+<div class="payments-columns">
+<div class="payments-column" style="page-break-before: always">
+<?php if(check_privileges('view-client-payment')==true) { displayPayment("Client", $ClientPayment); } ?>
+<?php if(check_privileges('view-material-payment')==true) { displayPayment("Material", $VendorPayment); } ?>
+<?php if(check_privileges('view-labor-payment')==true) { displayPayment("Labor/Sub", $SubContractorPayment); } ?>
+<?php if(check_privileges('view-miscellaneous-payment')==true) { displayPayment('Miscellaneous', $MiscellaneousPayment); } ?>
+<?php if(check_privileges('view-sales-rep-payment')==true) { displayPayment("Sales Rep", $SalesRepPayment); } ?>
+<?php if(check_privileges('view-manager-payment')==true && false) { displayPayment("Manager", $ManagerPayment); } ?>
+		</div>
+		</div>
+		 <div class="notmanagepayment ">
+<div class="head_mrgn col-md-50 hidden">
+		 <h4 class="subtitle red">Notes</h4>
+<div class="tableraper">
+  <table id="NoteTable" class="table hidden">
+<tbody>
+<thead>
+  <tr class="header">
+<th>Note</th>
+<th>Date Added</th>
+<th>Time Added</th>
+<th>Uploaded By</th>
+  </tr>
+</thead>
+ <?php 
+	 //pr($Notes);
+if(isset($Notes) && $Notes!="") {
+	foreach($Notes as $record) {
+	?>
+<tr id="Note_TR_<?php echo $record['noteID'];?>">
+<td width="25%"><div id="Note_<?php echo $record['noteID'];?>"><?php echo substr($record['Note'],0,10);?>...
+<input type="hidden" name="NoteValue_<?php echo $record['noteID'];?>" id="NoteValue_<?php echo $record['noteID'];?>" value="<?php echo $record['Note'];?>">
+</div></td>
+<td width="16%"><?php echo  mdate($this->config->item('dateFormatString'),strtotime($record['CreatedAt']));?></td> 
+<td width="16%"><?php echo  mdate('%g:%i %A',strtotime($record['CreatedAt']));?></td>
+<td width="17%"><?php echo $record['Username'];?></td>
+</tr>
+<?php } } else {?>
+<tr id="Note_TR_No_Notes">
+<td colspan="3"> No Notes Found</td>
+</tr>
+<?php } ?>
+</tbody>
+</table>
+  </div>
+</div>
+ <div class="head_mrgn">
+<div class="col-md-50 hidden">
+		 <h4 class="subtitle red">Documents</h4>
+	<div class="tableraper">
+ <table id="DocumentTable" class="table hidden">
+<tbody>
+	<thead>
+  <tr class="header">
+<th>Note</th>
+<th>Date Added</th>
+<th>Time Added</th>
+<th>Uploaded By</th>
+  </tr>
+</thead>
+   <?php 
+if(isset($Documents) && $Documents!="") {
+	foreach($Documents as $record) {
+	?>
+<tr id="Document_TR_<?php echo $record['DocumentID'];?>">
+<td width="35%"><a href="<?php echo base_url();?>assets/Jobs/<?php echo $JobRecord[0]['JobBaseID'];?>/<?php echo $record['DocumentName'];?>" target="blank"><?php echo $record['DocumentName'];?></a></td>
+<td width="15%"><?php echo  mdate($this->config->item('dateFormatString'),strtotime($record['CreatedAt']));?></td>
+<td width="15%"><?php echo  mdate('%g:%i %A',strtotime($record['CreatedAt']));?></td>
+<td width="20%"><?php echo $record['Username'];?></td>
+</tr>
+<?php } } else {?>
+<tr id="Document_TR_No_Documents">
+<td colspan="3"> No Documents Found</td>
+</tr>
+<?php } ?>
+</tbody>
+</table>
+</div>
+  </div>
+  <?php include 'note.php';?>	
+<?php include 'adddocument.php';?>
+<div class="col-md-100">
+	<div class="col-md-90">
+&nbsp;
+</div>
+<div class="no-print">
+<div class="col-md-25">&nbsp;</div>
+<div class="col-md-25"> <a class="redbtn widebtn btn btn-primary btn-xs pull-left marginbtomnone " onclick="printJob();" >Print</a></div>
+<div class="col-md-25"> <a class="blackbtn widebtn btn btn-primary btn-xs pull-left marginbtomnone " onclick="CloseJob();" >Close</a></div>
+<div class="col-md-25">&nbsp;</div>
+</div>
+</div>
+	</div>
+	</div>
+</div>
+<h2><?php //var_dump($JobRecord) ?></h2>
+<?php 
+/*
+<h4 class="subtitle red">$paymentName</h4>
+<div class="col-md-25" style="float:left">Date</div>
+<div class="col-md-25" style="float:left">Check</div>
+<div class="col-md-50" style="float:left">Amount</div>
+hr style="clear:both;margin:0" />
+<?php
+$ClientPaymentTotal =0;
+if(isset($ClientPayment) && $ClientPayment!="") {
+foreach($ClientPayment as $record) { 
+$ClientPaymentTotal+=$record['Amount'];
+?>
+<div class="col-md-25 data-element" style="float:left"><?php echo  mdate($this->config->item('dateFormatString'),strtotime($record['Date']));?></div>
+<div class="col-md-25 data-element" style="float:left"><?php echo $record['CheckNum'];?></div>
+<div class="col-md-50 data-element" style="float:left;">$<?php echo number_format($record['Amount'],2);?></div>
+<hr style="clear:both;margin:0;" />
+<?php } } else {  ?>
+<div>No Client Payments Found</div>
+<?php } ?>
+<div class="ztotal" style="padding-left:43%;float:left;">Total: <span class="bold">$<?php echo number_format($ClientPaymentTotal,2);?></span></div>
+</div>
+<div style="clear:both" />
+*/

@@ -1,0 +1,30 @@
+/* SLIDER STYLES */
+.cold_row .slider-wrapper{ position:relative; overflow:hidden; width:100%; height:145px; }
+.cold_row .slider-wrapper{ height:207px;}
+.cold_row .slider, .cold_row .slider2{ position:relative; width:100%;  /*	height:400px; when responsive, comment this out */	margin:0 auto; }
+.addbusinesscard .righttopa .box{ min-height:205px; margin-bottom:10px;}
+.addbusinesscard .rightview .activeright.box{ height:100%; 		width:100% !important; height:133px !important; }
+.addbusinesscard .rightview .responisve-container .activeright.box{ height:auto !important; min-height:205px;}
+.rightview .activeright .holderimg{ width:30px !important;}
+.cold_row .slider-wrapper{ padding-bottom:10px;}
+.overflowscroling .box {direction:initial;}
+.overflowscrolingr .box {direction:initial;}
+.cold_row .right, .cold_row .right span, .cold_row .center, .cold_row .center span, .cold_row .left span, .cold_row .left div, .cold_row .left{ font-size:14px !important;}
+@media only screen and (min-width: 1000px){
+	.cold_row .slider, .cold_row .slider2{	/*	width:1000px; */}
+}
+@media only screen and (min-width: 1440px){
+	.cold_row .slider, .cold_row .slider2{ width:100%; }
+}
+
+/* ELEMENT STYLES */
+
+.cold_row p{ position:absolute; top:-200px; z-index:8000; padding:1% 3%; font-size:24px; line-height:100%; color:#fff; white-space:nowrap; text-transform:uppercase;}
+.cold_row .claim{ line-height:100%; }	
+.cold_row .teaser{ padding:0.5% 1.5%; font-size:14px; line-height:100% }
+.cold_row .small{ width:250px; padding-left:0; padding-right:0px; text-align:center; }
+.cold_row .light-green{background:#95C542;}
+.cold_row .green{background:#7CB761}
+.cold_row .orange{background:#EF7D00}
+.cold_row .turky{background:#348E8A}
+.cold_row .white{background:#fff; color:#333}

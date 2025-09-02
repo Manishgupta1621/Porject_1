@@ -1,0 +1,89 @@
+<div class="table-responsive">
+      <!--Add People-->
+      <div class="col-md-100 col-md-offset-0 col-sm-8 col-sm-offset-2">
+                  <form action="http://192.168.0.207/jobcapper/add-people" method="post" id="addPeople" name="addPeople">
+    <hr>
+            <div class="row">
+           
+                     
+                     
+
+                     
+               
+               
+               
+               
+                 
+     
+               
+
+               
+               <div class="col-md-100 top-margin">
+                     <div class="top-margin clearfix">
+                        <label class="col-md-16 col-md-offset-10"><span class="text-danger"></span></label>
+                        <div class="col-md-30" style="text-align:right;">Here is an example note:</div>
+                        <div class="col-md-10 col-md-offset-5">1/15/15</div>
+                        <div class="col-md-20"><a href="#">Edit</a>   <a href="#">Delete</a></div>
+                        
+                     </div>
+                      </div>
+                      <div class="col-md-100">
+                     <div class="top-margin clearfix">
+                        <label class="col-md-16 col-md-offset-10"><span class="text-danger"></span></label>
+                        <div class="col-md-30" style="text-align:right;">Here is an example note:</div>
+                        <div class="col-md-10 col-md-offset-5">1/15/15</div>
+                        <div class="col-md-20"><a href="#">Edit</a>   <a href="#">Delete</a></div>
+                        
+                     </div>
+                      </div>
+                     
+                     
+                     
+                     
+                     
+                     
+                     <div class="top-margin clearfix col-md-80">		
+                     <label class="col-md-30 col-md-offset-4">Notes:<span class="text-danger">*</span></label>                                    
+                     <div class=" col-md-60">
+                     <div class=" col-md-70"><textarea id="note" name="note" class="form-control"></textarea></div>
+                     <div class="row">
+                     <div class=" col-md-90 clearfix">
+                     <div class="col-md-20"><label class="col-md-20">&nbsp;</label></div>
+                     <div class=" col-md-57 text-right">
+                     <input type="button" onclick="temp_save()" value="Save" class="btn btn-action" id="submit_note">&nbsp; &nbsp;<input type="button" value="Cancel" class="btn btn-action" id="cancel_note"></div></div></div></div></div>
+                     
+                     
+                     <div class="top-margin clearfix col-md-80">		
+                     <label class="col-md-30 col-md-offset-4">Delivery Instructions:<span class="text-danger">*</span></label>                                    
+                     <div class=" col-md-60">
+                     <div class=" col-md-70"><textarea id="note" name="note" class="form-control"></textarea></div>
+                     <div class="row">
+                     <div class=" col-md-90 clearfix">
+                     <div class="col-md-20"><label class="col-md-20">&nbsp;</label></div>
+                     <div class=" col-md-57 text-center">
+                     
+                     <div class="centercircle">1</div> <div class="centercircle colora">2</div>
+                     &nbsp; &nbsp;</div></div></div></div></div>
+                     
+                     
+               
+               
+               
+               
+               
+               
+               
+               
+               
+            </div>
+                        
+            <hr>
+            <div class="clearfix rowsep">&nbsp;</div>
+            <div class="row">
+               <div class="col-lg-100 text-center">
+                  <button onclick="window.location.href='<?php echo site_url('slam/workorder');?>'" type="button" class="btn smallbtn marleft blackbtn btn-action">Next</button>
+               </div>
+         
+         </div></form>
+      </div>
+   </div>

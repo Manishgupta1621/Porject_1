@@ -1,0 +1,32 @@
+/*------------------------------------*\
+  RESET
+\*------------------------------------*/
+/* http://meyerweb.com/eric/tools/css/reset/
+   v2.0b1 | 201101
+   NOTE:WORK IN PROGRESS
+   USE WITH CAUTION AND TEST WITH ABANDON */
+
+
+.cold_row  ol, .cold_row ul{
+  list-style:none;
+}
+.cold_row blockquote, .cold_row q{
+  quotes:none;
+}
+.cold_row blockquote:before, .cold_row blockquote:after,
+.cold_row q:before, .cold_row q:after{
+  content:'';
+  content:none;
+}
+
+.cold_row ins{
+  text-decoration:none;
+}
+.cold_row del{
+  text-decoration:line-through;
+}
+
+.cold_row table{
+  border-collapse:collapse;
+  border-spacing:0;
+}

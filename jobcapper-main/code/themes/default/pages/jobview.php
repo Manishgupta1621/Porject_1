@@ -1,0 +1,880 @@
+<div class="col-md-100">
+<div class="col-md-95"><h1 style="text-align:center;"> &nbsp; </h1> </div>
+<div class="col-md-5">
+<a class="btn btn-primary btn-xs pull-left marginbtomnone test" href="javascript:;" data-url= "#">Print</a></div>
+</div> 
+
+<div id="vendorpage" class="container">
+	<div class="row">
+	<table width="100%" class="table">
+	<tr><td><strong>View Job # 123 - Alex</strong></td><td>2 Jobs&nbsp; &nbsp;<a href="#">Add Job</a> </td><td><strong>Claim # 123455</strong></td></tr>
+	<tr><td colspan="3">Job Address : 7602 Hwy 183,Cisco,TX,76437 </td></tr>
+	</table>
+	  <div class="border-outer-table viewjobsales">
+	  <table width="100%" class="table">
+
+	  <tr>
+        <th><a href="#">Client</a></th>
+		<th><a href="#">Sales Rep.</a></th>
+		<th><a href="#">Ins.info </a></th>
+		<th><a href="#">Adjustor</a></th>
+	  </tr> 
+	  <tr>
+	  <td>Alexis Walton<br>
+		<a href="mailto:na@na.com" style="text-decoration:underline;">na@na.com<br></a>
+		Home : 512-630-6111<br>
+		Cell &nbsp;&nbsp;&nbsp;: 111-111-1111<br><br>	
+		</td>
+	  <td>
+		Will Mazel<br>na<br>
+		Home : <br>
+		Cell &nbsp;&nbsp;&nbsp;: 979-533-9854<br><br>
+		</td>
+	   <td>Un- Assigned<br>na<br>
+		Home : 123-456-7897<br>
+		Cell : 123-456-7897
+		</td>
+	  <td>Un- Assigned<br>na<br>
+		Home : na<br>
+		Cell &nbsp;&nbsp;&nbsp;: na<br><br>
+		</td>
+	   </tr>
+	  </table>
+	  
+     </div>
+
+		<div class="col-md-50">
+
+			<div class="col-md-100">
+
+			<label class="col-md-19 margin-bottom-11">Cap Date:</label>				  
+
+					  <a href="#" class="btn btn-primary btn-xs pull-right" >Cap Now</a>
+
+					 </div>
+					
+
+				<div class="col-md-100">
+
+						<label class="col-md-19 margin-bottom-11">Job Status:</label>					
+						<span id=""  class="col-md-30 margin-bottom-11"> Lead
+						</span>
+
+					 </div>	 
+					
+
+			<div class="col-md-100">
+			<div class="border-outer-table">
+				<table class="table">					 
+					<tr>
+						<td>Manager Commissions</td>
+						<td  align="right">10%</td>
+
+						<td>Fixed Lead Cost</td>
+
+						<td align="right">$200</td>
+
+					</tr>
+
+					<tr>
+
+						<td>Company OverHead</td>
+
+						<td align="right">2%</td>
+
+						<td>Gross Lead Cost</td>
+
+						<td align="right">5%</td>
+
+					</tr>
+
+					<tr>
+						<td>Rep Comm on Gross</td>
+						<td align="right">5%</td>
+						<td>Rep Comm on Profit</td>
+						<td align="right">5%</td>
+					</tr>
+					<tr>
+						<td colspan="0">
+							  <a class="btn btn-primary btn-md btn-block" href="#">Edit</a>
+
+					  </td>
+					</tr>
+				</table>
+				</div>
+			</div>
+			<div class="col-md-100">
+				<table class="table"><tr>
+					  <font size=2 color='blue'><i>*Percentages in <U>Job Income</U> section are percent of <U>Contract Amount</U>. All others are percent of <U>Client Payments</U> and all are rounded.</i></font></tr>
+					 <h2>Job Income</h2>
+					<tr style="font-weight:bold;"> 
+
+						<td width="50%">Contract Amount:</td>
+
+						<td width="25%" align="right">$10000</td>
+
+						<td width="25%" align="right">100.00%</td>
+
+					</tr>
+
+					<tr style="font-weight:bold;">
+
+						<td width="50%">Client Payments:</td>
+
+						<td width="25%" align="right">$9000</td>
+
+						<td width="25%" align="right">90%</td>
+
+					</tr>
+
+					<tr style="font-weight:bold;">
+
+						<td width="50%">Contract Balance:</td>
+
+						<td width="25%" align="right">$1000</td>
+
+						<td width="25%" align="right">10%</td>
+
+					</tr>
+
+				</table>
+
+			</div>
+
+			<div class="col-md-100">
+
+				<table class="table">
+
+					 <h2>Job Expenses</h2>					 
+
+					  					<tr>
+						<td width="50%" style="font-weight:bold;">Labor From Detail:</td>
+						<td width="25%" align="right" style="font-weight:bold;">$300</td>
+						<td width="25%" align="right" style="font-weight:bold;">3%</td>
+					</tr>
+					<tr>
+						<td width="50%" style="font-weight:bold;">Material From Detail:</td>
+						<td width="25%" align="right" style="font-weight:bold;">$500</td>
+						<td width="25%" align="right" style="font-weight:bold;">5%</td>
+					</tr>
+					<tr>
+						<td width="50%" style="font-weight:bold;">Permit:</td>
+						<td width="25%" align="right" style="font-weight:bold;">$10</td>
+						<td width="25%" align="right" style="font-weight:bold;">5%</td>
+					</tr>
+					<tr>
+						<td width="50%" style="font-weight:bold;">Company Overhead:</td>
+						<td width="25%" align="right" style="font-weight:bold;">$5</td>
+						<td width="25%" align="right" style="font-weight:bold;">10%</td>
+					</tr>
+					<tr>
+						<td width="50%" style="font-weight:bold;">Total Job Expenses:</td>
+						<td width="25%" align="right" style="font-weight:bold;">$1000</td>
+
+						<td width="25%" align="right" style="font-weight:bold;">10%</td>
+
+					</tr>
+
+														</table>
+
+			</div>
+
+
+			<div class="col-md-100">
+
+				<table class="table">
+
+					 <h2>Job Profits</h2>					 
+
+					<tr>
+
+						<td width="50%" style="font-weight:bold;">Gross Job Profit:</td>
+
+						<td width="25%" align="right" style="font-weight:bold;">$7000</td>
+
+						<td width="25%" align="right" style="font-weight:bold;">70%</td>
+
+					</tr>							</table>
+
+			</div>
+
+			
+
+			<div class="col-md-100  border-outer-table">
+				<table class="table">
+					 <h2 style="text-align:center">Owner View</h2>
+						<tr>
+						<td width="50%" style="font-weight:bold;">Company Overhead:</td>
+						<td width="25%" align="right" style="font-weight:bold;">$2500</td>
+						<td width="25%" align="right" style="font-weight:bold;">25%</td>
+					</tr>
+						<tr>
+						<td width="50%" style="font-weight:bold;">Gross Job Profit:</td>
+						<td width="25%" align="right" style="font-weight:bold;">7000</td>
+						<td width="25%" align="right" style="font-weight:bold;">70%</td>
+					</tr>
+					<tr>
+						<td width="50%" style="font-weight:bold;">Total Job Commissions:</td>
+						<td width="25%" align="right" style="font-weight:bold;">$500.00	</td>
+						<td width="25%" align="right" style="font-weight:bold;">5%</td>
+
+					</tr>
+					<tr>
+						<td width="50%" style="font-weight:bold;">Company Share of Profit:</td>
+						<td width="25%" align="right" style="font-weight:bold;"></td>
+						<td width="25%" align="right" style="font-weight:bold;"></td>
+					</tr>
+					<tr>
+						<td width="50%" style="font-weight:bold;">Total Company Job Profit:</td>
+						<td width="25%" align="right" style="font-weight:bold;">$7000</td>
+						<td width="25%" align="right" style="font-weight:bold;"></td>
+					</tr>
+					</table>
+			</div>
+			
+			<div class="col-md-100">
+				<table class="table">
+					 <h2>Rep Commissions</h2>
+					 
+					<tr>
+						<td width="50%" style="font-weight:bold;">Total Job Commission Earned:</td>
+						<td width="25%" align="right" style="font-weight:bold;">$500</td>
+						<td width="25%" align="right" style="font-weight:bold;">5%</td>
+					</tr>
+					<tr>
+					<td width="50%" style="font-weight:bold;">Payments From Detail:</td>
+					<td width="25%" align="right" style="font-weight:bold;"></td>
+
+					</tr>
+
+					<tr>
+						<td width="50%" style="font-weight:bold;">Commission Balance:</td>
+
+						<td width="25%" align="right" style="font-weight:bold;">$500.00	</td>
+
+						<td width="25%" align="right" style="font-weight:bold;">5%</td>
+
+					</tr>		<tr>
+
+						<td width="50%" style="font-weight:bold;">Draw Available:</td>
+
+						<td width="25%" align="right" style="font-weight:bold;">$500</td>
+
+						<td width="25%" align="right" style="font-weight:bold;">5%</td>
+
+					</tr>
+
+					</table>
+
+			</div>
+
+			<div class="col-md-100">
+
+				<table class="table">
+
+					 <h2>Management Commissions</h2>
+
+					 <tr></tr>
+
+					 <tr>
+
+						<td width="50%" style="font-weight:bold;">Management Commission:</td>
+
+						<td width="25%" align="right" style="font-weight:bold;">1000%</td>
+
+					</tr>
+
+				</table>
+
+				<div class="col-md-82 margin-bottom-25">				
+				</div>
+			</div>
+		</div>
+		<div class="col-md-50 head_mrgn">
+			<div class="col-md-100 margin-bottom-25">
+					 <h2 class="col-md-100 text-center">Client Payments</h2>
+                     <div class="tableraper">
+                     <section class="exp_scrol">
+  <div class="container">
+    <table>
+      <thead>
+        <tr class="header">
+          <th>Date<div>Date</div></th>
+          <th>Check<div>Check</div></th>
+           <th>Amount<div>Amount</div></th>
+           <th  class="text-center">Action<div>Action</div></th>
+        </tr>
+      </thead>
+      <tbody>
+						<tr>
+
+							<td colspan="5"> No Client Payments Found</td>
+
+						</tr>
+
+						
+
+      </tbody>
+
+    </table>
+
+  </div>
+
+</section></div>
+
+
+            <div class="col-md-100 margin-top-9">
+
+            <div class="row">
+
+				<div class="col-md-80 col-xs-75 col-sm-80">
+
+                <div class="col-md-34 col-sm-30 col-xs-100"><a href="#" class="btn btn-primary btn-xs pull-left marginbtomnone">Add Client Payment</a></div>
+
+				<div class="col-md-65 col-sm-70 col-xs-100"><label class="nonemarging">Total Client Payments:</label>
+
+				<span>$0.00</span></div>
+
+                </div>
+
+                <div class="col-md-20 col-sm-20 col-xs-25"><a href="#" class="btn btn-primary btn-xs pull-right marginbtomnoneri">Show all</a></div>
+
+				</div>
+
+			</div>
+
+					 <h2 class="col-md-100 text-center">Labor/Sub Payments</h2>
+
+                     <div class="tableraper">
+
+                 <section class="exp_scrol">
+
+				<div class="container">
+
+				<table>
+
+				<thead>
+
+				<tr class="header">
+
+					<th>Date<div>Date</div></th>
+
+					<th>Check<div>Check</div></th>
+
+					<th>Paid to<div>Paid to</div></th>
+
+					<th>Amount<div>Amount</div></th>
+
+					<th>Action<div>Action</div></th>
+
+				</tr>
+
+      </thead>
+      <tbody><tr><td colspan="5"> No Labor/Sub Payments Found</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+        </div>        
+
+
+            <div class="col-md-100 margin-top-9">
+            <div class="row">
+				<div class="col-md-80 col-sm-80 col-xs-75">
+
+                <div class="col-md-35  col-sm-30 col-xs-100"><a href="$" class="btn btn-primary btn-xs pull-left marginbtomnone">Add Labor Payment</a></div>
+
+				<div class="col-md-65 col-sm-70 col-xs-100"><label class="nonemarging">Total Labor Payments:</label><span>$0.00</span></div>
+
+                </div>
+
+                <div class="col-md-20 col-sm-20 col-xs-25"><a href="#" class="btn btn-primary btn-xs pull-right marginbtomnoneri">Show all</a></div>
+
+				</div>
+
+			</div>
+
+			</div>
+
+			<div class="col-md-100 margin-bottom-25">
+
+					 <h2 class="col-md-100 text-center">Miscellaneous Payments</h2>
+
+                     <div class="tableraper">
+
+                                  <section class="exp_scrol">
+
+  <div class="container">
+
+    <table>
+
+      <thead>
+
+        <tr class="header">
+
+          <th>Date<div>Date</div></th>
+
+          <th>Check<div>Check</div></th>
+
+          <th>Note<div>Note</div></th>
+
+           <th>Amount<div>Amount</div></th>
+
+           <th>Action<div>Action</div></th>
+
+        </tr>
+
+      </thead>
+
+      <tbody>
+
+		<tr><td colspan="5"> No Miscellaneous Payments Found</td></tr>
+
+      </tbody>
+
+    </table>
+
+  </div>
+
+</section>
+
+        </div>
+
+
+            <div class="col-md-100 margin-top-9">
+
+            <div class="row">
+
+				<div class="col-md-80 col-sm-80 col-xs-75">
+
+                <div class="col-md-34 col-sm-30 col-xs-100"><a href="#" class="btn btn-primary btn-xs pull-left marginbtomnone">Add  Payment</a></div>
+
+				<div class="col-md-65 col-sm-70 col-xs-100"><label class="nonemarging">Total Miscellaneous Payments:</label><span>$0</span></div>
+
+                </div>
+
+                <div class="col-md-20 col-sm-20 col-xs-25"><a href="#" class="btn btn-primary btn-xs pull-right marginbtomnoneri">Show all</a></div>
+
+				</div>
+
+			</div>
+
+
+			</div>
+
+			<div class="col-md-100 margin-bottom-25">
+
+					 <h2 class="col-md-100 text-center">Material Payments</h2>
+
+                     <div class="tableraper">
+
+                                  <section class="exp_scrol">
+
+  <div class="container">
+
+    <table>
+
+      <thead>
+
+        <tr class="header">
+
+          <th>Date<div>Date</div></th>
+          <th>Check<div>Check</div></th>
+          <th>Paid to<div>Paid to</div></th>
+           <th>Amount<div>Amount</div></th>
+           <th>Action<div>Action</div></th>
+        </tr>
+
+      </thead>
+
+      <tbody>
+
+  
+
+							<tr>
+
+							<td colspan="5"> No Material Payments Found</td>
+
+						</tr>
+
+						
+
+      </tbody>
+
+    </table>
+
+  </div>
+
+</section>
+
+        </div>
+
+            <div class="col-md-100 margin-top-9">
+
+            <div class="row">
+
+				<div class="col-md-80 col-sm-80 col-xs-75">
+
+                <div class="col-md-34 col-sm-30 col-xs-100"><a href="#" class="btn btn-primary btn-xs pull-left marginbtomnone">Add Material Payment</a></div>
+
+				<div class="col-md-65 col-sm-70 col-xs-100"><label class="nonemarging">Total Material Payments:</label><span>$0.00</span></div>
+
+                </div>
+
+                <div class="col-md-20 col-sm-20 col-xs-25"><a href="#" class="btn btn-primary btn-xs pull-right marginbtomnoneri">Show all</a></div>
+
+				</div>
+
+			</div>
+
+			</div>
+
+		<div class="col-md-100 margin-bottom-25">
+
+					 <h2 class="col-md-100 text-center">Sales Rep Payments</h2>
+
+                     <div class="tableraper">
+
+                                  <section class="exp_scrol">
+
+								  <div class="container">
+
+    <table>
+
+      <thead>
+
+        <tr class="header">
+
+          <th>Date<div>Date</div></th>
+
+          <th>Check<div>Check</div></th>
+
+          <th>Paid to<div>Paid to</div></th>
+
+           <th>Amount<div>Amount</div></th>
+
+           <th>Action<div>Action</div></th>
+
+        </tr>
+
+      </thead>
+
+      <tbody>
+
+
+									<tr>
+
+							<td colspan="5"> No Sales Rep Payments Found</td>
+
+						</tr>
+						
+
+      </tbody>
+
+    </table>
+
+  </div>
+
+</section>
+
+        </div>
+
+			<div class="col-md-100 margin-top-9">
+
+            <div class="row">
+
+				<div class="col-md-80 col-sm-80 col-xs-75">
+
+                <div class="col-md-34 col-sm-30 col-xs-100"><a href="#" class="btn btn-primary btn-xs pull-left marginbtomnone">Add Rep Payment</a></div>
+
+				<div class="col-md-65 col-sm-70 col-xs-100"><label class="nonemarging">Total Sales Rep Payments:</label><span>$0.00</span></div>
+
+                </div>
+
+                <div class="col-md-20 col-sm-20 col-xs-25"><a href="#" class="btn btn-primary btn-xs pull-right marginbtomnoneri">Show all</a></div>
+
+				</div>
+
+			</div>
+
+			</div>
+
+			<div class="col-md-100 margin-bottom-25">
+
+					 <h2 class="col-md-100 text-center">Manager Payments</h2>
+
+                     <div class="tableraper">
+
+                                  <section class="exp_scrol">
+
+  <div class="container">
+
+    <table>
+
+      <thead>
+
+        <tr class="header">
+
+          <th>Date<div>Date</div></th>
+
+          <th>Check<div>Check</div></th>
+
+          <th>Paid to<div>Paid to</div></th>
+
+           <th>Amount<div>Amount</div></th>
+
+           <th>Action<div>Action</div></th>
+
+        </tr>
+
+      </thead>
+
+      <tbody>
+
+     	
+
+						<tr>
+
+							<td colspan="5"> No Manager Payments Found</td>
+
+						</tr>
+
+						
+
+      </tbody>
+
+    </table>
+
+  </div>
+
+</section>
+
+        </div>
+
+            <div class="col-md-100 margin-top-9">
+
+            <div class="row">
+
+				<div class="col-md-80 col-sm-80 col-xs-75">
+
+                <div class="col-md-34 col-sm-30 col-xs-100"><a href="#" class="btn btn-primary btn-xs pull-left marginbtomnone">Add Manager Payment</a></div>
+
+				<div class="col-md-65 col-sm-70 col-xs-100"><label class="nonemarging">Total Manager Payments:</label><span >$0.00</span></div>
+
+                </div>
+
+                <div class="col-md-20 col-sm-20 col-xs-25"><a href="#" class="btn btn-primary btn-xs pull-right marginbtomnoneri">Show all</a></div>
+
+				</div>
+
+			</div>
+
+			</div>
+
+			</div>
+
+		</div>
+
+		     <div class="notmanagepayment">
+
+        <div class="col-md-50 margin-bottom-25">
+
+					 <h2 class="col-md-100 text-center"><strong>Notes:</strong></h2>
+
+                     <div class="tableraper">
+
+                                  <section class="exp_scrol">
+
+  <div class="container">
+
+    <table id="NoteTable">
+
+      <thead>
+
+        <tr class="header">
+
+          <th>Note<div>Note</div></th>
+
+          <th>Date Added<div>Date Added</div></th>
+
+		  <th>Time Added<div>Time Added</div></th>
+
+		  <th>Uploaded By<div>Uploaded By</div></th>
+
+          <th>Action<div>Action</div></th>
+
+        </tr>
+
+      </thead>
+
+      <tbody>
+
+     
+
+						<tr id="Note_TR_No_Notes">
+
+							<td colspan="3"> No Notes Found</td>
+
+						</tr>
+
+						
+
+      </tbody>
+
+    </table>
+
+  </div>
+
+</section>
+
+        </div>
+
+		
+
+		<div class="col-md-100 margin-top-9"></div>
+
+            <div class="col-md-100 margin-top-4">
+
+            <div class="row">
+
+				<div class="col-md-50 col-xs-50">
+
+                <a class='btn btn-primary btn-xs pull-left' href="javascript:void(0)" onclick="new_notes();"> Add Notes</a></div>
+
+                <div class="col-md-50 col-xs-50"><a href="#" class="btn btn-primary btn-xs pull-right marginbtomnoneri">Show all</a></div>
+
+				</div>
+
+			</div>
+
+			</div>
+
+            <div class="col-md-50 margin-bottom-25">
+
+					 <h2 class="col-md-100 text-center"><strong>Documents:</strong></h2>
+
+                     <div class="tableraper">
+
+                                  <section class="exp_scrol">
+
+  <div class="container">
+
+    <table id="DocumentTable">
+
+      <thead>
+
+        <tr class="header">
+
+          <th>Name<div>Name</div></th>
+
+          <th>Date Added<div>Date Added</div></th>
+
+		  <th>Time Added<div>Time Added</div></th>
+
+		  <th>Uploaded By<div>Uploaded By</div></th>
+
+           <th>Action<div>Action</div></th>
+
+        </tr>
+
+      </thead>
+
+      <tbody>
+
+   
+						<tr id="Document_TR_No_Documents">
+
+							<td colspan="3"> No Documents Found</td>
+
+						</tr>
+
+						
+
+      </tbody>
+
+    </table>
+
+  </div>
+
+</section>
+
+        </div>
+
+			<div class="col-md-100 margin-top-9">
+
+				<a class='btn btn-primary btn-xs pull-left' href="javascript:void(0)" onclick="new_document();"> Add Document</a> 
+
+                <a href="#" class="btn btn-primary btn-xs pull-right marginbtomnoneri">Show all</a>
+
+			</div>
+
+			</div>
+
+            </div>
+
+
+
+	</div>
+
+	
+
+
+
+	
+<div class="col-md-50 margin-bottom-25">
+
+					 <h2 class="col-md-100 text-center"><strong>Users:</strong></h2>
+
+                     <div class="tableraper">
+
+                                  <section class="exp_scrol">
+
+  <div class="container">
+
+    <table >
+
+      <thead>
+
+	  <tr class="header">
+
+          <th>Name<div>Name</div></th>
+
+		   <th>Company<div>Company</div></th>
+
+		     <th>User Role<div>User Role</div></th>
+
+                 
+
+        </tr>
+
+      </thead>
+
+      <tbody>
+
+   
+
+							
+
+						<tr >
+
+							<td colspan="3"> No Users Found</td>
+
+						</tr>
+
+						
+
+      </tbody>
+
+    </table>
+
+  </div>
+
+</section>
+
+        </div>
+
+			</div>
+
+	
+</div>
+

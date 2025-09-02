@@ -1,0 +1,380 @@
+/* --------------------------------------------------------------
+	$Base
+-------------------------------------------------------------- */
+
+/** {
+	-webkit-box-sizing: border-box;
+	-moz-box-sizing: border-box;
+	box-sizing: border-box;
+}
+*:before,
+*:after {
+	-webkit-box-sizing: border-box;
+	-moz-box-sizing: border-box;
+	box-sizing: border-box;
+}*/
+
+/* Define your base font-size here; most elements will inherit this. _NO__DOTCOMMA__AFTER__*/
+html {
+	font-size: 1em; /* Assuming 16px... */
+	line-height: 1.5; /* 24px (This is now our magic number; all subsequent margin-bottoms and line-heights want to be a multiple of this number in order to maintain vertical rhythm.) _NO__DOTCOMMA__AFTER__*/
+	-webkit-tap-highlight-color: rgba(0, 0, 0, 0);
+}
+
+body {
+	font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+	color: #333333;
+	background-color: #ffffff;
+}
+
+input,
+button,
+select,
+textarea {
+	font-family: inherit;
+	font-size: inherit;
+	line-height: inherit;
+}
+
+figure { margin: 0 }
+img { vertical-align: middle }
+
+hr {
+	margin-top: 20px;
+	margin-bottom: 20px;
+	border: 0;
+	border-top: 1px solid #e5e5e5;
+}
+
+a {
+	color: #428bca;
+	text-decoration: none;
+}
+
+a:hover,
+a:focus,
+a:active {
+	color: #2a6496;
+	text-decoration: underline;
+}
+
+blockquote,
+dl,
+dd,
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+figure,
+p,
+pre { margin: 0 }
+button {
+	background: transparent;
+	border: 0;
+	padding: 0;
+}
+
+/**
+ * Work around a Firefox/IE bug where the transparent `button` background
+ * results in a loss of the default `button` focus styles.
+ */
+button:focus {
+	outline: 1px dotted;
+	outline: 5px auto -webkit-focus-ring-color;
+}
+
+fieldset {
+	border: 0;
+	margin: 0;
+	padding: 0;
+}
+
+iframe { border: 0 }
+ol,
+ul {
+	list-style: none;
+	margin: 0;
+	padding: 0;
+}
+
+/**
+ * Suppress the focus outline on links that cannot be accessed via keyboard.
+ * This prevents an unwanted focus outline from appearing around elements that
+ * might still respond to pointer events.
+ */
+[tabindex="-1"]:focus { outline: none !important }
+
+/**
+ * Remove double underline from recent version of firefox
+ */
+abbr[title] {
+	text-decoration: none;
+}
+
+/*------top header css start------------*/
+
+.JobCrapperTopHeader {
+    background: #b51900 none repeat scroll 0 0;
+    float: left;
+    padding: 0 0;
+    width: 100%;
+    min-height: 40px;
+    position: relative;
+    z-index: 4;
+}
+
+.JobCrapperTopHeader > .container {
+    position: relative;
+}
+
+.JobCrapperTopHeaderRight {
+    float: right;
+    margin: 5px 0;
+	width:67%;
+}
+
+.JobCrapperTopHeaderRight .wizard_btn a {
+    border-radius: 20px;
+    color: #fff;
+    padding: 0 20px;
+    text-transform: uppercase;
+    line-height: 30px;
+    font-weight: bold;
+    background: none;
+}
+
+.JobCrapperTopHeaderRight .wizard_btn.feedback.padding-0 a {
+    background: #fff;
+    color: #b51900;
+}
+
+.toggleNotification.noNotification.fa.fa-bell.fa-cstm-size {
+    color: white;
+    font-size: 25px;
+}
+
+.toggleNotification.noNotification.fa.fa-bell.fa-cstm-size:hover {
+    text-decoration: none;
+}
+
+.toggleNotification.noNotification.fa.fa-bell.fa-cstm-size:focus {
+    text-decoration: none;
+}
+
+.fa-cstm-size-only-search {
+    color: white;
+    font-size: 20px;
+    padding-top: 4px;
+}
+
+.fa-cstm-size-only-search:hover {
+    text-decoration: none;
+    color: #fff;
+}
+
+.fa-cstm-size-only-search:focus {
+    text-decoration: none;
+    color: #fff;
+}
+
+.location-marker-custom {
+    color: white;
+    font-size: 20px;
+    padding-top: 0px;
+}
+
+.mrngNotiFrm {
+    margin-left: 10px;
+}
+
+.header_mid.JobCrapperHeaderContent {
+    float: right;
+    font-family: open sans;
+    font-size: 18px;
+    font-style: normal;
+    font-weight: normal;
+    text-align: right;
+}
+
+#navigationman .breadcrumb li a #navigationman ul li li a:after {
+    display: none !important;
+}
+
+.JobCrapperNavigation {
+    clear: both;
+}
+
+.JobCrapperTopHeaderRight .wizard_btn {
+    margin-top: 0;
+    margin-left: 8px;
+    margin-right: 8px;
+    text-align: left;
+}
+
+#notofication .notofication_list p a {
+    color: #b51900;
+}
+
+#notofication .notofication_list p {
+    font-size: 13px;
+    text-align: left !important;
+    width: 100%;
+    padding: 8px 20px;
+    border-bottom: 1px solid #e3e3e3;
+    border-left: 3px solid transparent;
+}
+
+#notofication .notofication_list {
+    padding: 5px 0;
+}
+
+#notofication .notofication_list:nth-child(2) {
+    padding: 0;
+}
+
+#notofication .notofication_list:nth-child(2) p {
+    border-bottom: medium none;
+}
+
+#notofication .notofication_list p:hover {
+    border-left: 3px solid #B51900;
+}
+
+#notofication .notofication_list:nth-child(2) p:hover {
+    border-left: 3px solid transparent;
+}
+
+.nav > li > a:hover,
+.nav > li > a:focus {
+    background-color: none;
+}
+
+
+/*------top header css End------------*/
+
+
+.contact_details a.contact_part {
+    display: block;
+    float: left;
+    font: 600 14px/27px open sans;
+    margin-left: 25px;
+    padding: 5px 0;
+}
+
+.contact_details a.contact_part span {
+    display: block;
+    float: left;
+    background: #fff;
+    color: #b51900;
+    width: 30px;
+    height: 30px;
+    border-radius: 100%;
+    margin-right: 6px;
+    text-align: center;
+}
+
+.contact_details a.contact_part.fb_ic span {
+    color: #3b579d;
+}
+
+.navbar-brand {
+    background: #fff none repeat scroll 0 0;
+    border-radius: 0 0 4px 5px;
+    box-shadow: 0 0 3px rgba(0, 0, 0, 0.3);
+    left: 0;
+    padding: 15px;
+    position: absolute;
+    top: 0;
+}
+.navbar-brand {
+    height: auto;
+}
+.navbar-brand {
+    float: left;
+    font-size: 18px;
+    height: 50px;
+    line-height: 20px;
+    padding: 15px 5px;
+}
+.navbar-brand, .navbar-nav > li > a {
+    text-shadow: 0 1px 0 rgba(255, 255, 255, 0.25);
+}
+.navbar-brand {
+    float: left;
+    font-size: 18px;
+    height: 50px;
+    line-height: 20px;
+    padding: 15px;
+}
+
+.navbar-brand > img {
+    max-width: 350px;
+}
+.navbar-brand > img {
+    display: block;
+}
+
+.contact_details {
+    float: right;
+    margin: 0;
+    padding: 0;
+}
+
+.contact_details a.contact_part {
+    display: block;
+    float: left;
+    font: 600 14px/27px open sans;
+    margin-left: 25px;
+    padding: 5px 0;
+}
+.contact_details a {
+    color: #fff;
+    display: block;
+    text-decoration: none;
+}
+a {
+    cursor: pointer;
+}
+
+
+.JobCrapperTopHeaderRight {
+    float: right;
+    margin: 5px 0;
+    width: 67%;
+}
+
+.main_menus {
+    float: right;
+    max-width: 920px;
+    width: 100%;
+}
+
+.main_menus ul {
+    float: right;
+    list-style-type: none;
+    margin: 0;
+    padding: 0;
+}
+ul {
+    list-style-type: none;
+    padding: 0;
+}
+ul {
+    list-style-type: none;
+    margin: 0;
+    padding: 0;
+}
+
+.main_menus li:first-child {
+    margin-left: 0;
+}
+.main_menus li {
+    float: left;
+    margin-left: 30px;
+    position: relative;
+}
+
+
+

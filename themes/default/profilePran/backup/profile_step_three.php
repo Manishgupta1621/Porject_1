@@ -1,0 +1,191 @@
+<div id="add_venderpage">
+<div class="table-responsive">
+		<h2 class="thin">User Profile</h2>
+        <div class="col-md-100 col-md-offset-0 col-sm-offset-2">
+					<div class="panel panel-default">
+						<div class="panel-body">
+							<div><?php echo '<p class="succeess">' .$this->session->flashdata('message').'</p>'; ?></div>
+							<hr>
+							<?php
+                     echo validation_errors('<p class="error">');
+                     echo '<p class="succeess">' .$this->session->flashdata('success_msg').'</p>';
+                ?>
+							<form name="form1" method="post" action="<?php echo site_url('profile');?>"  enctype="multipart/form-data" >	
+								
+              <div class="form_userprofile">
+              <div class="col-md-100 mabottom45">
+          
+              </div>
+              
+              
+              
+               <div class="col-md-100">
+									<div class="userprofile_right">
+                                    <div class="top-margin clearfix">
+									
+                                    <div class="col-md-100">
+                                      <h3>*? icons “will not be published or shared with employer unless OK’d by user”</h3></div>
+                                <div class="row">
+                                    <div class="userprofile col-md-50">
+                                    <div class="col-md-4"><img border="0" src="http://192.168.0.207/jobcapper/assets/UserProfiles/help.png" alt=""></div>
+                                    <div class="col-md-46">
+                                      <a href="#">SS Number</a>
+                                    </div>
+                                    
+                                     <div class="col-md-50">
+                                     <div class="row">
+                                     <div class="col-md-33"><input type="text" class="form-control" /></div>
+                                     <div class="col-md-33"><input type="text" class="form-control" /></div>
+                                     <div class="col-md-34"><input type="text" class="form-control" /></div>
+                                     </div>
+                                     
+                                     </div></div>
+                                <div class="userprofile col-md-50">	
+                                <div class="col-md-50">Upload Image</div><div class="col-md-50"><input type="file" /></div>
+                                </div>
+                                </div>
+                                   <div class="row">
+                                <div class="userprofile col-md-50">
+                                    <div class="col-md-4"><img border="0" src="http://192.168.0.207/jobcapper/assets/UserProfiles/help.png" alt=""></div>
+                                    <div class="col-md-46">
+                                      <a href="#">DL Number</a>
+                                    </div>
+                                    
+                                     <div class="col-md-50">
+                                <input type="text" class="form-control" /></div>
+                                </div>
+                                <div class="userprofile col-md-50">	
+                                <div class="col-md-50">State</div><div class="col-md-50"><select class="form-control"><option value="1" selected=""> Available</option>
+			<option value="3"> Unavailable</option>
+			<option value="2"> Committed</option>
+			<option value="4"> Unemployed</option>
+			
+		</select></div>
+                                </div>
+                                </div>
+                                
+                                <div class="row">
+                                <div class="userprofile col-md-50">
+                                    <div class="col-md-4"><img border="0" src="http://192.168.0.207/jobcapper/assets/UserProfiles/help.png" alt=""></div>
+                                    <div class="col-md-46">
+                                      <a href="#">License Plate #</a>
+                                    </div>
+                                    
+                                     <div class="col-md-50">
+                                <input type="text" class="form-control" /></div></div>
+                                <div class="userprofile col-md-50">	
+                                <div class="col-md-50">State</div><div class="col-md-50"><select class="form-control"><option value="1" selected=""> Available</option>
+			<option value="3"> Unavailable</option>
+			<option value="2"> Committed</option>
+			<option value="4"> Unemployed</option>
+			
+		</select></div>
+                                </div></div>
+                                
+                                
+                                
+                                
+                                
+                                
+                                
+                                    </div>  
+                                    
+                                    <div class="row">
+                                <div class="userprofile col-md-50">
+                                    <div class="col-md-4"><img border="0" src="http://192.168.0.207/jobcapper/assets/UserProfiles/help.png" alt=""></div>
+                                    <div class="col-md-46">
+                                      <a href="#">Automoble</a>
+                                    </div>
+                                    
+                                     <div class="col-md-20">
+                                        <div class="col-md-50">Year</div>
+                                <select class="form-control"><option value="1" selected="">2015</option>
+			<option value="3">2014</option>
+			<option value="2">2013</option>
+			<option value="4">2012</option>
+			
+		</select></div>
+        
+     <div class="col-md-30">
+      <div class="col-md-50">Make</div>
+                                <select class="form-control"><option value="1" selected="">Ford</option>
+			<option value="3">Ford</option>
+			<option value="2">Ford</option>
+			<option value="4">Ford</option>
+			
+		</select></div>
+        
+        
+        
+        
+        </div>
+                                <div class="userprofile col-md-50">	
+                                   
+        <div class="col-md-50">
+        <div class="col-md-50">Model</div>
+                                <select class="form-control"><option value="1" selected="">F350</option>
+			<option value="3">F350</option>
+			<option value="2">F350</option>
+			<option value="4">F350</option>
+			
+		</select></div>
+        <div class="col-md-15">
+        <div class="col-md-50"><div class="mineight"></div></div>
+     <input type="file" />
+     	</div>
+                                
+                                
+                                </div></div>
+                                    <div class="col-md-100 mabottom45">
+                                    
+       
+        
+
+		</div>     </div>
+                                    </div>
+                
+                
+              
+              
+              
+          
+                
+              	</div>
+                
+                
+              
+                     
+                 
+                 
+                 
+                 
+                 
+                 
+                 
+                 
+                 
+                 
+                    
+                     
+                     
+                     
+                     
+                     
+                     
+                     
+                     
+                               
+                                
+                         
+								
+								
+							</form>
+						</div>
+					</div>
+				</div>
+        </div>
+
+
+
+
+    </div>

@@ -1,0 +1,187 @@
+<div id="vendorpage">
+<div class="maintopbg jobbg1">	
+<div class="ztitlesep bgblue  col-md-23"><h2>Jobs Management</h2></div>
+<div class="col-md-77 advance-search postnAbsolte">
+<a href="" class="btn btn-action btn-mngnno blackbtn">Add</a>
+<input type="button" name="SearchFormShow" id="SearchFormShow" value="Search" class="btn redbtn btn-action">
+</div>
+</div><div class="custom-change-width">
+		<div class="add_deletepaging row col-md-100 postnRelatve"></div>
+		</div>
+        <div class="container text-center">
+		<div class="table-responsive">
+		<div><?php echo '<p class="succeess">' .$this->session->flashdata('message').'</p>'; ?></div>
+				<div class="text-left zdisplaying col-md-17" ><?php echo "Displaying $paging_result_start - $paging_result_end of $paging_result_total";?></div>
+				<div class=" col-md-18 ">		
+				<select id="clientaction" name="clientaction" class="form-control clientaction">
+				<option value="">Select Action</option>
+				<option value="edit">Edit</option>
+				<option value="delete">Delete</option>
+				
+			</select>
+			 </div>
+    <table class="table zredstyle noradius table-bordered table-striped" id="vendorpagetop">
+
+      <thead>
+
+        <tr class="txtalighright">
+
+		<th></th>
+
+          <th> View </th>
+		  <th> Job  </th>
+		  <th >Client Payment</th>
+         <th>Claim </th>
+          <th> Client Name</th>
+          <th>Sales Person </th>
+          <th>Contract Amount </th>        
+          <th >Notes </th>        
+        </tr>
+      </thead>
+      <tbody>
+	  <tr>
+		<td scope="row"><input type="checkbox" name="ActionID" value="72" class="Actioncheckbox" id="checkboxId-72"></td>
+		<td scope="row"><a href="#">View</a></td>
+          <td scope="row" >Job-1001</td>
+		   <td scope="row" >$10000</td> 
+			<td scope="row">BS5132 </td>
+          <td class="text-success" > Alex Ron</td>
+          <td class="text-success" > Bob Kole</td>
+          <td class="text-success" >  $20000</td>
+           <td class="text-success" ></td>		
+       </tr>
+	  
+	 <tr>
+		<td scope="row"><input type="checkbox" name="ActionID" value="72" class="Actioncheckbox" id="checkboxId-72"></td>
+		<td scope="row"><a href="#">View</a></td>
+          <td scope="row" >Job-1002</td>
+		   <td scope="row" >$5000</td> 
+			<td scope="row">BS56874 </td>
+          <td class="text-success" > Alex Ron</td>
+          <td class="text-success" > Robert</td>
+          <td class="text-success" >  $30000</td>
+           <td class="text-success" ></td>		
+       </tr>
+	    <tr>
+		<td scope="row"><input type="checkbox" name="ActionID" value="72" class="Actioncheckbox" id="checkboxId-72"></td>
+		<td scope="row"><a href="#">View</a></td>
+          <td scope="row" >Job-1003</td>
+		   <td scope="row" >$20000</td> 
+			<td scope="row">BS56654</td>
+          <td class="text-success" > Alex Ron</td>
+          <td class="text-success" > Caleb Smith</td>
+          <td class="text-success" >  $50000</td>
+           <td class="text-success" ></td>		
+       </tr>
+	    <tr>
+		<td scope="row"><input type="checkbox" name="ActionID" value="72" class="Actioncheckbox" id="checkboxId-72"></td>
+		<td scope="row"><a href="#">View</a></td>
+          <td scope="row" >Job-1004</td>
+		   <td scope="row" >$10000</td> 
+			<td scope="row">BS5894 </td>
+          <td class="text-success" > Bob Phillips</td>
+          <td class="text-success" > Robert</td>
+          <td class="text-success" >  $60000</td>
+           <td class="text-success" ></td>		
+       </tr>
+	    <tr>
+		<td scope="row"><input type="checkbox" name="ActionID" value="72" class="Actioncheckbox" id="checkboxId-72"></td>
+		<td scope="row"><a href="#">View</a></td>
+          <td scope="row" >Job-1005</td>
+		   <td scope="row" >$40000</td> 
+			<td scope="row">BS56576 </td>
+          <td class="text-success" > Sam </td>
+          <td class="text-success" > Will Mazel</td>
+          <td class="text-success" >  $130000</td>
+           <td class="text-success" ></td>		
+       </tr>
+	    <tr>
+		<td scope="row"><input type="checkbox" name="ActionID" value="72" class="Actioncheckbox" id="checkboxId-72"></td>
+		<td scope="row"><a href="#">View</a></td>
+          <td scope="row" >Job-1006</td>
+		   <td scope="row" >$30000</td> 
+			<td scope="row">BS56978 </td>
+          <td class="text-success" >Carol Ann Brittian</td>
+          <td class="text-success" > Myrick Prince</td>
+          <td class="text-success" >  $80000</td>
+           <td class="text-success" ></td>		
+       </tr>
+	    <tr>
+		<td scope="row"><input type="checkbox" name="ActionID" value="72" class="Actioncheckbox" id="checkboxId-72"></td>
+		<td scope="row"><a href="#">View</a></td>
+          <td scope="row" >Job-1007</td>
+		   <td scope="row" >$50000</td> 
+			<td scope="row">BS51470 </td>
+          <td class="text-success" > Bryan Jackson</td>
+          <td class="text-success" > Caleb Smith</td>
+          <td class="text-success" >  $600000</td>
+           <td class="text-success" ></td>		
+       </tr>
+	    <tr>
+		<td scope="row"><input type="checkbox" name="ActionID" value="72" class="Actioncheckbox" id="checkboxId-72"></td>
+		<td scope="row"><a href="#">View</a></td>
+          <td scope="row" >Job-1008</td>
+		   <td scope="row" >$10000</td> 
+			<td scope="row">BS57179 </td>
+          <td class="text-success" > Alex Ron</td>
+          <td class="text-success" > Caleb Smith</td>
+          <td class="text-success" >  $20000</td>
+           <td class="text-success" ></td>		
+       </tr>
+	    <tr>
+		<td scope="row"><input type="checkbox" name="ActionID" value="72" class="Actioncheckbox" id="checkboxId-72"></td>
+		<td scope="row"><a href="#">View</a></td>
+          <td scope="row" >Job-1009</td>
+		   <td scope="row" >$5000</td> 
+			<td scope="row">BS50145 </td>
+          <td class="text-success" > Jackson</td>
+          <td class="text-success" > Caleb Smith</td>
+          <td class="text-success" >  $90000</td>
+           <td class="text-success" ></td>		
+       </tr>
+<tr>
+		<td scope="row"><input type="checkbox" name="ActionID" value="72" class="Actioncheckbox" id="checkboxId-72"></td>
+		<td scope="row"><a href="#">View</a></td>
+          <td scope="row" >Job-1010</td>
+		   <td scope="row" >$3000</td> 
+			<td scope="row">BS59824 </td>
+          <td class="text-success" > Perry</td>
+          <td class="text-success" > Robert</td>
+          <td class="text-success" >  $60000</td>
+           <td class="text-success" ></td>		
+       </tr>		   
+
+	  <tr> <td class="text-success" colspan="9" align="center" style="text-align:center">&nbsp;<strong>1</strong>&nbsp;<a href="#">2</a>&nbsp;<a href="#">3</a>&nbsp;<a href="#">Next</a>&nbsp;&nbsp;<a href="#">Last ›</a> </td>
+	        </tr>
+
+      </tbody>
+
+    </table>
+
+	</div>
+
+	</div>
+
+	<div class="add_deletepaging row actionCstm postnRelatve">
+
+    <div class="col-md-17 pddng-Pgng0">
+				<select id="clientaction" name="clientaction" class="form-control clientaction">
+				<option value="">Select Action</option>			 
+				<option value="edit">Edit</option>
+				<option value="delete">Delete</option>
+				
+			</select>
+
+
+	</div>
+
+	<div class="col-md-28 advance-search"><input type="button" name="SearchFormShowBottom" id="SearchFormShowBottom" value="Search" class="btn redbtn smallbtn btn-action">
+
+
+
+  <a href="#" class="btn blackbtn smallbtn btn-action btn-mngnno">Add</a>
+	</div>
+    </div>
+	</div>
+	</div>
+		

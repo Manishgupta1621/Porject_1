@@ -1,0 +1,1 @@
+<input id="{checkId}" class="checkboxInner" type="checkbox" value="{value}" />

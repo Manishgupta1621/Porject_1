@@ -1,0 +1,509 @@
+<script src="<?php echo SITE_THEME;?>default/assets/js/validator.min.js"></script>
+<?php 
+if(isset($JobBaseID) && $JobBaseID!="") { ?>
+	<script type="text/javascript">	
+$(function() {
+getJobDetail('<?php echo $JobBaseID;?>');
+});	
+</script>
+	
+<?php } 
+$SubContractorDropDown = '';
+if(isset($SubContractor) && $SubContractor!="") {
+		$SubContractorDropDown = '<select name="subcontractor[]" id="subcontractor[]">';
+		foreach($SubContractor as $record){
+			
+			$SubContractorDropDown.='<option value="'.$record['EntityID'].'"> '.$record['FirstName'].'</option>';
+			
+		}
+		$SubContractorDropDown.='</select>';
+}
+
+?>
+<script type="text/javascript" >
+
+function CreateScenario(){
+	
+	
+	// $( "#ScenarioForm" ).submit();
+	 document.ScenarioForm.submit();
+}
+  function SalesRepBox(SaleRepId){	
+		var job_id = $("#job_id").val();
+		if(job_id==''){
+			
+			alert("please select job");
+			$( "#sales_person" ).val('');
+			return false;
+		}
+		var sales_person_name = $( "#sales_person option:selected" ).text();	
+		if (confirm("Are you sure you want to apply the payment settings from "+sales_person_name+"?")) {
+				$.ajax({
+				type: "POST",
+				url:  "<?php echo site_url('scenarios/getSalePaymentSetting');?>",
+				data: {SaleRepId : SaleRepId,job_id:job_id},				
+				success: function(resp){
+					$('#SalePersonBox').html(resp).show();
+				
+				}
+			});
+		}
+  }
+  
+  function getJobDetail(jobId){
+		$('#laborPaymentTable').html('<tr><th>Trade</th><th>To</th><th>Amount</th></tr>');	
+		$('#MaterialpaymentTable').html('<tr class="txtalighright"><th>Description</th><th>Qty</th><th>Each</th><th>Cost</th></tr>');		
+			$.ajax({
+				type: "POST",
+				url:  "<?php echo site_url('scenarios/jobdetail/');?>"+"/"+jobId,
+				dataType: "json",				
+				success: function(resp){	
+				var OverheadCosts = 0;	
+				var FixedLeadCost = 0;	
+				var GrossLeadCostPercentage = 0;	
+				var CommissionOnProfit = 0;
+				var CommissionOnGross = 0;
+				var Permit = 0;
+					$.each(resp.JobDetails, function(d, v){
+						$("#JobNumber").val(v.JobNumber);
+						$("#management_fee").val(v.ManagementFee);
+						$("#over_head_costs").val(v.OverheadCosts);
+						OverheadCosts = v.OverheadCosts;
+						FixedLeadCost = v.FixedLeadCost;
+						Permit = v.Permit;
+						GrossLeadCostPercentage = v.GrossLeadCostPercentage;
+						CommissionOnProfit = v.CommissionOnProfit;
+						CommissionOnGross = v.CommissionOnGross;						
+						$("#fixed_lead_cost").val(v.FixedLeadCost);
+						$("#gross_lead_cost").val(v.GrossLeadCostPercentage);
+						$("#commission_on_profit").val(v.CommissionOnProfit);
+						$("#commission_on_gross").val(v.CommissionOnGross);
+						$("#contract_amount").val(v.ContractAmount);
+						$("#sales_person").val(v.SalespersonID);
+						$("#SalePersonText").html("Fill("+v.SalePersonName+")'s Payment setting below");
+						$("#Note").val(v.Note);
+						$("#permit").val(v.Permit);
+					});
+					var ClientAmount = 0;
+					var VendorAmount = 0;
+					var SubcontractAmount = 0;
+					var ManagerAmount = 0;
+					var SaleRepAmount = 0;
+					var officecost = 0;
+					var TotalJobExpenses = 0;
+					var GrossJobProfit = 0;
+					var SubContractorDropDown = '<?php echo $SubContractorDropDown;?>';
+				    // $("#job_name") = $( "#job_id option:selected" ).text();
+					//alert(job_name);
+						$.each(resp.ClientPayment, function(d, v){	
+							//alert(v.Amount)						
+							ClientAmount = 	ClientAmount + parseFloat(v.Amount)
+						});
+						
+					$.each(resp.SubContractorPayment, function(d, v){
+						//laborPaymentTable
+						
+						$('#laborPaymentTable').append('<tr><td>'+v.Note+'</td><td>'+SubContractorDropDown+'</td><td>$'+v.Amount+'</td></tr>');
+						SubcontractAmount = 	SubcontractAmount + parseFloat(v.Amount);
+
+					});
+					$.each(resp.VendorPayment, function(d, v){	
+						VendorAmount = 	VendorAmount + parseFloat(v.Amount);
+						$('#MaterialpaymentTable').append('<tr><td>'+v.Note+'</td><td>'+v.Quantity+'</td><td>'+v.Each+'</td><td>$'+v.Amount+'</td></tr>');
+						
+					});
+					$.each(resp.ManagerPayment, function(d, v){		
+						ManagerAmount = 	ManagerAmount + parseFloat(v.Amount);					
+						
+					});
+					$.each(resp.SalesRepPayment, function(d, v){
+						SaleRepAmount = 	SaleRepAmount + parseFloat(v.Amount);
+						
+					});
+					
+					$("#MaterialDiv").html("$"+VendorAmount.toFixed(2));
+					$("#TotalDetailLabor").html("$"+SubcontractAmount.toFixed(2));
+					$("#TotalMaterial").html("$"+VendorAmount.toFixed(2));
+					$("#LaborDiv").html("$"+SubcontractAmount.toFixed(2));
+					officecost = (parseFloat(ClientAmount) * (parseFloat(OverheadCosts) + parseFloat(GrossLeadCostPercentage))/100) + parseFloat(FixedLeadCost);
+						//alert(parseFloat(ClientAmount) )
+						//alert(parseFloat(OverheadCosts))
+						//alert(parseFloat(GrossLeadCostPercentage))
+						//alert(parseFloat(FixedLeadCost))
+						//alert("Office Cost "+ officecost)
+					$("#OfficeCostDiv").html("$"+officecost.toFixed(2));
+					 TotalJobExpenses =  parseFloat(VendorAmount) + parseFloat(SubcontractAmount) + parseFloat(Permit) + parseFloat(officecost);
+					 $("#TotalJobExpenses").html("$"+TotalJobExpenses.toFixed(2));
+					 GrossJobProfit = parseFloat(ClientAmount) - TotalJobExpenses;
+					$("#GrossJobProfit").html("$"+GrossJobProfit.toFixed(2));	
+
+			TotalRepCommission = (parseFloat(GrossJobProfit) * parseFloat(CommissionOnProfit) + parseFloat(ClientAmount) * parseFloat(CommissionOnGross))/100;					
+			
+			$("#TotalRepCommission").html("$"+TotalRepCommission.toFixed(2));	
+				
+				}
+			});
+	  
+	  
+  }
+  
+  </script>
+  
+  <form name="ScenarioForm" name="ScenarioForm" action="" method="post">
+	 <div class="col-md-100 margin-top-media">
+	 <label class="col-md-23 label-scenario-page">Add Scenario </label>
+	 <label class="col-md-8 label-scenario-page">For Job</label>
+	 <div class="col-md-32">
+		<select name="job_id" id="job_id" class="form-control" onchange="getJobDetail(this.value)">									
+			<option value="">Select Job</option>
+			<?php 
+			if(isset($Jobs) && $Jobs!="") {				
+				foreach($Jobs as $job) { 
+				$selected = '';
+				if($JobBaseID== $job['JobBaseID']) {					
+					$selected = 'selected';
+				}
+				?>					
+					<option value="<?php echo $job['JobBaseID'];?>" <?php echo $selected;?>><?php echo $job['Name'];?></option>					
+				<?php }
+			}
+			?>
+		</select>
+	 </div>
+	<label class="col-md-20 label-scenario-page" style="text-align: right;">Job #</label>
+	<div class=" col-md-14"><input type="text" class="form-control" id="JobNumber" name="JobNumber"></div>
+	</div>
+<div id="vendorpage" class="container">
+	<div class="row">	
+		<div class="col-md-50">
+			<div class="col-md-100 top-margin clearfix">
+				 <label style="font-size: 16px; font-weight: normal;" class="col-md-29">Sales Rep.</label>
+				 <div style="padding-right: 0px;" class="col-md-71">
+					<select name="sales_person" id="sales_person" class="form-control" onchange="SalesRepBox(this.value)">	
+	<option value="">Select Person</option>							
+					<?php if($getSalesperson && $getSalesperson!="") {
+					foreach($getSalesperson as $sales_person) { ?>
+						<option value="<?php echo $sales_person['PersonID'];?>"><?php echo $sales_person['SalePersonName'];?></option>
+				<?php 	} } 	?>
+					</select>
+				 </div>
+			</div>
+			<div id="SalePersonBox">
+			<div class="col-md-100 top-margin clearfix">
+				 <a class="btn btn-primary btn-md btn-block" href="#" id="SalePersonText">Fill(Sale Person)'s Payment setting below</a>
+			</div>
+			<div class="col-md-100">
+			
+			<div class="border-outer-table top-margin" >
+				<table class="table">
+					  
+					  <tr>
+					  </tr>
+					<tr>
+						<td>Manager</td>
+						
+						<td> <input type="text" name="management_fee" id="management_fee" value=""></td>
+					</tr>
+					<tr>
+						<td>OverHead</td>
+						
+						<td> <input type="text" name="over_head_costs" id="over_head_costs" value=""></td>
+					</tr>
+					<tr>
+						<td>Fixed Lead Cost</td>
+						
+						<td> <input type="text" name="fixed_lead_cost" id="fixed_lead_cost" value=""></td>
+					</tr>
+					<tr>
+						<td>% Gross Lead Cost</td>
+						
+						<td> <input type="text" name="gross_lead_cost" id="gross_lead_cost" value=""></td>
+					</tr>
+					<tr>
+						<td>Rep. Commission on Profit</td>
+						
+						<td> <input type="text" name="commission_on_profit" id="commission_on_profit" value=""></td>
+					</tr>
+					<tr>
+						<td>Rep. Commission on Gross</td>						
+						<td> <input type="text" name="commission_on_gross" id="commission_on_gross" value=""></td>
+					</tr>
+	
+				</table>
+			</div>
+			</div>
+			
+			</div>
+			<div class="col-md-100">
+				<table class="table margin-bottom-0">
+					 <h2>Income</h2>
+					  <tr>
+					  </tr>
+					<tr>
+						<td width="50%">Contract Amount</td>
+						
+						<td width="25%"align="right"><input type="text" name="contract_amount" id="contract_amount"></td>
+					</tr>
+					
+				</table>
+			</div>
+			
+			<div class="col-md-100" id="calculation_box">
+				<table class="table" id="table-padding-6">
+					 <h2>Expenses</h2>
+					  <tr>
+					  </tr>
+					<tr>
+						<td width="50%">Material from Details :</td>
+						<td width="25%" align="right"><span id="MaterialDiv">$0.00</span></td>
+					</tr>
+					
+					<tr>
+						<td width="50%">Labor from details :</td>
+						<td width="25%"align="right"><span id="LaborDiv">$0.00</span></td>
+					</tr>
+					
+					<tr>
+						<td width="50%">Permit</td>
+						
+						<td width="25%"align="right"><input type="text" name="permit" id="permit"></td>
+					</tr>
+					<tr>
+						<td colspan="2">&nbsp;</td>
+						
+						
+					</tr>
+					
+					
+					<tr>
+						<td width="50%" style="font-weight:bold;">Office Cost:</td>
+						
+						<td width="25%"align="right" style="font-weight:bold;"><span id="OfficeCostDiv">$0.00</span></td>
+					</tr>
+					<tr>
+						<td width="50%" style="font-weight:bold;">Estimated Job Expenses:</td>
+						
+						<td width="25%"align="right" style="font-weight:bold;"><span id="TotalJobExpenses">$0.00</span></td>
+					</tr>
+					<tr>
+						<td width="50%" style="font-weight:bold;">Estimated Job Profit:</td>
+						
+						<td width="25%"align="right" style="font-weight:bold;"><span id="GrossJobProfit">$0.00</span></td>
+					</tr>
+					
+					<tr>
+						<td width="50%" style="font-weight:bold;">Estimated Rep.Commission:</td>
+						
+						<td width="25%"align="right" style="font-weight:bold;"><span id="TotalRepCommission">$0.00</span></td>
+					</tr>
+					
+				</table>
+				
+			</div>
+		</div>
+		<div class="col-md-50 head_mrgn">
+			<div class="col-md-100 top-margin clearfix">
+				 <a class="btn btn-primary btn-md btn-block" href="javascript:void(0);"  onclick="CreateScenario();">Create Scenario</a>
+			</div>
+			<div class="col-md-100 margin-bottom-25">
+			
+					<div class="col-md-100 top-margin clearfix margin-bottom-80 margin-top-75">
+						<label class="col-md-20">Notes</label>
+						<div class="col-md-80">
+								<textarea rows="8" style="resize:none;" id="Note" name="Note" class="form-control" placeholder="Type your text here"></textarea>
+						</div>
+					</div>
+				
+					 <h2 class="col-md-100 text-center">Labor & Sub Payments</h2>
+					 <div class="fixed-table-scenario border-outer-table ">
+					<table class="table table-striped custab tble_pdding" id="laborPaymentTable">
+					<thead>
+						<tr>
+							<th>Trade</th>
+							<th>To</th>
+							<th>Amount</th>
+							
+						</tr>
+					</thead>
+					<tbody>
+					
+						
+						
+					</tbody>
+				</table>
+			</div>
+			<input type="hidden" name="chk_num" value="" id="chk_num">
+			<input type="hidden" name="lab_amt" value="" id="lab_amt">
+			<input type="hidden" name="chk_subcontract" value="" id="chk_subcontract">
+			<div class="col-md-100 margin-top-9">
+				<a href="#" class="btn btn-primary btn-xs pull-left" data-toggle="modal" data-target="#myModal_1">Add Row</a>
+				<div class="pull-right col-md-50">
+				<label class="col-md-65 margin-bottom-11">Total Details Labor:</label>
+				<span id="TotalDetailLabor">$0.00</span>
+				</div>
+			</div>
+			</div>
+		</div>
+		<div class="col-md-100">
+			<div class="col-md-100 margin-bottom-25">
+				<label class="col-md-94">Estimasted Material Required</label>
+				<a href="#" class="btn btn-primary btn-xs pull-right">Add Row</a>
+			</div>
+			<div class="table-responsive table-custom-width">
+				<table class="table table-bordered table-striped" id="MaterialpaymentTable">
+				  <thead>
+					<tr class="txtalighright">
+					  <th>Description</th>
+					  <th>Qty</th>
+					  <th>Each</th>
+					  <th>Cost</th>
+					  
+					</tr>
+				  </thead>
+				  <tbody>
+					
+					
+					
+				  </tbody>
+				</table>
+			
+			  </div>
+				<div class="pull-right col-md-23">
+					<label class="col-md-65 margin-bottom-11">Total Material:</label>
+					<span id="TotalMaterial">$0.00</span>
+				</div>
+		</div>
+	</div>
+</div>
+</form>
+
+<!---- Add Sub Contract Payment------>
+ 	<div class="modal fade" id="myModal_1" tabindex="-1" role="dialog" aria-labelledby="myModalLabel" aria-hidden="true">
+	
+	<div class="modal-dialog">
+		<div class="modal-content">
+			
+			<div class="modal-header">
+				<button aria-hidden="true" data-dismiss="modal" class="close close_custom" type="button">×</button>
+				<h4 id="myModalLabel" class="modal-title">Add - Labor & Sub Payments</h4>
+			</div>
+			<div class="modal-body">
+				
+				 <form role="form" data-toggle="validator">
+				  <div class="row">
+					<div class="form-group">
+							<label for="inputEmail" class="control-label" id= "job_name">Job</label>
+							<div id="job_name"></div>
+							<div class="help-block with-errors"></div>
+						</div>
+						<div class="form-group">
+							<label>Date <span class="color-red">*</span></label>
+							
+							<input type="text" class="form-control" id="PaymentDate" data-match="#PaymentDate" data-match-error="Payment Date  can not be blank" placeholder="Date" required>
+						</div>
+						<div class="form-group">
+							<label>Amount<span class="color-red">*</span></label>
+							<input type="text" class="form-control" id="JobAmount" data-match="#JobAmount" data-match-error="Amount can not be blank" placeholder="Amount" required>
+							<div class="help-block with-errors"></div>
+						</div>
+						
+						<div class="form-group">
+							<label>Check<span class="color-red">*</span></label>
+							<input type="type" class="form-control" id="checkNum" data-match="#checkNum" data-match-error="Please enter check no" placeholder="Check Number" required>
+							<div class="help-block with-errors"></div>
+						</div>
+						
+						<div class="form-group">
+							<label>Subcontract<span class="color-red">*</span></label>
+							<select name="subcontract" id="subcontract" class="form-control">
+							<?php 
+
+								if(isset($SubContractor) && $SubContractor!="") {
+										foreach($SubContractor as $record){
+											echo '<option value="'.$record['EntityID'].'"> '.$record['FirstName'].'</option>';
+										}
+								}
+							?>
+							</select>
+							<div class="help-block with-errors"></div>
+						</div>
+						
+							<div class="form-group">
+							<label>Note<span class="color-red">*</span></label>
+							<textarea class="form-control" id="Note" ></textarea>
+							<div class="help-block with-errors"></div>
+						</div>
+						
+						
+						</div>
+				</form>
+				
+				
+			
+			</div>
+			<div class="modal-footer">
+				<button data-dismiss="modal" class="btn btn-success mrg_btn_top" type="button">Cancel</button>
+				<input class="btn btn-success mrg_btn_top" type="submit" value="Save" id="SubContractSave">
+			</div>
+			
+		  </div>
+	</div>
+	
+</div>
+<!----ends Sub Contract Payment----->
+<script src="<?php echo SITE_THEME;?>default/assets/js/jquery-1.10.2.js"></script>
+<script src="<?php echo SITE_THEME;?>default/assets/js/jquery-ui.js"></script>
+<link rel="stylesheet" href="<?php echo SITE_THEME;?>default/assets/css/jquery-ui.css">
+<script src="<?php echo SITE_THEME;?>default/assets/js/jquery.maskMoney.js" type="text/javascript"></script>
+	<!-- just necessary for syntax highlight -->
+	
+	<script type="text/javascript">
+	
+	
+	 $(function(){
+			//$("#demo2").maskMoney();   gross_lead_cost  
+			$("#PaymentDate").datepicker();
+			$( "#PaymentDate" ).datepicker( "option", "dateFormat", "dd/mm/y" );
+			$("#management_fee").maskMoney({thousands:'', decimal:'.', allowZero:true, suffix: '%'});
+			$("#over_head_costs").maskMoney({thousands:'', decimal:'.', allowZero:true, suffix: '%'});
+			$("#fixed_lead_cost").maskMoney({thousands:'', decimal:'.', allowZero:true, prefix: '$'});
+			$("#gross_lead_cost").maskMoney({thousands:'', decimal:'.', allowZero:true, suffix: '%'});
+			$("#commission_on_profit").maskMoney({thousands:'', decimal:'.', allowZero:true, suffix: '%'});
+			$("#commission_on_gross").maskMoney({thousands:'', decimal:'.', allowZero:true, suffix: '%'});
+			$("#contract_amount").maskMoney({thousands:'', decimal:'.', allowZero:true, prefix: '$'});
+			$("#permit").maskMoney({thousands:'', decimal:'.', allowZero:true, prefix: '$'});
+	 });
+	 
+	 $('input#SubContractSave').click( function() {
+			alert("Hi");
+			
+			var checkNum = $("#checkNum").val();
+			var jobamt = $("#JobAmount").val();
+			var jobamt = + parseFloat(jobamt);;
+			//var sub_contract = $("#subcontract").val();
+			var sub_contract = $( "#subcontract option:selected" ).text();
+			var PaymentDate = $("#PaymentDate").val();
+			var Note = $("#Notes").val();
+			var countnum = $('#countnum').val();
+			//alert(Note);
+			//var sub_contract = $("#"+$(this).attr("subcontract")+" :selected");
+			//alert(sub_contract);
+			/*var checkNum_val = ( $('#chk_num').val() == '' ) ? checkNum : $('#is_deleted').val()+','+checkNum;
+			$('#chk_num').val(checkNum_val);
+			var jobamt_val = ( $('#lab_amt').val() == '' ) ? jobamt : $('#lab_amt').val()+','+jobamt;
+			$('#lab_amt').val(jobamt_val);
+			var sub_contract_val = ( $('#chk_subcontract').val() == '' ) ? sub_contract : $('#chk_subcontract').val()+','+sub_contract;
+			$('#chk_subcontract').val(sub_contract_val);*/
+			//alert();
+			
+			var SubContractorDropDown = '<?php echo $SubContractorDropDown;?>';
+			//$('#laborPaymentTable').append('<tr><td>'+checkNum+'</td><td>'+SubContractorDropDown+'</td><td>$'+jobamt+'</td></tr>');
+			$('#laborPaymentTable').append('<tr><td><input type="hidden" id="PaymentDate_new'+countnum+'" name="PaymentDate_new['+countnum+']" value="'+PaymentDate+'"><input type="hidden" id="Note_new'+countnum+'" name="Note_new['+countnum+']" value="'+Note+'"><input type="hidden" id="checknum_new'+countnum+'" name="checknum_new['+countnum+']" value="'+checkNum+'">'+checkNum+'</td><td><input type="hidden" id="subcontract_new'+countnum+'" name="subcontract_new['+countnum+']" value="'+sub_contract+'">'+sub_contract+'</td><td><input type="hidden" id="jobamt_new'+countnum+'" name="jobamt_new['+countnum+']" value="'+jobamt+'">$'+jobamt.toFixed(2)+'</td></tr>');
+			countnum++;
+			$('#countnum').val(countnum);
+			//$.("#myModal_1").modal.hide();
+			$('#myModal_1').modal('hide');
+			//false;
+	});
+	
+	</script>

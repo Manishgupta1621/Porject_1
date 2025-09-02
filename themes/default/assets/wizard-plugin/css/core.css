@@ -1,0 +1,603 @@
+	
+
+	/*
+	 * Name        : Demo theme Power Tour
+	 * Theme URI   :
+	 * Description : Demo stylesheet.
+	 * Version     : Version 2
+	 * Author      : CreativeMilk
+	 * Author URI  : www.creativemilk.net
+	 * Updated     : 2015-02-10 17:13:58 UTC+02:00
+	 * Copyright   : (c) 2013 CreativeMilk
+	 *
+                     This theme is part of the Power Tour plugin
+	                 and can only be used for this demo or for a personal
+					 project, therefor it CANT be used in an commercial end 
+					 product, in other words you cant re-sell this theme
+					 even if you buy the extended liscense of the plugin!					 
+	 */
+
+	/* BASIC CSS SELECTORS */
+
+	html{
+		min-width                   : 100%;
+		-webkit-tap-highlight-color : rgb(224,224,224)!important;
+		-webkit-text-size-adjust    : 100%;
+		-ms-text-size-adjust        : 100%;
+		min-height                  : 100%;
+	}
+	body{
+		width                  : 100%;
+		background-color       : #fff;
+		color                  : #555;
+		-webkit-font-smoothing : antialiased;
+		font-family            : Arial, Helvetica, sans-serif;
+		font-size              : 14px!important;
+		line-height            : 22px;	
+		-webkit-tap-highlight-color : rgb(224,224,224)!important;
+		-webkit-backface-visibility : hidden;/* FIX -> animation flikkering */	
+	}	
+	:focus{
+		outline:none!important;
+	}
+	p{		
+		margin-bottom : 10px;
+		min-height    : 1px;
+	}
+	a{
+		color:#2854a1;
+	}
+	h5{
+	}
+	h3{
+		font-size : 34px
+	}
+	dt{
+		font-weight : 500;
+	}
+	dl{
+		padding-left : 20px
+	}
+	textarea{
+		resize:vertical;
+		height:140px!important;
+	}
+	label{
+		padding:5px 0;
+		text-align:left!important;
+		float:left;
+		margin:0;
+	}
+	a{
+		color:#666
+	}
+
+	/* CONTAINERS */
+	
+	#container{
+		margin:0;
+		width:100%;
+		height:100%;
+		overflow:hidden;
+		-webkit-backface-visibility: hidden;
+	}
+
+	/* HEADER */
+
+	#header{
+		margin:0;
+		height:80px;
+		float:left;
+		width:100%;	
+		padding:0px;
+		border-bottom:1px solid #ccc;
+	}	
+	#logo{
+		float:left;
+		margin:20px 0 20px 40px;
+	}
+	#nav-main{
+		float:left;
+		width:auto;
+		margin:28px 0 0 120px;
+	}
+	#nav-main a{
+		color:#666;
+		margin-left:40px;
+		font-size:14px;
+		text-transform:uppercase;
+	}
+	#nav-main a:first-child{
+		margin:0;
+	}	
+	#nav-main a:hover,
+	#nav-main .active{
+		text-decoration:none;
+		color:#2854a1
+	}
+	#header .btn{
+		height:40px;
+		line-height:38px;
+		padding:0 20px;
+		float:right;
+		margin:20px 40px 20px 0;
+		background-color:#3eaf27;
+		color:#fff;
+	}	
+	
+	/* SIDEBAR */
+	
+	#sidebar{
+		width:300px;
+		height: 100%;
+		float:left;
+		padding: 0;
+		border-right:1px solid #ccc;
+	}	
+	#menubox.affix{
+		top:0px
+	}
+	#sidebar ul{
+		float:left;
+		width:100%;
+		list-style:none;
+		padding:0;
+	}
+	#sidebar ul a{
+		float:left;
+		width:100%;
+		padding:6px 40px;
+	}
+	#sidebar li:hover a,
+	#sidebar .active a{
+		color:#2854a1;
+		text-decoration:none;
+	}
+	#sidebar a:focus{
+		text-decoration:none;
+	}
+	#sidebar a{
+		color:#555;
+	}
+	#sidebar .nav{
+		float:left;
+		width:100%;
+		margin:0;
+		padding:40px 0;
+	}
+	.menubox-inner{
+		margin:40px;
+		width:220px
+	}
+	.menubox-inner strong{
+		float:left;
+		width:100%;
+		margin-bottom:20px
+	}
+	
+	/* SIDEBAR */
+	
+	#content{
+		height:100%;
+		padding: 0;
+		background-color:#fff;	
+		padding:0 0 0 300px;
+	}
+	#content-inner{
+		height:100%;
+		width:100%;
+		float:left;
+		padding:40px;
+		margin:0 -1px;
+		border-left:1px solid #ccc;	
+	}
+	#header-sub{
+		height:40px;
+		float:left;
+		width:100%;
+		line-height:38px;
+		padding:0 40px;
+		margin:0 -1px;
+		border-bottom:1px solid #ccc;
+		border-left:1px solid #ccc;
+		color:#999
+	}
+	#header-sub a{
+		color:#666;
+	}	
+	.heading{		
+		margin:-10px 0 40px 0;
+	}
+	.heading h1{
+		font-weight:bold;
+	}
+	.heading h2{
+		font-size:16px;
+	}
+	.blocks{
+		float:left;
+		width:100%;
+		margin:20px 0;
+	}
+	.blocks h3{
+		font-weight:bold;
+		font-size:20px;
+	}
+	.blocks h4{
+		font-size:14px;
+		margin-bottom:20px
+	}
+	.heading-block{
+		background-color:#555;
+		color:#fff;
+		padding:10px 20px 10px 20px;
+	}
+
+	/* ACCORDION (builder) */
+
+	.accordion{
+		border:1px solid #ddd;
+		background-color:#FFF;
+	}
+	.accordion > h5{
+		height:40px;
+		line-height:40px;
+		padding:0 0 0 20px;
+		margin:0;
+		font-weight:bold;
+		position:relative;
+	}
+	.accordion > h5 .ctrls{
+		position:absolute;
+		right:0;
+		top:0
+	}
+	.accordion > h5 span{
+		float:left;
+		width:39px;
+		border-left:1px solid #ddd;
+		text-align:center;
+		cursor:pointer;
+	}
+	.accordion > h5 > i{
+		width:40px;
+		height:39px;
+		float:left;
+		border-right:1px solid #ddd;
+		margin:0 20px 0 -20px;
+		text-align:center;		
+	}
+	.accordion > h5 .handle-tour,
+	.accordion > h5 .handle-step{
+		cursor:move
+	}
+	.accordion-content{
+		border-top:1px solid #ddd;
+		padding:20px;
+	}	
+	.accordion-closed .accordion-content{
+		display:none;
+	}
+	.tour-wrapper,
+	.step-wrapper{
+		margin-bottom:10px;
+	}
+	.accordion .accordion{
+		border:1px solid #555;
+	}
+	.accordion .accordion > h5{
+		background-color:#555;
+		color:#fff
+	}
+	.accordion-content .accordion-content{
+		border-top:1px solid #555;
+	}	
+	#outputplugin{
+		height:300px
+	}
+    .accordion-content .row{
+		margin-bottom:10px;
+	}
+    .accordion-content .row .row{
+		margin-bottom:0px;
+	}
+	/* MOBILE MENU */
+	
+	#hamburger{
+		display:none;
+		float:right;
+		height:40px;
+		width:40px;
+		line-height:38px;
+		text-align:center;
+		margin:20px 10px 0 0;
+		font-size:14px;
+		cursor:pointer;
+		border:1px solid #ccc;
+	}
+	#mob-menu{
+		width:100%;
+		height:0;
+		background-color:#222;
+		position:fixed;
+		left:0;
+		top:0;
+		right:0;
+		z-index:99999!important;
+		text-align:center;
+		text-transform:uppercase;
+		overflow:hidden;
+		
+		-moz-transition: height 0.2s linear;
+		-webkit-transition: height 0.2s linear;
+		transition: height 0.2s linear;
+	}
+	.offcanvas-active #mob-menu{
+ 		height:100%;
+	}
+	#mob-menu span{
+		width:40px;
+		height:40px;
+		display:inline-block;
+		line-height:38px;
+		background-color:#333;
+		color:#fff;
+		margin:20px auto;
+		cursor:pointer;
+		opacity:0;
+		-moz-transition: opacity 0.2s linear;
+		-webkit-transition: opacity 0.2s linear;
+		transition: opacity 0.2s linear;
+		
+		-moz-transition-delay: 0.4s;
+		-webkit-transition-delay: 0.4s;
+		transition-delay: 0.4s;
+	}	
+	#mob-menu ul{
+		width:100%;
+		float:left;
+		margin:20px 0 0 0;
+		padding:0;
+		list-style:none;
+		opacity:0;
+		-moz-transition: opacity 0.2s linear;
+		-webkit-transition: opacity 0.2s linear;
+		transition: opacity 0.2s linear;
+		
+		-moz-transition-delay: 0.4s;
+		-webkit-transition-delay: 0.4s;
+		transition-delay: 0.4s;
+	}	
+	.offcanvas-active #mob-menu ul,
+	.offcanvas-active #mob-menu span{
+		opacity:1;		
+	}
+	#mob-menu ul li{
+		width:100%;
+		float:left;
+		text-align:center;
+		padding:15px 0;
+	}
+	#mob-menu ul li a{
+		color:#fff;
+		font-size:16px;
+	}
+	#mob-menu ul .active a{
+		text-decoration:underline
+	}
+
+	/* HELPERS */
+
+	#outputplugin{
+		height:300px!important;
+	}
+	.btn{
+		float:left;
+		padding:4px 10px;
+		font-size:13px;
+		margin-right:5px;
+		-webkit-border-radius: 0; 
+		-moz-border-radius: 0; 
+		border-radius: 0; 
+	}
+	.pull-right.btn,
+	.pull-right > .btn{
+		margin-right:0;
+		margin-left:5px;
+	}
+	.nav-tabs{
+		margin:0 0 0 0;
+		border:1px solid #ccc;
+		border-top:none;
+	}
+	.nav-tabs li,
+	.nav-tabs a,
+	.nav-tabs .active a{
+		border-radius:0;
+		border-top:none!important;
+	}
+	.nav-tabs > li{
+		float:left;
+	}
+	.nav-tabs > li > a{
+		height:50px;
+		float:left;
+		width:auto;
+		line-height:48px;
+		padding:0 20px;
+		border-radius:0;
+		margin:0 0 0 -1px;
+	}
+	.nav-tabs > li > a:hover{
+		background-color:#eee;
+		border:1px solid #ccc;
+		color:#666;
+	}
+	.tab-content{
+		padding:40px 20px;
+		border:1px solid #ccc;
+		border-top:none
+	}
+	.attention-box{
+		position         : relative;
+		padding          : 10px 10px 10px 25px;
+		border           : 1px solid #ddd;
+		background-color : #fff;
+	}
+	.attention-box:before{
+		content  : "";
+		position : absolute;
+		top      : -1px;
+		bottom   : -1px;
+		left     : -1px;
+		width    : 5px;
+	}
+	.attention-box h4{
+		font-size:18px;
+		margin-bottom:10px;
+	}
+	.attention-box:before{
+		background-color: #999
+	}
+	.attention-warning:before{
+		background-color: #F0AD4E
+	}
+	.attention-danger:before{
+		background-color:#D9534F;
+	}
+	.attention-success:before{
+		background-color: #5CB85C;
+	}
+	.attention-primary:before{
+		background-color:  #428BCA;
+	}
+	.table a{
+		text-decoration:underline;
+		color:#2854a1;
+	}
+    pre[class*="language-"]{
+		margin-top:0!important;
+		overflow-x: scroll;
+  		-webkit-overflow-scrolling: touch;
+	}
+	.asterisk{
+		font-weight:bold;
+		color:#F00
+	}
+
+	/* BOOTSTRAP OVERRIDE */
+	
+	.table{
+		text-align:left;
+	}
+	.nav-tabs > li > a{
+		-webkit-border-radius: 0; 
+		-moz-border-radius: 0; 
+		border-radius: 0; 
+	}
+	.btn{
+		float:left;
+		padding:5px 10px;
+		font-size:13px;
+		margin-right:5px;
+		-webkit-border-radius: 0; 
+		-moz-border-radius: 0; 
+		border-radius: 0; 
+	}
+	.pull-right.btn,
+	.pull-right > .btn{
+		margin-right:0;
+		margin-left:5px;
+	}
+	
+	/* COPYRIGHT */
+	
+	#copyright{
+		width:100%;
+		float:left;
+		margin:40px 0;
+		padding:40px 0;
+		border-top:1px solid #ccc;
+	}
+	
+
+@media only screen and (max-width : 960px){
+	
+	#nav-main{
+		margin-left:40px;
+	}
+	#nav-main a{
+		margin-right:14px;
+	}
+	#nav-main{
+		display:none
+	}
+	#hamburger{
+		display:block
+	}
+}
+
+@media only screen and (max-width : 800px){
+	
+
+	#nav-main{
+		margin-right:26px;
+		margin-left:0px;
+		float:right
+	}
+	#sidebar {
+		display:none
+	}
+	#content{
+		padding:0;
+	}
+	#content-inner{
+		border:none;
+		margin:0;
+	}
+	#main-get-btn{
+		display:block;
+	}
+		
+}
+
+@media only screen and (max-width : 600px){	
+
+	#content-inner{
+		padding:20px;
+	}
+	#logo{
+		margin-left:20px
+	}
+	#header-sub{
+		padding:0 20px;
+	}
+	#header .btn{
+		margin-right:20px
+	}
+}
+
+@media only screen and (max-width : 360px){	
+	#logo{
+		width:40px;
+		height:40px;
+		overflow:hidden
+	}
+}
+
+/* 2.4.0 */
+
+.notification-big{
+	float:left;
+	width:100%;
+	background-color:#FF9;
+	border:1px solid #d2d265;
+	padding:20px 20px 10px 20px;
+	margin-bottom:40px;	
+}
+.notification-big strong{
+	float:left;
+	width:100%;	
+	margin-bottom:10px;
+	
+}

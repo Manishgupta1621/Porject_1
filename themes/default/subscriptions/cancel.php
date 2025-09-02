@@ -1,0 +1,16 @@
+<div class="maintopbg clientsbg1">
+<div class="zspacer mobile"></div>
+<div class="ztitlesep bgblue col-md-31">
+<h2>Subscription Management</h2></div>
+<div class="clear invis"></div>
+</div>
+<div class="container text-center">
+<form name="" action="<?php echo site_url('subscriptions/checkout');?>" method="post">
+<div class="greybg"><h3 class="title">Subscription</h3>
+                       <div>
+					   
+					  Ooops..Payment have been cancelled .
+                     </div>
+					 </div>
+					 </form>
+</div>	

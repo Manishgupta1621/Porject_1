@@ -1,0 +1,38 @@
+<link rel="stylesheet" href="bootstrap.min.css" type="text/css"/>
+<script type="text/javascript" src="jquery.min.js"></script>
+<script type="text/javascript" src="jquery-ui.js"></script>
+<script type="text/javascript" src="bootstrap.min.js"></script>
+ 
+<!-- Include the plugin's CSS and JS: -->
+<script type="text/javascript" src="bootstrap-multiselect.js"></script>
+<link rel="stylesheet" href="bootstrap-multiselect.css" type="text/css"/>
+<select id="example-getting-started" multiple="multiple" onchange="show_commission(this.value);" >
+    <option value="cheese">Cheese</option>
+    <option value="tomatoes">Tomatoes</option>
+    <option value="mozarella">Mozzarella</option>
+    <option value="mushrooms">Mushrooms</option>
+    <option value="pepperoni">Pepperoni</option>
+    <option value="onions">Onions</option>
+</select>
+<script type="text/javascript">
+    $(document).ready(function() {
+        $('#example-getting-started').multiselect();
+
+        function show_commission(type){
+		$('#commission_div').show();
+		$("#Installer").hide();
+		$("#InsuranceCompany").hide();
+		$('#people_type :selected').each(function(i, selected) {
+						if($(selected).val() == '3' ){
+							$("#Installer").show();
+						}
+						
+						if($(selected).val() == '4' ){
+							$("#InsuranceCompany").show();
+						}
+					});
+
+
+		}
+    });
+</script>

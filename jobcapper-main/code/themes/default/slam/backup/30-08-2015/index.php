@@ -1,0 +1,323 @@
+<?php 
+$showSearchForm = 0;
+if(isset($_GET['submit']) && $_GET['submit']!=""){
+	$showSearchForm = true;
+}
+$showSearchFormBottom = 0;
+if(isset($_GET['submitBottom']) && $_GET['submitBottom']!=""){
+	$showSearchFormBottom = true;
+}
+?>
+<script src="<?php echo SITE_THEME;?>default/assets/js/jquery-1.10.2.js"></script>
+<script src="<?php echo SITE_THEME;?>default/assets/js/jquery-ui.js"></script>
+<link rel="stylesheet" href="<?php echo SITE_THEME;?>default/assets/css/jquery-ui.css">
+	<script type="text/javascript">	
+	$(document).ready(function() {
+// Datepicker Popups calender to Choose date.
+	$(function() {
+		$("#start_date").datepicker();
+		$( "#start_date" ).datepicker( "option", "dateFormat", "dd/mm/y" );
+		$("#end_date").datepicker();
+		$( "#end_date" ).datepicker( "option", "dateFormat", "dd/mm/y" );
+	});
+	$(function(){ 
+			var showSearch = '<?php echo $showSearchForm;?>';
+		if(showSearch==1){
+			$( "#SearchFormArea" ).show();
+			$( ".advance-search" ).hide();
+		}else{
+			$( "#SearchFormArea" ).hide();	
+		}
+		$( "#SearchFormShow, .shprc" ).click(function() {
+			$( "#SearchFormArea" ).slideToggle( "slow" );
+				$( ".advance-search" ).slideToggle("slow" );					
+
+		});
+		$( "#SearchFormHide, .shprc,.SearchCancel" ).click(function() {
+			$( "#SearchFormArea" ).slideToggle( "slow" );		
+			if(showSearch==0){
+				$( ".advance-search" ).slideToggle("slow" );
+			}else{
+				$( ".advance-search" ).slideDown();
+
+			}
+		});		
+			//Bottom Search Form 		
+		var showSearchBottom = '<?php echo $showSearchFormBottom;?>';
+		if(showSearchBottom==1){
+			$( "#SearchFormAreaBottom" ).show();
+			$( ".advance-search-bottom" ).hide();
+		}else{
+			$( "#SearchFormAreaBottom" ).hide(); 
+		}
+		
+		$( "#SearchFormShowBottom" ).click(function() {
+			$( "#SearchFormAreaBottom" ).slideToggle( "slow" );
+				$( ".advance-search-bottom" ).slideToggle("slow" );
+				  $('html,body').animate({
+						scrollTop: $("#SearchFormBottom").offset().top},
+						'slow');
+		});
+		
+		$( "#SearchFormHideBottom, .shprc,.SearchCancelBottom" ).click(function() {
+			$( "#SearchFormAreaBottom" ).slideToggle( "slow" );	
+			if(showSearchBottom==0){
+				$( ".advance-search-bottom" ).slideToggle("slow" );				
+			}else{
+				$( ".advance-search-bottom" ).slideDown();
+			}
+		});
+		//End Search Bottom Form
+
+		 });
+
+});	
+
+	function deleteScenario() {
+		if (confirm("Are you sure you want to delete this Scenario?")) {
+		return true;
+		}
+		return false;
+	}
+
+		</script>
+
+<div id="vendorpage">
+	<div class="maintopbg sceneriobg1">	
+	<div class="ztitlesep bggreen col-md-23"><h2>Slam Management</h2>
+	<input type="button" name="SearchFormShow" id="SearchFormShow" value="Search" class="btn redbtn btn-action">
+	<?php  if(check_privileges('Add-Scenario')==true){ ?> 
+	<a href="<?php echo site_url('slam/add');?>" class="btn blackbtn btn-action btn-mngnno">Add</a>
+			<?php } ?>	
+			</div>	
+<div class="custom-change-width">
+		<div class="add_deletepaging row col-md-100 postnRelatve">
+	
+			<?php include 'searchscenarioform.php' ; ?>
+        </div>	
+
+	</div>
+</div>
+
+        <div class="container text-center">  
+
+		<div class="table-responsive">
+
+		<div><?php echo '<p class="succeess">' .$this->session->flashdata('message').'</p>'; ?></div>
+
+<div class="col-md-18">
+			<?php 
+			 if(check_privileges('Edit-Scenario')==true || check_privileges('Delete-Scenario')==true ){ ?> 
+				<select id="scenarioaction" name="scenarioaction" class="form-control scenarioaction">
+				<option value="">Select Action</option>
+			 <?php 
+			 if(check_privileges('Edit-Scenario')==true){ ?> 
+				<option value="edit">Edit</option>
+			 <?php } 
+			 if(check_privileges('Delete-Scenario')==true){ ?> 
+				<option value="delete">Delete</option>
+			 <?php } ?>
+			</select>
+			 <?php } ?>
+			 </div>
+			 
+			 <div class="col-md-70 text-right margin-bottom-11 "> </div>
+			 <div class="col-md-10 text-right margin-bottom-11 ">
+			<?php echo paginationDropdown();?>
+			</div>
+
+
+    <table class="table nomar zredstyle table-bordered table-striped font-table" id="vendorpagetop">
+
+      <thead>
+
+        <tr class="txtalighright">		
+		<th></th>	
+		  <th width="3%">View </th>
+
+		  <th width="8%"><a class="jc_black_link" href="<?php echo site_url('scenarios/index'.$SearchPaging.'&sortfield=job&sortorder='.$sortOrderJob);?>" title="Click to Sort By Job" >Name&nbsp;<?php if($sortOrderJob=='asc' && $showCursor=='on') { ?><i class="fa fa-sort-asc text-right"></i><?php } elseif($sortOrderJob=='desc' && $showCursor=='on')  { ?><i class="fa fa-caret-up"></i> <?php } else {} ?></a> 
+
+		  </th>
+
+		  <th width="5%"><a class="jc_black_link" href="<?php echo site_url('scenarios/index'.$SearchPaging.'&sortfield=jobnumber&sortorder='.$sortOrderJobNumber);?>" title="Click to Sort By Job #" >Job&nbsp;<?php if($sortOrderJobNumber=='asc' && $showCursorJobNumber=='on') { ?><i class="fa fa-sort-asc text-right"></i><?php } elseif($sortOrderJobNumber=='desc' && $showCursorJobNumber=='on')  { ?><i class="fa fa-caret-up"></i> <?php } else {} ?></a>
+
+		  </th>          
+
+          <th width="22%"><a class="jc_black_link" href="<?php echo site_url('scenarios/index'.$SearchPaging.'&sortfield=estimateamt&sortorder='.$sortOrderEstimateAmount);?>" title="Click to Sort By Estimated Amount" >Estimated Amount <?php if($sortOrderEstimateAmount=='asc' && $showCursorEstimateAmount=='on') { ?><i class="fa fa-sort-asc text-right"></i><?php } elseif($sortOrderEstimateAmount=='desc' && $showCursorEstimateAmount=='on')  { ?><i class="fa fa-caret-up"></i> <?php } else {} ?></a>
+
+		  </th>
+
+          <th width="25%">Estimated Expenses   </th>
+
+          <th width="19%">Estimated Commissions  </th>
+
+           <th width="16%">Estimated Profit </th>
+
+        
+
+        </tr>
+
+      </thead>
+
+      <tbody>        
+
+		<?php if(isset($ScenarioRecords) && $ScenarioRecords!="") { 			
+
+			foreach($ScenarioRecords as $record){
+				$officeCost = 0; 
+				$GrossJobProfit = 0;
+				$ClientTotalPayment = $record['ClientPayment'];
+				$ContractAmount = $record['ContractAmount'];
+				$VendorTotalPayment = $record['VenodrTotalPayment'];
+				$SalespersonTotalPayment = $record['SalesTotalPayment'];
+				$SubContractorTotalPayment = $record['SubContractorTotalPayment'];
+				$Permit = $record['Permit'];	
+				$OverheadCost = $record['OverheadCosts'];	
+				$GrossLeadCostPercentage = $record['GrossLeadCostPercentage'];	
+				$FixedLeadCost = $record['FixedLeadCost'];
+				if($ClientTotalPayment!="0") {
+					$officeCost = ($ClientTotalPayment * ($OverheadCost + $GrossLeadCostPercentage)/100) + $FixedLeadCost;
+				}
+				$OverheadCosts = ($ClientTotalPayment * ($OverheadCost )/100) ;
+				$TotalJobExpenses =  $VendorTotalPayment + $SubContractorTotalPayment + $Permit + $officeCost;
+				if($record['CapDate']!=null) { $jobStatus =  'Capped';} else { $jobStatus =  'Open';}
+				if($ClientTotalPayment!=0) { $GrossJobProfit =  $ClientTotalPayment-$TotalJobExpenses; } 
+
+				$ManagementCommission = 	$GrossJobProfit * $record['ManagementFee']/100;
+
+				$TotalRepCommission =  	($GrossJobProfit * $record['CommissionOnProfit'] + $ClientTotalPayment * $record['CommissionOnGross'])/100;
+
+			
+
+				if($jobStatus!='Capped') { 
+
+					$CompanyShareJobProfit =  '0';
+
+				} else {
+
+					 $CompanyShareJobProfit =  $GrossJobProfit-($TotalRepCommission+$ManagementCommission);
+
+				}
+
+				$overHeadNprofit = $CompanyShareJobProfit+$OverheadCosts;
+
+				$overHeadNprofitPercentage =  ($overHeadNprofit/$ContractAmount)/100;
+
+				$EstCommissionBalance = $TotalRepCommission - $SalespersonTotalPayment;
+
+				$CommisionGross = $EstCommissionBalance/$ContractAmount;				
+
+						
+
+		?>
+
+		<tr>
+ <td scope="row"><input type="checkbox" name="ActionID" value="<?php echo $record['JobBaseID'] ?>" class="Actioncheckbox" id="checkboxId-<?php echo $record['JobBaseID'] ?>"></td>
+          <td scope="row"><a href="<?php  echo site_url('jobs/viewjob/'.$record['JobBaseID']);?>">View</td>
+
+           <td class="text-success" onclick="selectRow('<?php echo $record['JobBaseID'] ?>')"><?php echo $record['Name'];?></td>
+
+          <td class="text-success" onclick="selectRow('<?php echo $record['JobBaseID'] ?>')"><?php echo $record['JobNumber'];?></td>   
+
+		    <td class="text-success" onclick="selectRow('<?php echo $record['JobBaseID'] ?>')">$<?php echo number_format($record['ContractAmount'],2);?></td>          
+
+          <td class="text-success" onclick="selectRow('<?php echo $record['JobBaseID'] ?>')">$<?php echo number_format($TotalJobExpenses,2);?></td>
+
+          <td class="text-success" onclick="selectRow('<?php echo $record['JobBaseID'] ?>')">$<?php echo number_format($TotalRepCommission,2);?></td>
+
+		   <td class="text-success" onclick="selectRow('<?php echo $record['JobBaseID'] ?>')">$<?php echo number_format($GrossJobProfit,2);?></td>   
+
+			<input type="hidden" name="scenarioID_<?php echo $record['JobBaseID'];?>" id="scenarioID_<?php echo $record['JobBaseID'];?>" value="<?php echo $record['scenarioID'];?>">
+<?php /*
+          <td style="vertical-align: middle;" class="text-muted"><a href="<?php echo site_url('edit-scenario/'.$record['scenarioID']);?>">Edit</a><a href="<?php echo site_url('scenarios/delete/'.$record['JobBaseID']);?>" onclick="return deleteScenario();" >Delete</a></td>
+<?php */?>
+        </tr>
+
+		<?php } }else { ?>
+
+			<tr>
+
+          <td    class="text-success" colspan="8" align="center" style="text-align:center">No Records found in database </td>
+
+          
+
+        </tr>
+
+		<?php } ?>
+
+      
+
+        <tr>
+
+          <td    class="text-success" colspan="8" align="center" style="text-align:center"><?php echo $paginglinks;?> </td>   
+        </tr>
+
+      </tbody>
+
+    </table> 
+    <div class="fright martop6"><?php echo "Displaying $paging_result_start - $paging_result_end of $paging_result_total";?>
+	</div>   
+	</div>
+	<div class="add_deletepaging row actionCstm postnRelatve martop">
+		<div class="text-left zdisplaying col-md-17" style="margin-top: 2px;"><?php 
+			 if(check_privileges('Edit-Scenario')==true || check_privileges('Delete-Scenario')==true ){ ?> 
+				<select id="scenarioaction" name="scenarioaction" class="form-control scenarioaction">
+				<option value="">Select Action</option>
+			 <?php 
+			 if(check_privileges('Edit-Scenario')==true){ ?> 
+				<option value="edit">Edit</option>
+			 <?php } 
+			 if(check_privileges('Delete-Scenario')==true){ ?> 
+				<option value="delete">Delete</option>
+			 <?php } ?>
+			</select>
+			 <?php } ?>
+		</div>
+		
+	
+	<div class="col-md-28 advance-search-bottom"><input type="button" name="SearchFormShowBottom" id="SearchFormShowBottom" value="Search" class="btn redbtn smallbtn btn-action">
+
+	<a href="<?php echo site_url('slam/add');?>" class="btn blackbtn smallbtn btn-action btn-mngnno">Add</a>
+		
+	</div>
+		<?php include 'searchscenarioformbottom.php';?>
+
+	</div>
+	</div>
+		
+	</div>
+	
+	
+	<script type="text/javascript">
+	    $('.scenarioaction').on('change', function() {
+			  var action = this.value ;
+			  var count = $(".Actioncheckbox:checked").length;
+			  if(action!='' && count >0 ){
+			  		if(count > 1){
+					 	alert('You may perform action only one record at a time');
+					}else{
+						var ActionID = $( ".Actioncheckbox:checked").val();
+						if(action=='edit'){
+							
+							var scenarioID =	$("#scenarioID_"+ActionID).val();
+							location.href="<?php echo site_url('edit-scenario');?>/"+scenarioID;
+
+						}else if(action=='delete'){
+							if (confirm("Are you sure you want to delete this people?")) {
+								location.href="<?php echo site_url('scenarios/delete');?>/"+ActionID;
+							}
+							return false;
+
+						}else{
+							
+						
+							
+							//location.href="<?php echo site_url('add-scenario');?>/"+ActionID;
+						}
+					}
+			 }else{
+			 	alert('Please chose any one action and checked one checkbox');
+			 }
+		});
+    </script>
+	

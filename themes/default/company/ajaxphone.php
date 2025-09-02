@@ -1,0 +1,7 @@
+   <div class=" col-md-100"  id="phone_<?php echo $GetPhoneData['PhoneNumberID'];?>">
+                                    
+                                    <div class=" col-md-20 "><?php echo $GetPhoneData['Number'];?></div>
+                                    <div class=" col-md-15"><?php echo $GetPhoneData['PhoneType'];?></div>
+									 <div class=" col-md-40"><a href="javascript:void(0)" onclick="editPhone('<?php echo $GetPhoneData['PhoneNumberID'];?>')">Edit</a> <a class="col-md-offset-5" href="javascript:void(0)" onclick="deletePhone('<?php echo $GetPhoneData['PhoneNumberID'];?>')">Delete</a></div>
+                                  
+                                    </div>

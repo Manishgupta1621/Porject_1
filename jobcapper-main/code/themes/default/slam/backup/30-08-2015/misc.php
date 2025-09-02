@@ -1,0 +1,221 @@
+<div class="table-responsive"> 
+
+  <!--Add People-->
+
+  <div class="col-md-100 col-md-offset-0 col-sm-8 col-sm-offset-2">
+
+    <form action="" method="post" id="addPeople" name="addPeople">
+
+      <hr>
+
+      <div class="row">
+
+        <div class="col-md-100">
+
+          <div class="workorder col-md-30" style="margin:auto; float:none;">
+
+            <h3 class="title">Work Order</h3>
+
+            <div class="clearfix">
+
+              <label class="col-md-30 col-md-offset-10">Type: </label>
+
+              <div class=" col-md-40">
+
+                <select onchange="show_commission(this.value);" id="people_type" name="people_type" class="form-control">
+
+                  <option value=""></option>
+
+                  <option value="1">Sales Person</option>
+
+                  <option value="2">Manager</option>
+
+                  <option value="3">Sub Contractor</option>
+
+                  <option value="4">Insurance Adjuster</option>
+
+                  <option value="5">Owner</option>
+
+                </select>
+
+              </div>
+
+            </div>
+
+          </div>
+
+          <hr>
+
+        </div>
+
+        <hr>
+
+        <div class="title_workorder">Information</div>
+
+        <div class="col-md-100"> 
+
+          <!--first col-->
+
+          <div class="col-md-100">
+
+            <div class="top-margin clearfix">
+
+              <label class="col-md-30 col-md-offset-10">Order Type:<span class="text-danger">*</span></label>
+
+              <div class=" col-md-40">
+
+                <select name="state" class="form-control">
+
+                  <option value="AK">AK</option>
+
+                  <option value="AL">AL</option>
+
+                  <option value="AR">AR</option>
+
+                </select>
+
+              </div>
+
+            </div>
+
+          </div>
+
+          <!--end first col--> 
+
+          <!--second col-->
+
+          <div class="col-md-100">
+
+            <div class="top-margin clearfix">
+
+              <label class="col-md-30 col-md-offset-10">Work Description:<span class="text-danger">*</span></label>
+
+              <div class=" col-md-40">
+
+		<textarea name="Biography" class="form-control"></textarea>
+
+              </div>
+
+            </div>
+
+          </div>
+
+          <!--end second col-->
+
+          <div class="col-md-100">
+
+            <div class="top-margin clearfix">
+
+              <label class="col-md-30 col-md-offset-10">Materials Needed:<span class="text-danger">*</span></label>
+
+              <div class=" col-md-40">
+
+                <textarea name="Biography" class="form-control"></textarea>
+
+              </div>
+
+            </div>
+
+          </div>
+
+        </div>
+
+        
+
+        <div class="col-md-100"> 
+
+          
+
+          <!--first col-->
+
+          <div class="col-md-100">
+
+            <div class="top-margin clearfix">
+
+              <label class="col-md-30 col-md-offset-10">Notes:<span class="text-danger">*</span></label>
+
+              <div class=" col-md-40">
+
+               <textarea name="Biography" class="form-control"></textarea>
+<div class=" col-md-100 text-right" style="padding:0px;">
+                     <input type="button" id="submit_note" class="btn btn-action" value="Save" onclick="temp_save()">&nbsp; &nbsp;<input type="button" id="cancel_note" class="btn btn-action" value="Cancel"></div>
+              </div>
+              
+
+            </div>
+
+          </div>
+
+          <!--end first col--> 
+
+          <!--second col-->
+
+<div class="col-md-100 top-margin">
+                     <div class="top-margin clearfix">
+                        <label class="col-md-16 col-md-offset-10"><span class="text-danger"></span></label>
+                        <div style="text-align:right;" class="col-md-30">Here is an example note:</div>
+                        <div class="col-md-10 col-md-offset-5">1/15/15</div>
+                        <div class="col-md-20"><a href="#">Edit</a>   <a href="#">Delete</a></div>
+                        
+                     </div>
+                      </div>
+                      
+                      <div class="col-md-100">
+                     <div class="top-margin clearfix">
+                        <label class="col-md-16 col-md-offset-10"><span class="text-danger"></span></label>
+                        <div style="text-align:right;" class="col-md-30">Here is an example note:</div>
+                        <div class="col-md-10 col-md-offset-5">1/15/15</div>
+                        <div class="col-md-20"><a href="#">Edit</a>   <a href="#">Delete</a></div>
+                        
+                     </div>
+                      </div>
+          <div class="col-md-100">
+
+            <div class="top-margin clearfix">
+
+              <label class="col-md-30 col-md-offset-10">Delivery Instructions:<span class="text-danger">*</span></label>
+
+              <div class=" col-md-40">
+
+                <textarea name="Biography" class="form-control"></textarea>
+
+              </div>
+              
+              
+
+            </div>
+
+          </div>
+
+          <!--end second col-->
+
+          
+
+        </div>
+
+        
+
+        
+
+      </div>
+
+      <hr>
+
+      <div class="clearfix rowsep">&nbsp;</div>
+
+      <div class="row">
+
+        <div class="col-lg-100 text-center">
+
+          <button onclick="window.location.href='http://192.168.0.207/jobcapper/people-management'" type="button" class="btn smallbtn marleft blackbtn btn-action">Submit Workorder</button>
+
+        </div>
+
+      </div>
+
+    </form>
+
+  </div>
+
+</div>
+
